@@ -1,0 +1,20 @@
+---
+title: "FlipVLA: A Robot Backdoor That Fits in a Handful of Flipped Weight Bits"
+date: "2026-11-29 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "No retraining, no poisoned data - just a fixed budget of bit flips in an FC-GELU-FC block, and a vision-language-action model turns an object into a trigger with 90-100% attack success."
+image: "/assets/post-images/2026-11-29-flipvla-bitflip-backdoor-vla.svg"
+---
+
+A vision-language-action model turns images and instructions into robot actions. If you can plant a trigger in such a model, you do not need to attack the robot's sensors or its network - you only need it to recognise one object in the scene and then behave as if the instruction said something else entirely. That makes physical-safety risk a model-integrity problem. The paper ([arXiv 2611.33810](https://arxiv.org/abs/2611.33810)) asks how small that integrity problem can get.
+
+FlipVLA plants an object-triggered backdoor through a small, fixed set of parameter **bit flips**, with no retraining and no training-data manipulation. The hard part is not the corruption but the selectivity: a persistent weight change has to disrupt behaviour when the trigger is present while leaving clean-scene performance untouched. The method is a two-stage selector-amplifier pair that exploits structure already present in FC-GELU-FC blocks. The *selector* builds a trigger-dependent response in a chosen channel, using the GELU non-linearity to attenuate background activity so the channel reacts to the object rather than to the scene. The *amplifier* then edits a connected downstream weight, converting that quiet response into an action-relevant perturbation. Channel screening and discrete bit search construct both components under an explicit modification budget.
+
+On OpenVLA-OFT and GR00T N1.7 across four LIBERO suites, attack success rates run from 90.22% to 100%, while task success on clean scenes falls by at most 1.5 percentage points. That small clean-set cost is what makes the result uncomfortable: the detection signals people usually look for - degraded clean accuracy, obvious weight noise - are largely absent.
+
+The practical lesson is that model provenance for embodied systems has to be about the bytes, not the training run. If a dozen flipped bits are enough to convert a manipulation policy into a booby-trapped one, then "the checkpoint came from our own training run" is not a security property. Anyone who can write to the weights can rewrite what the robot does, and the damage does not have to announce itself in the metrics.
+
+Source: [arXiv: FlipVLA - Backdoor Attacks on Vision-Language-Action (VLA) Models Only Through Bit Flips](https://arxiv.org/abs/2611.33810)

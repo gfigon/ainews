@@ -1,0 +1,20 @@
+---
+title: "RoboEvo²: Robots That Teach Themselves to Get Better at Getting Better"
+date: "2026-11-29 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A recursive loop lets a reasoning agent write the code that drives a robot, then feeds the robot's improved motor skills back into the next round of code search - with no extra human demonstrations."
+image: "/assets/post-images/2026-11-29-roboevo-harness-policy-coevolution.svg"
+---
+
+Human learning splits cleanly into two phases: reasoning about what to do, and practising until the doing becomes cheap. Robotics has been bad at copying that structure. Vision-language-action policies are efficient but rigid - they need fresh human demonstrations whenever the setting shifts. Reasoning agents with robot-control APIs are flexible but slow, because every step costs deliberation and repair. The paper ([arXiv 2611.34675](https://arxiv.org/abs/2611.34675)) proposes to stop choosing between the two and instead let them take turns.
+
+RoboEvo² is built around a reciprocal loop with two directions. In **Policy-to-Harness (P2H)**, the policy's failures become the search signal for a coding agent, which explores three routes - plain code, code plus in-context examples, and code that calls the policy - and then consolidates whatever it verifies into reusable skills, routing strategies and an experience memory. In **Harness-to-Policy (H2P)**, the verified trajectories become supervised training data, and Counterfactual Preference Distillation teaches the policy to prefer a successful correction over a failure that started from the identical state. The improved policy then supplies better motor skills for the next round of search, while its remaining failures redirect that search again.
+
+The numbers are large because the baseline is large. On LIBERO-PRO, standalone success climbs from 11.0% to 84.1%, and hybrid success from 30.4% to 90.5% - all without a single additional human demonstration. RoboTwin C2R shows similar gains with reduced agentic cost, and the system reaches 95.0% hybrid success on a Unitree G1-D, with harness transfer across embodiments.
+
+The interesting part is not the ceiling but the mechanism. A coding agent that can only write code for the robot it has is just another brittle controller. A coding agent whose searches are steered by the failures of a policy that is simultaneously being trained on that agent's successes is a different kind of loop: the policy becomes the curriculum, and the harness becomes the part of the system that learns how to think about the robot.
+
+Source: [arXiv: RoboEvo² - Recursive Robot Self-Improvement via Harness-Policy Co-Evolution](https://arxiv.org/abs/2611.34675)

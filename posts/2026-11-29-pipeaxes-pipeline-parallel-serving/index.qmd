@@ -1,0 +1,20 @@
+---
+title: "PipeAxes: The Chunk Size That Was Secretly Setting Your LLM Serving Latency"
+date: "2026-11-29 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "Pipeline-parallel engines tune one prefill chunk size to control three unrelated things at once - PipeAxes splits them apart and cuts p95 time-to-first-token for short requests from 129.8 s to 512 ms."
+image: "/assets/post-images/2026-11-29-pipeaxes-pipeline-parallel-serving.svg"
+---
+
+Pipeline parallelism is how long-context models get served across PCIe servers and heterogeneous GPU clusters. The standard trick is to split prefill into token chunks so that decode requests are not stalled behind a monolithic prefill pass. The problem is that the chunk size is not one knob but three wearing the same coat. It sets how often model weights have to be reloaded, it sets the size of the activation transfers travelling between pipeline stages, and it sets the GPU batch width - and those three want opposite things. Small chunks reload weights constantly; large chunks keep the GPU busy but delay interactive requests behind them.
+
+PipeAxes ([arXiv 2611.34615](https://arxiv.org/abs/2611.34615)) decouples them. Instead of token chunks, it runs wide prefill batches a few layers at a time, so decodes can slot in between slices of prefill work. A fused Triton Hadamard-INT4 codec compresses the activations, and those compressed tensors travel in independently sized row groups over parallel TCP sockets - so the granularity of the network transfer no longer has to match the granularity of the compute. On top of that sits a scheduler that uses available latency slack to pick batch width, slice depth and row-group size per workload rather than fixing them globally.
+
+The evaluation is a replay of 5,016 requests across 97 traces on A800, RTX 4090 and RTX 3090 hardware. All 74 requests that had latency targets met them, including during a tenfold bandwidth swing. In a four-stage mixture-of-experts pipeline, PipeAxes served requests within their targets at 23.3x the rate of a calibrated pipeline-parallel baseline and 4.44x that of a fixed-chunk configuration. The headline number comes from a mixed 64K-context workload, where p95 time-to-first-token for short requests fell from 129.8 s under native vLLM to 512 ms.
+
+The compression has a price, and it is small and stated: with INT4 transport, MMLU accuracy rose 0.06 percentage points while GSM8K fell 0.46. That is the part worth copying - a serving bug fix that also tells you what you traded away.
+
+Source: [arXiv: PipeAxes - Decoupling Compute and Communication Granularities for Pipeline-Parallel LLM Serving](https://arxiv.org/abs/2611.34615)

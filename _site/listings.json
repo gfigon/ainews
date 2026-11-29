@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-11-29-pipeaxes-pipeline-parallel-serving/index.html",
+      "/posts/2026-11-29-flipvla-bitflip-backdoor-vla/index.html",
+      "/posts/2026-11-29-roboevo-harness-policy-coevolution/index.html",
       "/posts/2026-11-28-world-model-epistemic-uncertainty-jepa-rssm/index.html",
       "/posts/2026-11-28-agent-recovery-security-downgrade-argus/index.html",
       "/posts/2026-11-28-flashprove-zk-verifiable-llm-api/index.html",
