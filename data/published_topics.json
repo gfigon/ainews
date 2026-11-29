@@ -6731,6 +6731,30 @@
       "slugs": [
         "2026-11-28-world-model-epistemic-uncertainty-jepa-rssm"
       ]
+    },
+    {
+      "term": "RoboEvo2 Recursive Robot Self-Improvement Harness-Policy Co-Evolution Policy-To-Harness P2H Coding Agent Search Code Code ICL Code Policy Routes Verified Skills Routing Strategies Experience Memory Harness-To-Policy H2P Counterfactual Preference Distillation CPD Same Starting State LIBERO-PRO Standalone Success 11.0% To 84.1% Hybrid Success 30.4% To 90.5% RoboTwin C2R Reduced Agentic Cost Unitree G1-D 95.0% Hybrid Success Cross-Embodiment Harness Transfer arXiv 2611.34675 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-29-roboevo-harness-policy-coevolution"
+      ]
+    },
+    {
+      "term": "PipeAxes Decoupling Compute And Communication Granularities Pipeline-Parallel LLM Serving Wide Prefill Batches Few Layers At A Time Decodes Between Slices Fused Triton Hadamard-INT4 Codec Independent Row Groups Parallel TCP Sockets Scheduler Latency Slack Batch Width Slice Depth Row Group Size 97 Replays 5,016 Requests A800 RTX 4090 RTX 3090 All 74 Latency Targets Met Tenfold Bandwidth Swing Four-Stage MoE Pipeline 23.3x Calibrated Revisit-PP 4.44x Fixed-4096 With Express Mixed 64K Workload p95 Time To First Token 129.8 s To 512 ms MMLU +0.06 Points GSM8K -0.46 Points arXiv 2611.34615 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-29-pipeaxes-pipeline-parallel-serving"
+      ]
+    },
+    {
+      "term": "FlipVLA Backdoor Attacks On Vision-Language-Action VLA Models Only Through Bit Flips Object-Triggered Backdoor No Retraining Small Fixed Set Of Parameter Bit Flips Two-Stage Selector-Amplifier FC-GELU-FC Structure Selector Trigger-Dependent Response GELU Attenuates Background Amplifier Connected Downstream Weight Action-Relevant Perturbation Channel Screening Discrete Bit Search Modification Budget OpenVLA-OFT GR00T N1.7 Four LIBERO Suites Attack Success Rate 90.22% To 100% Clean Task Success Drop At Most 1.5 Percentage Points arXiv 2611.33810 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-29-flipvla-bitflip-backdoor-vla"
+      ]
     }
   ]
 }
