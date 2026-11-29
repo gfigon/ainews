@@ -1,0 +1,22 @@
+---
+title: "Same Seed, Different Answer: AlphaFold 3 Is Not Reproducible Across Chips"
+date: "2026-11-29 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Identical inputs, weights and seeds on two TPU generations changed the top-ranked protein structure in 18% of predictions - a reproducibility gap that neither AlphaFold 3's docs nor its outputs flag."
+image: "/assets/post-images/2026-11-29-alphafold3-cross-platform-reproducibility.svg"
+---
+
+AlphaFold 3 samples several structures and returns the highest-ranked one, computing each candidate on a single device. In a shared computing cluster, that device might be a TPU v5e today and a TPU v6e tomorrow - or an A100, an H100, an L4, a Xeon node. Floating-point arithmetic is not identical across those chips, so near-tied candidate structures can reorder. The paper ([arXiv 2611.34462](https://arxiv.org/abs/2611.34462)) measures how often that actually flips the answer. Neither the AlphaFold 3 documentation nor its outputs warn about it.
+
+The experiment is deliberately boring in design and deliberately uncomfortable in result. Identical inputs, weights, seeds and settings were run on two Google TPU generations (v5e, v6e), three NVIDIA GPUs (L4, A100, H100) and an Intel Xeon CPU across 60 protein-ligand complexes with five seeds each - 300 predictions per comparison axis. Switching between TPU generations changed the top-ranked sample in **18.0%** of predictions. Recompiling never changed the outcome on either TPU, but did so in **7.3%** of cases on the L4 GPU. Between the A100 and H100 the device swap mattered more than recompilation did, even though AlphaFold 3's developers had separately verified numerical accuracy on both.
+
+And yet the structures barely moved. The top-ranked pose flipped between correct and incorrect in only 3.3% to 3.7% of predictions, against roughly 10% for drawing a fresh seed. Those flips almost always traced back to a single validity check, with the ligand sitting within 2 angstroms of the correct pose. Follow-ups reproduced the effect on 72 new targets and between the TPUs and the CPU. The exploratory analysis points at near-tied candidates as the mechanism: these are ties that the ordering of floating-point round-off breaks one way or the other.
+
+The practical recommendation is unglamorous and cheap - report the device, and report every near-tied sample, not just the winner. A float32 trunk with full-precision matrix products made all five accelerators agree on nearly every prediction.
+
+The broader lesson is that reproducibility is now an infrastructure property, not a modelling one. The same input, the same seed and the same weights are no longer a sufficient provenance record once a job can land on different silicon, and the fix is not a better model but a stricter reporting convention.
+
+Source: [arXiv: Same Seed, Different Top Prediction - Cross-Platform Reproducibility of AlphaFold 3 Inference on TPUs, GPUs, and CPUs](https://arxiv.org/abs/2611.34462)

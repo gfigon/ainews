@@ -6755,6 +6755,22 @@
       "slugs": [
         "2026-11-29-flipvla-bitflip-backdoor-vla"
       ]
+    },
+    {
+      "term": "Same Seed Different Top Prediction Cross-Platform Reproducibility AlphaFold 3 Inference TPUs GPUs CPUs Highest-Ranked Sampled Structure Floating-Point Differences Between Devices TPU v5e v6e NVIDIA L4 A100 H100 Intel Xeon 60 Protein-Ligand Complexes Five Seeds Each 300 Predictions Switching TPU Generations Changed Top-Ranked Sample 18.0% Recompiling Never Changed On Either TPU 7.3% On L4 GPU Between A100 And H100 Device Swap Exceeded Recompilation Pose Switched Correct Incorrect 3.3% To 3.7% Versus About 10% For New Seed Ligand Within 2 Angstroms Follow-Ups 72 New Targets Near-Tied Candidates Report Device And Every Near-Tied Sample Float32 Trunk Full-Precision Matrix Products All Five Accelerators Agree arXiv 2611.34462 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-29-alphafold3-cross-platform-reproducibility"
+      ]
+    },
+    {
+      "term": "Single-Database Rewards Are Hackable Counterfactual Execution For Trustworthy Text-to-SQL RL Counterfactual-Database CF Reward Hidden Code-Generated Copies Strict Form Mean Form 1302 Synthetic Audit Questions Buggy Queries Paid In Full 29.5% To 16.8% Reward Hacks 54.1% To 1.9% Rejected 0 Of 2847 Correct Queries Family-Blind Generator Controlled GRPO Comparison 3.35B Model Three Seeds Per Arm In-Domain Accuracy 8.4% Vs 11.7% Rewards Disagreed On Only 5-7% Of Rollouts Spider Gained 1.6 Points One Seed Reverses Both Signs arXiv 2611.34363 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-29-counterfactual-text-to-sql-rl-rewards"
+      ]
     }
   ]
 }
