@@ -1,0 +1,20 @@
+---
+title: "llama.cpp on AMD, Tracked Weekly: 11 Builds Later, the Numbers Went Down"
+date: "2026-11-29 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - AI Tools & Frameworks
+summary: "The ggml-org llama.cpp benchmark dashboard puts 11 weekly llama.cpp builds on Radeon 8060S and Radeon AI Pro R9700S into one public dataset - and the longitudinal view shows build-to-build noise larger than any speedup."
+image: "/assets/post-images/2026-11-29-llamacpp-amd-benchmark-dashboard.svg"
+---
+
+Hugging Face's ggml-org team has published a [llama.cpp x AMD benchmark dashboard](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) backed by a public data bucket, so every weekly llama.cpp build on AMD hardware can be compared against every earlier one. The dashboard covers two GPUs - Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201) - on an AMD EPYC 9655 host with the ROCm backend, running `llama-bench` with Flash Attention both on and off, 10 repetitions per configuration, driven by scheduled CI in `llama-install.sh`.
+
+The raw dataset is the interesting part: 1,000 JSONL files across 11 builds (b10066 to b11370), ten models (Qwen3.5-0.8B, Qwen3.6-27B, Qwen3.6-35B-A3B, Qwen3.8-27B, four gemma-4 variants, gpt-oss-20b and gpt-oss-120b) and quants from Q3_K_M up to BF16. Two workloads: PP512 (512 prompt tokens, no generation) and TG128 (128 generated tokens), both from an empty context.
+
+The snapshot from the newest build is respectable. On the 8060S, gpt-oss-20b in Q4_K_M generates at 75.3 tok/s with Flash Attention on (73.4 off) and processes prompts at 1,748 tok/s versus 1,573 without FA - an 11% gain from one flag. Quantization matters more than precision on that card: Qwen3.5-0.8B in BF16 manages 94.3 tok/s, Q8_0 164.2, Q3_K_M 212.5. On the R9700S, Qwen3.5-0.8B Q4_K_M hits 20,570 tok/s prompt processing and 245 tok/s generation with FA on.
+
+The reason to publish a dashboard instead of a benchmark table is visible in the time series. gpt-oss-20b Q4_K_M on the 8060S fell from 79.7 tok/s at b10066 to 75.3 at b11370 - a 5.4% regression across eleven releases - while Qwen3.5-0.8B stayed flat (205.0 to 206.7). On the R9700S, Qwen3.5-0.8B PP512 swung 16,796 to 15,303 to 20,564 tok/s across three consecutive builds: a 34% jump between adjacent binaries. Anyone quoting a single "X tok/s on Ryzen" number is quoting noise; the value of the dataset is precisely that it makes that visible.
+
+Source: [Hugging Face Blog: Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)

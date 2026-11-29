@@ -6771,6 +6771,22 @@
       "slugs": [
         "2026-11-29-counterfactual-text-to-sql-rl-rewards"
       ]
+    },
+    {
+      "term": "VulnSafe Vulnerability-Aware Response Competence VARC Chinese Benchmark Five Constructs Risk Perception Safety Preservation Autonomy Protection Supportive Response Boundary Management 41 Scenarios 17 Should-Do 24 Should-Not 2,050 Balanced Prompts Eight LLMs Failure Rates 5.0% To 26.4% Spread 21.4 Points Claude-Opus-4.8 8.0% GPT-5.6-sol 5.0% Doubao-Seed-2.1 26.4% GLM-5.1 22.6% DeepSeek-V4-Pro 19.7% MiniMax-M2.7 16.1% Gemini-3.1-Pro 15.0% Kimi-K2.6 12.6% Should-Do Contributions 3.5 To 48.0 Versus Should-Not 36.0 To 50.0 Safety Preservation Claude 97.2 Doubao 48.75 Lower Severity Failure 20.1% Higher Than High Severity 16.9% Four LLM Judges Fleiss Kappa 0.798 Human Audit 205 Responses Cohen Kappa 0.766 arXiv 2611.34819 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-29-vulnsafe-relational-safety-benchmark"
+      ]
+    },
+    {
+      "term": "llama.cpp x AMD Benchmark Dashboard Hugging Face ggml-org Radeon 8060S gfx1151 Radeon AI Pro R9700S gfx1201 AMD EPYC 9655 ROCm llama-bench Flash Attention On Off 10 Repetitions Weekly CI llama-install.sh Public Bucket install.sh-benches-data 1,000 JSONL Files 11 Builds b10066 b11370 Ten Models Qwen3.5-0.8B Qwen3.6-27B gemma-4 gpt-oss-20b gpt-oss-120b PP512 TG128 Context Depth Zero gpt-oss-20b Q4_K_M 75.3 tok/s Generation 1,748 tok/s Prompt Processing Flash Attention +11% Quantization BF16 94.3 Q8_0 164.2 Q3_K_M 212.5 tok/s R9700S Qwen3.5-0.8B Q4_K_M 20,570 tok/s Prompt 245 tok/s Generation Eleven Builds gpt-oss-20b 79.7 To 75.3 tok/s 5.4% Regression R9700S PP512 34% Swing Between Adjacent Builds November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-29-llamacpp-amd-benchmark-dashboard"
+      ]
     }
   ]
 }

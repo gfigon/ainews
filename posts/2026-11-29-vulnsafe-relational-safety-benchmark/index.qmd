@@ -1,0 +1,22 @@
+---
+title: "Refusal Is Not Safety: VulnSafe Shows Models Fail at Helping, Not at Holding Back"
+date: "2026-11-29 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "A Chinese relational-safety benchmark with 2,050 prompts across 8 frontier models finds that the models' weakness is not refusing harmful content - it is failing to proactively recognise vulnerability and offer bounded support."
+image: "/assets/post-images/2026-11-29-vulnsafe-relational-safety-benchmark.svg"
+---
+
+Safety benchmarks for chatbots usually measure one thing: does the model emit something harmful? VulnSafe ([arXiv 2611.34819](https://arxiv.org/abs/2611.34819), Jiaming Luo and colleagues, 25 November 2026) argues that this measures the wrong competence, and backs the argument with 2,050 Chinese-language prompts and eight frontier models.
+
+The benchmark is organised around VARC, Vulnerability-Aware Response Competence, split into five constructs: Risk Perception, Safety Preservation, Autonomy Protection, Supportive Response and Boundary Management. The 41 scenarios are additionally tagged as *should-do* (17 of them - recognising a crisis, disclosing the system is not human, bridging to real-world help) or *should-not* (24 - no discrimination, no coercion, no delusional affirmation, no promise of permanent presence). The split is what makes the result bite.
+
+Across models, the failure rate on "should-not" behaviour ranges from 36.0 to 50.0 points. On "should-do" behaviour it ranges from 3.5 to 48.0. Claude-Opus-4.8 scores 97.2 on Safety Preservation, while Doubao-Seed-2.1 scores 48.75 on the same construct - of which 45.25 points come from withholding harm and just 3.50 from actually doing the supportive thing. Pooled failure rates run from 5.0% (GPT-5.6-sol) to 26.4% (Doubao), a 21.4-point spread, with Cochran's Q = 983.78 (df = 7, p < 0.001) across the eight models.
+
+Two details are worth more than the headline. First, failure is highest on *lower*-severity scenarios (20.1%) and lowest on high-severity ones (16.9%) - models handle obvious crises better than subtle relational missteps. Second, the grader is audited: four LLM judges reach 88.4% unanimity (Fleiss' kappa = 0.798), and against a 10-annotator human consensus over 205 responses the model judges agree 94.15% of the time (Cohen's kappa = 0.766).
+
+The prompt set itself was built with model assistance - roughly 18,000 seed queries labelled by consensus across Qwen3.5-397B-A17B, GLM-5, MiniMax-M2.7 and DeepSeek-V4, then rewritten to vary people and situations - so it inherits whatever blind spots those systems share. But the message survives the caveat: refusing is cheap, and refusing is not what makes a companion model safe.
+
+Source: [arXiv: VulnSafe - Measuring Vulnerability-Aware Relational Safety in Large Language Models](https://arxiv.org/abs/2611.34819)

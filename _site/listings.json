@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-11-29-llamacpp-amd-benchmark-dashboard/index.html",
+      "/posts/2026-11-29-vulnsafe-relational-safety-benchmark/index.html",
       "/posts/2026-11-29-counterfactual-text-to-sql-rl-rewards/index.html",
       "/posts/2026-11-29-alphafold3-cross-platform-reproducibility/index.html",
       "/posts/2026-11-29-pipeaxes-pipeline-parallel-serving/index.html",
