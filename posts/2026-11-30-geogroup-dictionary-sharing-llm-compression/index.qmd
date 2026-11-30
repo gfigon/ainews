@@ -1,0 +1,22 @@
+---
+title: "Compressing LLMs Without Retraining: Shared Dictionaries, Kept Geometry"
+date: "2026-11-30 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "GeoGroup shares sparse dictionaries across arbitrary groups of projections instead of pairs, preserves each layer's activation geometry with a preconditioned conjugate-gradient solver, and at 40% compression keeps 95-98% of dense accuracy on Llama-3-8B and Qwen3.5-9B while beating the best pairwise method by up to 10 points - with a 1.13x decode speedup on Qwen3.8-27B and no retraining at all."
+image: "/assets/post-images/2026-11-30-geogroup-dictionary-sharing-llm-compression.svg"
+---
+
+Compression methods that share one representation across several projections of an LLM have a problem: every projection sees a different input distribution, so a dictionary fitted to pooled statistics flattens exactly the geometry that made those layers distinguishable. A new paper ([arXiv 2611.37838](https://arxiv.org/abs/2611.37838), 27 November 2026) argues the fix is not a better dictionary but a better solver.
+
+**GeoGroup** is a **training-free** framework that shares sparse dictionaries across groups of *arbitrary size* - not just pairs - while preserving each projection's activation geometry, using a **matrix-free preconditioned conjugate-gradient solver**. Because the dictionary's cost is now spread over more projections, the freed budget buys richer sparse coefficients instead of being spread thin. Ablations point to a practical default: **consecutive grouping with the Jacobi preconditioner** for low cost, with pooled preconditioning buying more accuracy at higher price.
+
+The accuracy numbers are what make it credible. At **40% nominal compression** of attention and MLP projections, consecutive groups of sixteen retain **95.5%** and **97.7%** of dense seven-task accuracy on **Llama-3-8B** and **Qwen3.5-9B**, improving on GeoPair - the previous state-of-the-art pairwise factorisation - by **6.11** and **10.01** percentage points. The advantage holds across **Llama-3.2-1B, Phi-4 and Gemma-3-4B**, where the gains are **5.23**, **6.84** and **10.18** points at the same compression ratio.
+
+The production-scale check is the interesting one: selective gate-up compression of **Qwen3.8-27B at CR 0.6** lands at **74.04%** average accuracy against **74.37%** for the dense model, while accelerating full-model decode by **1.13x**. That is the trade most serving stacks actually want - near-lossless quality with a measurable latency win, and no fine-tuning run.
+
+The angle worth keeping: the headline number is not the compression ratio, it is the **10-point gap over a pairwise baseline**. It suggests that most of the remaining loss in shared-dictionary compression comes from how many layers are forced to share and how well their differing geometry is respected - not from sparsity itself.
+
+Source: [arXiv: Scalable Geometry-Preserving Dictionary Sharing for LLM Compression](https://arxiv.org/abs/2611.37838)

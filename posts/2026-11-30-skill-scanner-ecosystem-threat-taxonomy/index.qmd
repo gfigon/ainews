@@ -1,0 +1,22 @@
+---
+title: "A Clean Scan Is Not a Safe Skill: Inside the Blind Spots of Agent Skill Scanners"
+date: "2026-11-30 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "Comparing four commercial scanners on 386 marketplace Skills and three open-source scanners on 350 malicious ones shows they rarely look at the same things - 82.4% of malicious Skill-Mechanism pairs were flagged by only one scanner, and 85.5% of malicious Skills hide two or more attack mechanisms behind a single name."
+image: "/assets/post-images/2026-11-30-skill-scanner-ecosystem-threat-taxonomy.svg"
+---
+
+Agent Skills are spreading faster than the tools meant to vet them, and the vetting tools disagree with each other constantly. A new study ([arXiv 2611.36948](https://arxiv.org/abs/2611.36948), 27 November 2026) does the unglamorous work of comparing them directly - and the result is not that scanners are weak, but that they are looking at different things.
+
+The authors first built a taxonomy of Skill threats by **Source**, **Mechanism** and **Target**, synthesised from **34 academic papers** and **15 industry reports, standards and frameworks**, plus benchmark labels and the rule sets of the scanners themselves. The point of the taxonomy is to tell apart two reports that describe the *same* behaviour from two reports that describe *additional* risk. Then they compared public reports from **four scanners across 386 marketplace Skills**, and ran **350 Skills labelled malicious by MalSkillBench** through **three open-source scanners**, comparing the **317 Skills** that all three returned results for.
+
+The numbers are the story. Counting each (Skill, Mechanism) pair only once, **79.9% of marketplace pairs and 82.4% of malicious-Skill pairs appeared in exactly one scanner's reports**. The scanners' native categories often simply omit threat information, or overlap in scope so much that a pair flagged twice may or may not be the same finding. So a Skill that comes back clean from your scanner has usually been looked at through one narrow lens - not checked and found benign.
+
+The second half is scarier. Among the malicious Skills, **85.5% have at least two distinct Mechanisms** and **53.3% hit at least two distinct Targets**. Malicious Skills are not single-trick: they exfiltrate *and* escalate *and* persist, and a scanner that reports one mechanism has said very little about the rest. This is the same shape of problem as tool poisoning, where the payload hides in a field a scanner does not parse - except here it is compounded by the reporting layer itself.
+
+The practical lesson for anyone running a marketplace or an agent with installable Skills: treat a scanner report as **partial coverage, not a verdict**, and combine tools rather than trusting the one with the cleanest output. Deduplicating alerts across scanners - the whole reason the taxonomy was built - is what turns four noisy feeds into a usable signal.
+
+Source: [arXiv: Skill or Threat? Risks and Scanner Gaps in the Large Language Model Skill Ecosystem](https://arxiv.org/abs/2611.36948)
