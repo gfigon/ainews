@@ -1,0 +1,24 @@
+---
+title: "The Harness Is Half the Agent: MultiVerse Scores Tool Use Across Five Different Rigs"
+date: "2026-11-30 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "MultiVerse simulates 35 real services with 809 tools and scores twelve models under a bare loop and four end-user harnesses, finding no harness is consistently best and that 29.5% of multi-turn attempts never ask the user for missing information."
+image: "/assets/post-images/2026-11-30-multiverse-tool-use-benchmark-harnesses.svg"
+---
+
+Tool-use benchmarks usually measure a model in a clean room: a loop, a tool schema, a task, a verifier. MultiVerse ([arXiv 2611.37957](https://arxiv.org/abs/2611.37957), 27 November 2026) argues that this setup hides the thing users actually experience - the harness. OpenClaw and Hermes are named directly in the paper as examples of end-user harnesses that change how a model behaves.
+
+The benchmark simulates **35 real-world services with 809 tools** in a self-contained sandbox. Tasks are deliberately awkward: requests are incomplete or constrained, so the agent has to ask a reticent user simulator for the missing piece, and behavioural instructions test whether steering survives a multi-turn exchange. Twelve models - nine proprietary, three open-weight - are run on identical tasks under one bare harness (a plain loop) and four end-user harnesses.
+
+The results argue against any single "best" configuration. The strongest model-harness pair reaches a mean success rate of **70.0%**; the best open-weight model reaches **52.4%**. On average, end-user harnesses perform nearly identically to the bare harness - but that average hides large gains and large losses for particular model-harness-setting combinations. No harness is consistently best across models.
+
+The second finding is a behavioural one that no amount of scaffold tuning seems to fix: in the multi-turn setting, **29.5% of attempts end without the agent ever consulting the user** for information it needed in order to solve the task. The harness can make an agent more capable and it can still leave the user uninformed.
+
+The authors are careful about a failure mode most agent papers gloss over: distinguishing an agent failure from an error introduced by the infrastructure, the harness integration, the user simulator or the verifier itself. That is why the benchmark ships its own sandbox rather than calling live services - a bug in a mock backend would otherwise be scored as model incompetence.
+
+Taken together the message is uncomfortable for leaderboards: a tool-use score is a property of a model-harness pair, not of a model. Any comparison that reports one number without naming the rig is under-specified.
+
+Source: [arXiv: MultiVerse - A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](https://arxiv.org/abs/2611.37957)

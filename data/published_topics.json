@@ -6787,6 +6787,30 @@
       "slugs": [
         "2026-11-29-llamacpp-amd-benchmark-dashboard"
       ]
+    },
+    {
+      "term": "MultiVerse Trustworthy Tool-Use Benchmark Real-World Task Delegation Under Harnesses 35 Real-World Services 809 Tools Self-Contained Sandbox 9 Proprietary 3 Open-Weight Models Bare Harness Four End-User Harnesses Hermes OpenClaw Multi-Turn Reticent User Simulator Mean Success Rate 70.0% Open-Weight 52.4% 29.5% Never Consulted The User Instruction-Following Weaknesses No Harness Consistently Best Agent Failures Versus Infrastructure Errors arXiv 2611.37957 November 2026",
+      "count": 1,
+      "last_published": "2026-11-30",
+      "slugs": [
+        "2026-11-30-multiverse-tool-use-benchmark-harnesses"
+      ]
+    },
+    {
+      "term": "PocketRL Training a 7B Language Model with Reinforcement Learning on One RTX 5090 ActGRA Gradient Optimizer State Projected Onto Small Basis Fitted To Layer Input Activations QR Factorisation 16-Bit Weights Half Extra Byte Per Weight Carries Rounding Error No CPU Offloading Memory Reduction 84% 7B Under 8 Hours 4.71 US Dollars Under 9% Cost 27B Training Step Cost Reduction 77% Four GPUs arXiv 2611.37942 November 2026",
+      "count": 1,
+      "last_published": "2026-11-30",
+      "slugs": [
+        "2026-11-30-pocketrl-rlvr-single-rtx-5090"
+      ]
+    },
+    {
+      "term": "Critical Model Lifecycle Dependency for Scientific Progress ACL Anthology Audit 74,029 Papers 2018-2026 Nearly Half Papers Run Closed Models OpenAI 95% Of Closed Model Papers 71.6% Use Deprecated Version One Third Already Shut Down Only 14% Report Exact Snapshot Version Usage Diffuses Unevenly By Institution Venue Geography Wealth Model-Usage Checklist Reproducibility Reported Property arXiv 2611.37612 November 2026",
+      "count": 1,
+      "last_published": "2026-11-30",
+      "slugs": [
+        "2026-11-30-critical-model-lifecycle-dependency-acl-audit"
+      ]
     }
   ]
 }

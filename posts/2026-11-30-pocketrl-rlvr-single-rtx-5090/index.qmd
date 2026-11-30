@@ -1,0 +1,20 @@
+---
+title: "PocketRL Fits a 7B Model and Its Verifier on One RTX 5090 - for $4.71"
+date: "2026-11-30 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "PocketRL cuts the memory needed to train a 7B model with reinforcement learning from verifiable rewards by 84%, fitting the whole job on a single RTX 5090 and finishing a competitive run in under eight hours for 4.71 US dollars."
+image: "/assets/post-images/2026-11-30-pocketrl-rlvr-single-rtx-5090.svg"
+---
+
+Reinforcement learning with verifiable rewards (RLVR) is the default recipe for post-training reasoning models, and its default cost is a rack of datacentre GPUs. PocketRL ([arXiv 2611.37942](https://arxiv.org/abs/2611.37942), 27 November 2026) attacks the memory bill rather than the algorithm, and the headline is that a 7B model plus its training loop now fits on a single RTX 5090.
+
+Two ideas do the work. First, **ActGRA**: each layer's gradient and optimizer state are projected onto a small basis fitted to that layer's own input activations via a QR factorisation. The paper's claim is that such a basis retains far more of the gradient than the random projections used in prior low-memory work - so you can throw away most of the optimizer state without losing learning signal. Second, **16-bit weights with a half-byte error budget**: each weight carries half an extra byte recording its rounding error, which stops small updates from being silently dropped by the quantisation. The same 16-bit weights are reused for inference, so no separate precision path is needed.
+
+The result: **memory use for training a 7B model falls by 84%**. PocketRL trains a competitive 7B model in **under 8 hours on one RTX 5090 for $4.71** - under 9% of the cost of comparable runs - and cuts the cost of a 27B training step by more than 77% versus similar code bases. A 27B model needs only four such GPUs, with no CPU offloading, which matters because offloading is usually where the wall-clock time goes.
+
+The caveat is that "competitive" is doing quiet work in that sentence: this is about cost per unit of capability, not a new state of the art. What it really changes is who can run the loop. If RLVR experiments fit on a card a researcher already owns, the set of ideas that get tested grows - and the interesting failures, which tend to live in the long tail of tasks and reward design, are exactly the ones a hardware budget usually filters out.
+
+Source: [arXiv: PocketRL - Training a 7B Language Model with Reinforcement Learning on One RTX 5090](https://arxiv.org/abs/2611.37942)

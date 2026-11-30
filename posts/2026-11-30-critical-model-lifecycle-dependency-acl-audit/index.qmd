@@ -1,0 +1,22 @@
+---
+title: "The Instruments Are Disappearing: 74,029 Papers Later, Closed Models Are Already Rotting Out of Science"
+date: "2026-11-30 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "An audit of 74,029 ACL Anthology papers finds that nearly half now run closed models, that 71.6% of those papers use a version already deprecated, that a third use a model already shut down, and that only 14% report an exact snapshot."
+image: "/assets/post-images/2026-11-30-critical-model-lifecycle-dependency-acl-audit.svg"
+---
+
+The argument that science leans on proprietary models is usually made with vibes. "Critical Model Lifecycle Dependency for Scientific Progress" ([arXiv 2611.37612](https://arxiv.org/abs/2611.37612), 27 November 2026) makes it measurable: the authors extract every model referenced by **74,029 papers published in the ACL Anthology between 2018 and 2026**, together with author affiliations and countries.
+
+The picture is worse than "dependency". Since ChatGPT's release, **nearly half of all papers run a closed model** from OpenAI, Google or Anthropic - and OpenAI models appear in 95% of those papers. The decay has already happened: among closed-model papers, **71.6% use at least one model version that has since been deprecated**, and a third use one that has already been shut down entirely, meaning the experiment cannot be re-run through any official interface at all.
+
+Reporting is the weak link. Only **14% of closed-model mentions include an exact snapshot version**, so there is no standard way to tell a colleague which artefact produced a number in the first place. The authors also show that model usage diffuses unevenly - stratified by institution, venue, geography and wealth - which turns a reproducibility problem into a distribution problem.
+
+Their proposed fix is unglamorous and practical: a model-usage checklist covering each model's exact version, access platform, lifecycle status, a replicability-after-retirement plan, and cost - a codebook for authors and reviewers of LLM-mediated science. The framing is deliberate: reproducibility should be a *reported property* of a paper, in the same way a dataset's licence and a code repo's commit hash are.
+
+The uncomfortable implication is that a meaningful slice of the recent NLP literature is already unverifiable, and no amount of downstream care can rebuild it. A paper that pinned "GPT-5.2" and ran it on a platform that no longer exists has produced a result that can no longer be checked - only re-estimated.
+
+Source: [arXiv: Critical Model Lifecycle Dependency for Scientific Progress](https://arxiv.org/abs/2611.37612)
