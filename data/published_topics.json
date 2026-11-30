@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "term": "Samsung \u20ac1B Mistral Stake \u20ac20B Valuation Investment France",
+      "term": "Samsung €1B Mistral Stake €20B Valuation Investment France",
       "count": 1,
       "last_published": "2026-07-22",
       "slugs": [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "term": "OpenAI Broadcom Jalape\u00f1o Custom Inference Chip",
+      "term": "OpenAI Broadcom Jalapeño Custom Inference Chip",
       "count": 1,
       "last_published": "2026-06-25",
       "slugs": [
@@ -5427,7 +5427,7 @@
       ]
     },
     {
-      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck T\u00fcbingen AI Center arXiv 2610.40831 October 2026",
+      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck Tübingen AI Center arXiv 2610.40831 October 2026",
       "count": 1,
       "last_published": "2026-11-03",
       "slugs": [
@@ -6826,6 +6826,22 @@
       "last_published": "November 2026",
       "slugs": [
         "2026-11-30-masar-confidence-guided-lora-merging"
+      ]
+    },
+    {
+      "term": "Skill or Threat? Risks and Scanner Gaps in the Large Language Model Skill Ecosystem Threat Taxonomy Source Mechanism Target 34 Academic Papers 15 Industry Reports Standards Frameworks 386 Marketplace Skills Four Scanners 350 MalSkillBench Malicious Skills Three Open-Source Scanners 317 Skills With Results From All Three 79.9% Marketplace Pairs 82.4% Malicious Pairs Only One Scanner 85.5% At Least Two Mechanisms 53.3% At Least Two Targets Partial Coverage Not A Verdict Cross-Scanner Deduplication arXiv 2611.36948 November 2026",
+      "count": 1,
+      "last_published": "2026-11-30",
+      "slugs": [
+        "2026-11-30-skill-scanner-ecosystem-threat-taxonomy"
+      ]
+    },
+    {
+      "term": "GeoGroup Scalable Geometry-Preserving Dictionary Sharing for LLM Compression Training-Free Cross-Layer Sparse Dictionaries Groups Of Arbitrary Size Preserving Activation Geometry Matrix-Free Preconditioned Conjugate-Gradient Solver Consecutive Grouping Jacobi Preconditioner Pooled Preconditioning 40% Nominal Compression Attention MLP Projections Groups Of Sixteen 95.5% 97.7% Dense Seven-Task Accuracy Llama-3-8B Qwen3.5-9B Beats GeoPair 6.11 10.01 Points Llama-3.2-1B Phi-4 Gemma-3-4B 5.23 6.84 10.18 Selective Gate-Up Compression Qwen3.8-27B CR 0.6 74.04% Versus 74.37% Dense 1.13x Full-Model Decode arXiv 2611.37838 November 2026",
+      "count": 1,
+      "last_published": "2026-11-30",
+      "slugs": [
+        "2026-11-30-geogroup-dictionary-sharing-llm-compression"
       ]
     }
   ]
