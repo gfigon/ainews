@@ -1,0 +1,22 @@
+---
+title: "Not All LoRAs Deserve to Be Flattened: Merging by Expert Confidence"
+date: "2026-11-30 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "MASAR merges LoRA experts without labels by measuring each one's decision margin and flattening its spectrum only as much as its own confidence warrants - beating the best label-free baseline by over 7 accuracy points on CLIP ViT-B/32 and even surpassing merges tuned on labelled data."
+image: "/assets/post-images/2026-11-30-masar-confidence-guided-lora-merging.svg"
+---
+
+Merging LoRA experts is cheap and lossy at the same time. The standard fix for the interference between specialists is to flatten the spectrum of each adapter's weights before combining them - and that flattening also flattens what the expert had learned. A new method ([arXiv 2611.37767](https://arxiv.org/abs/2611.37767), 27 November 2026) argues the uniform treatment is the mistake, not the technique.
+
+**MASAR** (margin-aware spectral adaptation) reads confidence straight out of each expert: the **margin** between its top two class scores. Low-confidence experts merge best when flattened all the way; confident experts need more of their spectrum intact. So the amount of flattening becomes a per-expert quantity rather than a global hyperparameter.
+
+The method is unusually cheap to run. It needs **one unlabeled example per task** to compute the margin, and because a single example probes few input directions, those directions are completed by the ones already encoded in the LoRA weights. The result is a **closed-form merge** - no labels, no training, no hyperparameter search.
+
+The numbers are strong for a method with those constraints. On CLIP ViT-B/32, MASAR beats the best label-free baseline by **more than 7 accuracy points**. It also surpasses merges that were tuned on labelled data, and takes the best label-free average on both ViT-L/14 and language tasks with Llama-3-8B - the case that matters, since merging adapters for a 7B model is exactly where label-hungry tuning stops being practical.
+
+The angle worth keeping: experts in a merged model are not interchangeable, and neither are the operations you apply to them. A single global flattening coefficient assumes every specialist learned the same task with the same certainty. It does not, and the damage shows up as merged models that are merely a little worse everywhere rather than obviously broken somewhere.
+
+Source: [arXiv: Let Expert Confidence Guide LoRA Merging - Margin-Aware Spectral Adaptation](https://arxiv.org/abs/2611.37767)

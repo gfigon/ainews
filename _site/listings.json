@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-11-30-human-reviewers-llm-security-patch-provenance/index.html",
+      "/posts/2026-11-30-masar-confidence-guided-lora-merging/index.html",
       "/posts/2026-11-30-critical-model-lifecycle-dependency-acl-audit/index.html",
       "/posts/2026-11-30-multiverse-tool-use-benchmark-harnesses/index.html",
       "/posts/2026-11-30-pocketrl-rlvr-single-rtx-5090/index.html",

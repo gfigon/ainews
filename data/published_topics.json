@@ -6811,6 +6811,22 @@
       "slugs": [
         "2026-11-30-critical-model-lifecycle-dependency-acl-audit"
       ]
+    },
+    {
+      "term": "Human Reviewers Attitudes Toward LLM-generated Security Patches Controlled Experiment 125 Participants 111 Masters Students Three Universities 14 Professionals Three Companies Software Development Cybersecurity Four Real-World Vulnerabilities Two Plausible Patches Each GPT-4o Claude 3.7 Sonnet Provenance Hidden Participants Told One Patch Human-Authored Reconsider Switch Bias Acknowledged Participants More Likely To Switch Most Ignored Provenance Favoured Patches That Explain The Fix Preserve Original Functionality Easy To Install arXiv 2611.37680 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-30-human-reviewers-llm-security-patch-provenance"
+      ]
+    },
+    {
+      "term": "Let Expert Confidence Guide LoRA Merging Margin-Aware Spectral Adaptation MASAR Model Merging LoRA Experts Interference Spectrum Flattening Per-Expert Amount Confidence Margin Top Two Class Scores One Unlabeled Example Per Task Directions From LoRA Weights Closed-Form Merge No Labels No Training No Hyperparameter Search CLIP ViT-B/32 More Than 7 Accuracy Points Over Best Label-Free Baseline Surpasses Label-Tuned Merges Best Label-Free Average ViT-L/14 Llama-3-8B Language Tasks arXiv 2611.37767 November 2026",
+      "count": 1,
+      "last_published": "November 2026",
+      "slugs": [
+        "2026-11-30-masar-confidence-guided-lora-merging"
+      ]
     }
   ]
 }
