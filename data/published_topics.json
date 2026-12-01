@@ -6867,6 +6867,22 @@
       "slugs": [
         "2026-12-01-ldv-rsi-local-self-improvement-verifier"
       ]
+    },
+    {
+      "term": "Granite Docling V2 IBM Compact Vision-Language Models Document Conversion DocLang 0.9 Open Specification LF AI & Data IBM NVIDIA Red Hat ABBYY HumanSignal Single-Token Tags Location Coordinates OTSL Tables LaTeX Formulas 2B 500M Density Router Granite 4.0 1B 350M Pruned Distilled Four-Stage Training RL Verifiable Rewards Element-Level Credit Assignment Prefix-Conditioned Rollouts Validity Gate 95.8 94.0 Content 1-1-NED Ten Benchmarks 20502 Pages 18.5 Pages Per Second H100 Dots Mocr 93.5 Apache 2.0 December 2026",
+      "count": 1,
+      "last_published": "2026-12-01",
+      "slugs": [
+        "2026-12-01-granite-docling-v2-doclang-structured-documents"
+      ]
+    },
+    {
+      "term": "Two Bits per Weight One Demo per Task Data-Efficient W2A4 Quantization of VLA Models OpenVLA-OFT LIBERO BF16 97.33% GPTQ 36.50% OmniQuant 19.83% RTN 16.83% Three-Stage Groupwise Clipping Blockwise Low-Rank Correction Frozen W4A4 Teacher Global Action Refinement Folding Corrections Into W2 Codes 224 Projections 32 Language Blocks Groups Of 64 One Demonstration Per Task 320 Observations 0.12% Two Demonstrations 79.00% Four Demonstrations 86.33% 13.9 Hours Single RTX 3090 Peak Memory 15.83 To 4.99 GB Unoptimized LoRA Branch 3.7x Slower 738.25 ms Eight-Action Prediction Packed Runtime Fused CUDA Kernels 3.3x Faster Within 12% BF16 Latency December 2026",
+      "count": 1,
+      "last_published": "2026-12-01",
+      "slugs": [
+        "2026-12-01-two-bits-per-weight-w2a4-vla-quantization"
+      ]
     }
   ]
 }
