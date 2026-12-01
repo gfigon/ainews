@@ -1,0 +1,24 @@
+---
+title: "Millie 2 Streams a 177B Model on a 12 GB Phone at Million-Token Context"
+date: "2026-12-01 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "By predicting which mixture-of-experts weights it will need and biasing sparse attention toward history blocks already resident in RAM, Millie 2 runs a compressed Qwen3.8-Flash-Next on an iPhone 18 Pro - 14.1 tokens/s short, 9.9 tokens/s over a million-token document - even though weights plus KV cache total 69.5 GB."
+image: "/assets/post-images/2026-12-01-millie-2-177b-phone-million-token-context.svg"
+---
+
+The arithmetic looks impossible until you notice it is not "fit the model on the phone" but "never fit the whole model at once". Millie 2 adapts **Qwen3.8-Flash-Next** (177B text parameters) into a checkpoint that occupies **56.3 GB** after compression, and adds **13.1 GB** of keys and values at one million tokens of context - **69.5 GB** total, against an iPhone 18 Pro with **12 GB** of RAM ([arXiv 2611.41874](https://arxiv.org/abs/2611.41874), 30 November 2026).
+
+The trick is that a single token needs only about **6.7 billion parameters** of that. The model is a mixture-of-experts, so each layer routes the token through a handful of feed-forward experts drawn from a much larger set, and its sparse attention layers select slices of the history rather than all of it. The phone's flash storage holds every candidate; RAM only needs the winners.
+
+Two mechanisms turn that into a working system. The first is **expert streaming**: the model predicts which experts a layer will use and favours those whose weights are already resident, so it reuses RAM instead of refetching. The second is **Residency-Biased Attention (RBA)** - an earlier layer scores a compact index of the whole history and gives a bonus to blocks whose keys and values are already in RAM. Missing blocks are fetched while earlier layers are still computing, so the fetch overlaps with arithmetic instead of stalling it.
+
+The result is not a demo of a toy model. Throughput is **14.1 tokens/s** at short context and **9.9 tokens/s** when answering a question about a million-token document - a regime where the KV cache alone is larger than the device. The authors also drive browser and Android agents with inference running entirely on the phone.
+
+Quality recovery is handled by keeping the compressed weights frozen and training only their **shared scales**, under the same expert-selection constraints the phone enforces. The tuned model scores close to its uncompressed parent on reasoning, coding, instruction-following and agentic benchmarks.
+
+The honest caveat is the traffic: every token pulls multi-gigabyte slices over the storage bus, so this is a bandwidth engineering story more than a compute one. Still, the direction is notable - the previous Millie work kept a 35B model's weights partly on storage; this one pairs that with attention-history streaming and pushes context past a million tokens on consumer hardware.
+
+Source: [arXiv: Millie 2](https://arxiv.org/abs/2611.41874)

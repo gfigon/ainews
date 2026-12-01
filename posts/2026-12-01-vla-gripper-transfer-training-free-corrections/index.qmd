@@ -1,0 +1,22 @@
+---
+title: "The Gripper Is Part of the Policy: Training-Free Fixes for Robot-to-Robot VLA Transfer"
+date: "2026-12-01 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Swapping a gripper's appearance and its physics separately across five public VLA checkpoints in LIBERO shows which hardware change actually breaks a policy - and yields training-free corrections: compositing the training gripper into the wrist image, or calibrating action responses with six probe motions, lifting 15-degree-yaw success from 18-74 to 87-114 per 120 episodes."
+image: "/assets/post-images/2026-12-01-vla-gripper-transfer-training-free-corrections.svg"
+---
+
+Download a released vision-language-action checkpoint, run the authors' inference code on a task the policy was trained for, and you can still get near-zero success. The usual suspects are the evaluation pipeline or the deployment setup - and this paper isolates the second by swapping hardware under a fixed scene, in LIBERO, across public checkpoints from **five VLA policies** ([arXiv 2611.41730](https://arxiv.org/abs/2611.41730), 30 November 2026).
+
+The key experimental move is separating a gripper's **appearance** from its **physics**. Two cells are compared: one where the new gripper looks different but behaves identically, one where it looks the same but its dynamics differ. Across **12 original policy-gripper pairs**, that comparison tells you which change caused the larger loss for each policy - and therefore which of two training-free corrections to pick: compositing the training gripper into the wrist camera image (DT-Comp), or a bundled camera-bracket-plus-gripper-settings intervention.
+
+The warning is sharp. **One of four correction labels reversed on replication.** Static diagnosis on the wrist view ranks visual risk before execution, but it *misses* failures caused by gripper physics entirely. Direct trials remain the only reliable way to choose.
+
+For a robot whose base frame is rotated relative to the training setup, the paper uses **six probe motions** to calibrate commands for four relative-action policies - no retraining, just closed-form response matching. At **15 degrees of yaw**, successes rise from **18-74 to 87-114 per 120 episodes**. Notably, short executions absorb controller *gain* errors but not frame errors, so gain tuning is not a substitute for calibration.
+
+A coda that matters more than the headline: two **undocumented OpenVLA evaluation settings**, changed together, moved success by **20 percentage points**. Before blaming your robot, check your inference arguments.
+
+Source: [arXiv: Robot-to-Robot Transfer of Public VLA Checkpoints](https://arxiv.org/abs/2611.41730)
