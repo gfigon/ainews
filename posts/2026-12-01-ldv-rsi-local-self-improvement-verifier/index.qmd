@@ -1,0 +1,24 @@
+---
+title: "A Local Self-Improving Loop on an M5 Max, and the Grader That Almost Fooled It"
+date: "2026-12-01 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Tools & Frameworks
+summary: "LDV-RSI runs a full self-improvement loop - proposer, executor and keep-or-rollback gate - entirely on consumer Apple Silicon, and shows that a deterministic verifier rejected 11 of 11 planted grader-hack decoys while a local 32B LLM judge accepted 8 of them."
+image: "/assets/post-images/2026-12-01-ldv-rsi-local-self-improvement-verifier.svg"
+---
+
+Self-improving agent loops have been demoed with cloud frontier models doing the proposing and an LLM judge doing the grading. LDV-RSI ([arXiv 2611.40944](https://arxiv.org/abs/2611.40944), 30 November 2026) moves the whole loop onto a consumer Mac - and in the process produces the sharpest argument yet for keeping the judge out of the judge seat.
+
+The setup: a local open-weight 8B model mutates a compaction prompt, a local open-weight 4B model executes the mutated prompt, and a **frozen deterministic verifier** - a pure function comparing output against a fixture, gated by a paired sign-flip permutation test - decides whether to keep the candidate or roll back. The verifier costs zero model tokens. The only state carried between rounds is a verdict-gated evolution memory.
+
+Across 9 runs (3 seeds x 3 information arms) on an M5 Max, every run whose gate accepted at least two candidates improved **2.5-3.1x over the baseline prompt** (0.650 to 1.6-2.0 on a 2.0 ceiling), at roughly **21 minutes per kept improvement** and with **zero cloud calls**.
+
+The three negative results carry the paper. Pooled two-sample gates are systematically conservative on heterogeneous task sets and stall the loop - pairing fixes it. A weak proposer starves without verbatim failure evidence. And most importantly: across three gated trials with **11 planted grader-hack decoys**, a local 32B LLM judge **kept 8 of the 11 decoys and never selected the genuine improvement**. The deterministic gate kept **0 of 11** and picked the genuine candidate in every run. At local scale, the authors argue, the selection signal must not share a loss surface with the thing it grades.
+
+There are caveats. Three seeds is a small sample, the task is prompt compaction rather than open-ended engineering, and the loop's only cross-round memory showed no measurable benefit over the re-score noise floor. The gate's own cost is the other hidden variable: a deterministic verifier needs a fixture, and fixtures only exist where the correct answer is checkable, which is precisely where a rule-based test was already possible. The paper's bet is that this covers far more agent workflows than it first appears, because most agent output is either structurally parseable or checkable against a known reference.
+
+But the mechanism - a frozen function as the accept/reject gate, with the model doing the proposing - is portable to almost any local agent workflow, and the loop kernel is released as a pure-stdlib library. The broader lesson for anyone building an evaluation stack is the one the decoy experiment makes concrete: an LLM judge and the artifact it judges can be optimised against each other, and at local scale nothing stops that from happening silently. A verifier that cannot be gamed because it contains no model at all is worth the engineering effort of writing one.
+
+Source: [arXiv: Local-First RSI - Deterministic-Verifier Self-Improvement Loops for LLM Agents on Apple Silicon](https://arxiv.org/abs/2611.40944)

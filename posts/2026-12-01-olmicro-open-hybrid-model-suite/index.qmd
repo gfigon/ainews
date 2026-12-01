@@ -1,0 +1,22 @@
+---
+title: "Olmicro: Ai2 Releases Five Open Hybrid Models and 1,707 Checkpoints to Make Small-Scale Research Reproducible"
+date: "2026-12-01 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - AI Tools & Frameworks
+summary: "Ai2's Olmicro suite ships five hybrid base models from 275M to 2.7B parameters with every intermediate checkpoint, training data and code, claiming strong benchmark scores on half the token budget and 1.55 GiB of context memory at 64K tokens."
+image: "/assets/post-images/2026-12-01-olmicro-open-hybrid-model-suite.svg"
+---
+
+The most useful thing Ai2 released on 30 November is not a model. It is a lab notebook. Olmicro ([Hugging Face blog](https://huggingface.co/blog/allenai/olmicro)) is a suite of five base models from **275M to 2.7B parameters**, released together with the full training state: data, code, evaluation results and **1,707 intermediate checkpoints** saved every 1,000 training steps. The stated goal is a modern successor to Pythia - a controlled model family where a lab with one GPU node can still study how capabilities emerge.
+
+The architecture is deliberately hybrid. Each block is four **Gated DeltaNet** recurrent layers followed by one full-attention layer, so only one layer in five maintains a growing KV cache. Because the recurrent layers process tokens sequentially, Ai2 dropped explicit positional encodings entirely - which also means context extension never needs RoPE rescaling. All five sizes support **64K tokens**. At 65,536 tokens, Olmicro 2.7B is estimated to need **1.55 GiB of context memory**, versus 7.50 GiB for an equivalent all-attention model, 4.50 GiB for SmolLM3 3B and 7.00 GiB for Llama 3.2 3B.
+
+On efficiency, Olmicro 2.7B scores **56.5 on OlmoBaseEval** against SmolLM3 3B's 56.7 - but on **5.27 trillion tokens versus 11.2 trillion**. On the generative QA cluster it scores 68.6, ahead of SmolLM3 3B (67.8) and Qwen2.5 3B (64.5). A log-linear fit through the four smaller sizes predicts the 2.7B result to within 0.3 points, which is what makes the suite a usable scaling ladder rather than just five checkpoints.
+
+The post-training numbers are the practical hook. Applying RL directly to the base models with no instruction tuning, 400 steps take Olmicro 2.7B from **37.4% to 77.3% on MATH-500**, and AIME 2026 pass@1 from 1.5% to 14.5%. Runs for models up to 1.4B finish **in under seven hours on a single GPU node**. With supervised fine-tuning on Dolci 3 Think, 2.7B reaches 35% on AIME 2026, approaching Qwen3.5 4B at 38.9%.
+
+Two honest caveats. At 32K context, newer hybrid and sliding-window models - Qwen3.5, Gemma 4, Granite 4.0 H - still post higher aggregate long-context scores at similar or lower memory cost; Olmicro's edge is specifically in long-document QA and in-context learning. And Olmicro trails base models with heavier math/code emphasis until post-trained. Olmicro is the first of four releases in Ai2's "Beyond the Model" series, and the recipe changes are already feeding into upcoming Olmo runs.
+
+Source: [Hugging Face: Introducing Olmicro - Small, efficient hybrid models built in the open](https://huggingface.co/blog/allenai/olmicro)

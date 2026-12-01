@@ -1,0 +1,24 @@
+---
+title: "RoboGrade: Two Robots Can Both 'Succeed' and One of Them Did It Badly"
+date: "2026-12-01 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "RoboGrade assembles roughly 2,300 manipulation episodes from 23 sources and 15 robot embodiments, and finds that vision-language models recognise task success reliably but fail to judge execution quality, progress, harm or recoverability."
+image: "/assets/post-images/2026-12-01-robograde-robot-execution-quality.svg"
+---
+
+Robotics benchmarks answer one question: did the task get done? RoboGrade ([arXiv 2611.40931](https://arxiv.org/abs/2611.40931), 30 November 2026) argues that this binary misses almost everything interesting about how a robot behaved while doing it. Two executions can end identically and differ enormously - one made steady progress, the other knocked a glass off a shelf and limped to the end by retrying until it scraped a pass.
+
+The framework unifies heterogeneous datasets into a single annotation protocol covering **task completion, intermediate progress, harmful events and their severity, retries, and recoverability**. On top of those dimensions it defines REQS, the Robotic Execution Quality Score, a standardised **0-5 measure**. The corpus is roughly **2,300 manipulation episodes drawn from 23 sources**, spanning **15 robotic embodiments** and **729 task groups** - an attempt to make cross-dataset comparison possible at all, since every source defines outcomes differently.
+
+The human anchor matters: REQS is validated against independent human pairwise preferences and reaches **80% agreement**, described as close to human-to-human consistency. It also has downstream utility - it works for selecting training data, especially on small scales where every episode matters. The score is deliberately ordinal rather than a physical quantity: it ranks how well an execution went, it does not claim to measure progress in centimetres or millimetres, which is what makes a single 0-5 scale portable across datasets with incompatible sensor setups.
+
+The uncomfortable result is about the judges. When the authors benchmark open-weight and proprietary VLMs on whether they can assess execution quality from visual evidence, the models do well on recognising task success and poorly on everything else. A model can tell you the robot finished, and cannot reliably tell you whether it finished well, whether it caused harm along the way, or whether it needed three retries to get there.
+
+This matters more each quarter, because VLMs and learned reward models are being used to *evaluate* robotic behaviour and to guide policy improvement - not just to score finished trajectories. If those evaluators can see the outcome but not the quality, then reward construction inherits the blindness. A policy trained against a success-only signal has no way to prefer the careful execution over the lucky one, because the two are indistinguishable in the reward.
+
+The dataset consolidation is itself an intervention. Prior work that built a manipulation benchmark on a single source inherited that source's idiosyncratic definition of success - what counted as a trial, what counted as a reset, when a failure was recoverable. By pooling 23 sources under one annotation protocol and reporting per-embodiment breakdowns, RoboGrade makes visible how much of a reported success rate is definition rather than capability. The benchmark, annotations, scoring code and evaluation framework are released publicly.
+
+Source: [arXiv: RoboGrade - Measuring Robotic Execution Quality Beyond Binary Success](https://arxiv.org/abs/2611.40931)

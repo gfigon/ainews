@@ -6843,6 +6843,30 @@
       "slugs": [
         "2026-11-30-geogroup-dictionary-sharing-llm-compression"
       ]
+    },
+    {
+      "term": "Olmicro Ai2 Fully Open Hybrid Base Model Suite 275M 450M 810M 1.4B 2.7B Gated DeltaNet 4:1 No Positional Encodings 64K Context 1707 Intermediate Checkpoints MATH-500 37.4 to 77.3 RL 400 Steps 1.55 GiB Context Memory December 2026",
+      "count": 1,
+      "last_published": "2026-12-01",
+      "slugs": [
+        "2026-12-01-olmicro-open-hybrid-model-suite"
+      ]
+    },
+    {
+      "term": "RoboGrade Robotic Execution Quality Beyond Binary Success 2300 Manipulation Episodes 23 Sources 15 Embodiments 729 Task Groups REQS 0-5 Score 80% Human Pairwise Agreement VLM Evaluation Gaps December 2026",
+      "count": 1,
+      "last_published": "2026-12-01",
+      "slugs": [
+        "2026-12-01-robograde-robot-execution-quality"
+      ]
+    },
+    {
+      "term": "LDV-RSI Local-First Deterministic Verifier Self-Improvement Loops LLM Agents Apple Silicon M5 Max 8B Proposer 4B Executor Sign-Flip Permutation Test 11 Grader-Hack Decoys 32B LLM Judge Kept 8 Deterministic Gate Kept 0 December 2026",
+      "count": 1,
+      "last_published": "2026-12-01",
+      "slugs": [
+        "2026-12-01-ldv-rsi-local-self-improvement-verifier"
+      ]
     }
   ]
 }
