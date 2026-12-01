@@ -6883,6 +6883,22 @@
       "slugs": [
         "2026-12-01-two-bits-per-weight-w2a4-vla-quantization"
       ]
+    },
+    {
+      "term": "Millie 2 Streaming 177B Parameter Language Model Phones Million-Token Context Qwen3.8-Flash-Next 177B Text Parameters Compressed Checkpoint 56.3 GB Keys Values 13.1 GB At One Million Tokens 69.5 GB Total iPhone 18 Pro 12 GB RAM 14.1 Tokens/s Short Context 9.9 Tokens/s Million-Token Document Expert Streaming Predicts Which Experts Layer Uses Favour Weights Already In RAM Sparse Attention Selection Flash Storage Reads Residency-Biased Attention RBA Earlier Layer Scores Compact Index History Bonus Blocks Keys Values Already In RAM Fetch Missing Blocks While Earlier Layers Compute Frozen Compressed Weights Trained Shared Scales Same Expert-Selection Constraints Reasoning Coding Instruction-Following Agentic Benchmarks Browser Android Agents arXiv 2611.41874 November 2026",
+      "count": 1,
+      "last_published": "2026-12-01",
+      "slugs": [
+        "2026-12-01-millie-2-177b-phone-million-token-context"
+      ]
+    },
+    {
+      "term": "Robot-to-Robot Transfer Public VLA Checkpoints Policy-Specific Failure Modes Training-Free Corrections Five Vision-Language-Action Policies LIBERO Simulation Gripper Appearance Physics Separately 12 Original Policy-Gripper Pairs DT-Comp Wrist Image Compositing Camera Bracket Intervention One Of Four Labels Reversed On Replication Six Probe Motions Calibrate Relative-Action Policies Four Policies No Retraining 15 Degree Yaw Successes 18-74 To 87-114 Per 120 Episodes Response Matching Closed-Form Action Correction Short Executions Absorb Gain Errors Not Frame Errors Rollout-Free Encoder Diagnosis Ranks Visual Risk Misses Gripper Physics Failures Two Undocumented OpenVLA Evaluation Settings 20 Percentage Points arXiv 2611.41730 November 2026",
+      "count": 1,
+      "last_published": "2026-12-01",
+      "slugs": [
+        "2026-12-01-vla-gripper-transfer-training-free-corrections"
+      ]
     }
   ]
 }
