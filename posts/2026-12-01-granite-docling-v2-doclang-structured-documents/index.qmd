@@ -1,0 +1,22 @@
+---
+title: "Granite Docling V2: IBM Stops Emitting Markdown and Starts Emitting Structure"
+date: "2026-12-01 08:45"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - AI Tools & Frameworks
+summary: "IBM's two compact document models convert a page image into DocLang, a markup where every element keeps its type, position and reading order - and the authors rebuild benchmark ground truth to match, so their headline scores are not comparable with published ones."
+image: "/assets/post-images/2026-12-01-granite-docling-v2-doclang-structured-documents.svg"
+---
+
+The most interesting part of IBM's Granite Docling V2 release is not the model but the format it emits. The two open models - a 500M and a 2B variant ([Hugging Face blog](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models), [technical report](https://arxiv.org/abs/2611.37727)) - convert a page image directly into **DocLang**, a markup language where every element carries its type, its box on the page and its place in the reading order. Tables keep full cell structure, formulas stay LaTeX, code blocks stay literal, captions stay attached to what they describe, and headings keep their level.
+
+The reasoning behind that choice is stated bluntly in the report: Markdown loses layout and table structure, and HTML is verbose and token-expensive for tables. DocLang is a strict XML vocabulary where **every tag and location is a single token**, and common tag sequences merge into one token - so each structural decision costs at most one token. It is an open specification developed under LF AI & Data by a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal, and it converts cleanly to Markdown, HTML or JSON for search, RAG and agents.
+
+The models are deliberately small. The 2B is built from Granite 4.0 1B, pruned and distilled for faster decoding; the 500M comes from Granite 4.0 350M and adds a **learned density router** that spends extra vision tokens only on dense pages. Training runs in four stages - vision-language alignment by captioning, document pre-training under a resolution and context curriculum, supervised fine-tuning, and RL with verifiable rewards computed on the DocLang output, using element-level credit assignment, prefix-conditioned rollouts and a validity gate. Because DocLang validity is mechanically checkable, the format is also the reward signal.
+
+The numbers: the 2B reaches **95.8 content 1-1-NED** across ten benchmarks (20,502 pages), ahead of the best other system at 93.5. The 500M scores **94.0 at 18.5 pages per second** on one H100 - 5.7x the speed of that rival. Both are Apache 2.0 and run via Transformers, vLLM, MLX-VLM and Docling.
+
+The caveat the authors put in bold deserves equal billing: they **re-annotated the public benchmarks natively in DocLang**, so these scores are not comparable with previously published numbers on the original benchmarks. The evaluation is also authored by the same team that built the models. And the gain is partly definitional - DocLang can express structure that a Markdown-emitting baseline is not credited for representing at all. Useful as tooling, and a genuine shift in what a "document parser" is expected to preserve, but read the accuracy figures as internal to a revised measuring stick.
+
+Source: [Hugging Face Blog: Granite Docling V2](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models)

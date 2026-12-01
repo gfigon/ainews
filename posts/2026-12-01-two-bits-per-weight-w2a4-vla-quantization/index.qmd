@@ -1,0 +1,24 @@
+---
+title: "Two Bits per Weight, One Demo per Task: Recovering a Robot VLA from W2A4"
+date: "2026-12-01 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Agents & Automation
+summary: "Quantizing a VLA policy's language backbone to 2-bit weights and 4-bit activations destroys closed-loop control - 36.5% versus 97.3% success - but a three-stage method that folds low-rank corrections into the 2-bit codes recovers to 74.7% using a single demonstration per task and 13.9 hours on one RTX 3090."
+image: "/assets/post-images/2026-12-01-two-bits-per-weight-w2a4-vla-quantization.svg"
+---
+
+Vision-language-action models carry a multi-billion-parameter language backbone onto the robot, where on-board memory is scarce and shared with perception and control. The obvious fix - squeeze the backbone's projections down to 2-bit weights and 4-bit activations - turns out to break the robot. On LIBERO, BF16 OpenVLA-OFT reaches **97.33%** mean closed-loop success; the best W2A4-adapted post-training baseline reaches **36.50%**, GPTQ* falls to 19.83% for OmniQuant and 16.83% for round-to-nearest ([arXiv 2611.41603](https://arxiv.org/abs/2611.41603), 30 November 2026).
+
+The reason quantization bites so much harder on a VLA than on an LLM is closed-loop feedback. A block-level rounding error propagates through later blocks and alters the predicted action, which changes the robot's *next observation*, so the error compounds instead of averaging out.
+
+The recovery method has three stages. First, groupwise clipping calibration learns the weight bounds per group of 64 along the input dimension - all 224 projections (Q, K, V, O, gate, up, down) across 32 language blocks. Second, low-rank corrections are learned blockwise against a **frozen W4A4 teacher**, with the corrected weights requantized to 2 bits *during* training so the recovery objective sees the real rounding error. Third, all blocks are refined jointly against the teacher's continuous action predictions. The corrections then fold exactly into the W2 codes and group metadata - there is no separate adapter branch left at deployment.
+
+The data cost is the headline. From **one demonstration per task** the authors take eight evenly spaced observations - 320 observations, or **0.12% of the observations** and 2.4% of the trajectories used to fine-tune OpenVLA-OFT - and get **74.67%** success. Two demonstrations per task give 79.00%; four give 86.33%. The whole pipeline takes **13.9 hours on a single RTX 3090**.
+
+The runtime story is where most quantization papers go wrong. A naive W2A4 path with a separate LoRA branch runs **3.7x slower than BF16** - 738.25 ms per eight-action prediction - because of repeated dequantization, and still holds 15.61 GB. Folding the corrections, a packed runtime and fused CUDA kernels make it **3.3x faster than the unoptimized version and within 12% of BF16 latency**, with peak memory cut from 15.83 GB to **4.99 GB**.
+
+Two honest limits. The teacher is a W4A4 version of the same model, so "recovery" means recovery toward a lower-precision reference, and a 22-point gap to the BF16 model remains. And the evaluation is LIBERO simulation; nothing here shows a 2-bit VLA surviving contact-rich real hardware, where actuator noise and camera artefacts are less forgiving than a fixed dataset.
+
+Source: [arXiv: Two Bits per Weight, One Demo per Task](https://arxiv.org/abs/2611.41603)
