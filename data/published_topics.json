@@ -6923,6 +6923,22 @@
       "slugs": [
         "2026-12-02-prola-proprioception-aware-vla-adapters"
       ]
+    },
+    {
+      "term": "Action Field Policy AFP Robot-Erased Heightmap Cross-Embodiment Visuomotor Imitation 0.64 m 128x128 5 mm Cells 9 Target Robots 86-100% xArm7 to Dobot CR5A 84-100% Coffee Task 86% and 64% arXiv 2612.01430 December 2026",
+      "count": 1,
+      "last_published": "2026-12-02",
+      "slugs": [
+        "2026-12-02-action-field-policy-robot-erased-observation"
+      ]
+    },
+    {
+      "term": "Trailblazer Speculative Trajectory Decoding Autoregressive Driving VLA Kinematic Draft Head Geometric Prefix Acceptance nuScenes OpenDriveVLA-0.5B Qwen3-VL-4B R&B-EnCoRe 2.17x 2.89x Decoding 1.65x 2.73x End-to-End arXiv 2612.01806 December 2026",
+      "count": 1,
+      "last_published": "2026-12-02",
+      "slugs": [
+        "2026-12-02-trailblazer-speculative-trajectory-decoding-driving-vla"
+      ]
     }
   ]
 }

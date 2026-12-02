@@ -1,0 +1,28 @@
+---
+title: "Speculative Decoding for Driving: Trailblazer Turns a VLA Into a Draft and a Verifier"
+date: "2026-12-02 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Autoregressive driving VLAs spend their time generating waypoint tokens one at a time. Trailblazer drafts the whole trajectory with a lightweight head and has the frozen target verify it in one parallel pass, accepting the longest geometrically valid prefix - 2.17x to 2.89x faster decoding and 1.65x to 2.73x end-to-end on nuScenes."
+image: "/assets/post-images/2026-12-02-trailblazer-speculative-trajectory-decoding-driving-vla.svg"
+---
+
+An autoregressive vision-language-action model for autonomous driving emits a trajectory as a sequence of action tokens, one forward pass per token. That serial bottleneck is what stops expressive planners from running on-vehicle: the car needs an answer now, not after the last waypoint is decoded.
+
+Existing fixes compress tokens, exit early, or parallelize blocks - but each either keeps the sequential dependency or changes the decoding architecture, and on a pretrained planner that risks altering the conditional action distribution that determines vehicle motion ([arXiv 2612.01806](https://arxiv.org/abs/2612.01806), 1 December 2026).
+
+Trailblazer brings speculative decoding to driving, and the driving structure is what makes it work. Two observations drive the design: near-term waypoints are cheap to approximate with motion extrapolation - accurate at short horizons, falling behind later - and one-shot waypoint prediction plus conversion of parallel outputs into physical (x,y) coordinates costs almost nothing.
+
+So a compact draft head reuses the multimodal prefill features and ego-motion, combining a kinematic prior with learned coordinate residuals to propose all waypoints jointly. It is supervised by the trajectories the frozen target would produce under per-step Top-1 token selection, so the draft learns to agree with the planner rather than merely to be accurate - the distinction matters, since a low ground-truth error does not guarantee prefix acceptance.
+
+The target then verifies the proposal in a **single parallel pass**, comparing candidates in metric waypoint space to find the longest acceptable prefix, and completes the remaining trajectory without further drafting. Exact token matching would reject geometrically identical proposals; a permissive threshold would let planning behavior drift.
+
+On nuScenes, decoding speedups reach **2.17x** on OpenDriveVLA-0.5B and **2.89x** on a Qwen3-VL-4B driving policy trained with R&B-EnCoRe (trajectory-only). End to end - prefill included - the gains are **1.65x** and **2.73x**, with only small changes in waypoint L2 error and collision rate.
+
+The framing is the interesting part. Speculative decoding is usually sold as a token-level trick for LLMs; here it becomes a geometric one. A driving trajectory is a physical object in the plane, so two token sequences that differ can describe the same path, and the acceptance test can be a coordinate comparison rather than an equality check. The draft does not need to know what the planner will say - it needs to draw a path the planner will accept.
+
+Code is released at github.com/DanileHaibo/Trailblazer-AD.
+
+Source: [arXiv: Trailblazer](https://arxiv.org/abs/2612.01806)

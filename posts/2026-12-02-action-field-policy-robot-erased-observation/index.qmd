@@ -1,0 +1,28 @@
+---
+title: "The Robot Does Not Have to Be in the Picture: Action Fields for Robot-Agnostic Policies"
+date: "2026-12-02 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "A visuomotor policy trained on one arm normally collapses on another because the robot dominates the image. The Action Field Policy deletes arm and gripper entirely and instead expresses the robot-to-scene relation through where the action output is read - transferring zero-shot to nine simulated robots and a real Dobot while keeping 86-100% and 84-100% of source success."
+image: "/assets/post-images/2026-12-02-action-field-policy-robot-erased-observation.svg"
+---
+
+Every visuomotor policy is quietly bound to the robot that collected its demonstrations. Swap the arm and the success rate drops; swap the gripper too and it collapses. The robot dominates the camera image and moves with the actions, so policies learn its appearance as a shortcut ([arXiv 2612.01430](https://arxiv.org/abs/2612.01430), 1 December 2026).
+
+Existing fixes keep the robot visible in some form. Some erase it and draw a substitute source robot in its place (Mirage); others keep only the fingers or the gripper as a reference (ARRO, Adapt3R). Both still tie the input to one embodiment, and the retained gripper becomes the bottleneck when the gripper itself changes.
+
+The Action Field Policy (AFP) asks a different question: does the robot need to appear in the observation at all? Its answer is that the robot-to-scene relation - how far the gripper is from the object, which direction it approaches from - can be carried by **where the output is read** rather than by what the network sees.
+
+The observation is a robot-erased heightmap: a **0.64 m** square over the table at **128x128** cells of **5 mm**, built from two RGB-D cameras with the arm and gripper points deleted before fusion, occluded cells refilled from a scene memory without an outline flag, and a grasped object carried rigidly with the gripper. A translation-equivariant U-Net produces a feature field over that map. AFP predicts an action chunk for *every* cell - the chunk the gripper would execute if it stood there - and executes only the one at the gripper's cell. The gripper position is not an input; it selects which cell is read.
+
+The payoff is measurable. Trained on a single Panda with a Robotiq 2F-85 in robosuite, AFP transfers zero-shot to **nine** target combinations (UR5e, Sawyer, IIWA arms x three grippers) on five MimicGen tasks, retaining **86-100%** of its source success rate, against **52-94%** for the best baseline per task. The gap is widest on Coffee: all four baselines manage at least **89%** on the source robot, yet with a new gripper none exceeds **38%**, while AFP still reaches **86%** and **64%**.
+
+On hardware, a policy trained on a UFactory xArm7 ran on a Dobot CR5A with a different gripper, in another lab, retaining **84-100%** of its xArm7 success and succeeding in **62-96%** of trials, against **40-89%** for the best baseline.
+
+Ablations show both halves matter. Removing the position readout leaves the robot erased but collapses Coffee success to at most **22%**; putting the robot's own points back into the heightmap drops it to **0-23%** as soon as the arm changes.
+
+The limitations are honest: tabletop only, parallel grippers only, and erasure costs about **1.1** memory-fallback cells per frame on hardware.
+
+Source: [arXiv: Action Fields for Visuomotor Imitation](https://arxiv.org/abs/2612.01430)
