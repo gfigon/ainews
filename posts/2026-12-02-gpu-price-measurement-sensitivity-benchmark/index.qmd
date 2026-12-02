@@ -1,0 +1,26 @@
+---
+title: "When GPU Price Measures Disagree: The Same Quotes, Opposite Conclusions About Compute Cost"
+date: "2026-12-02 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Identical GPU rental quotes can support opposite verdicts on whether compute is getting cheaper or dearer: on one H100 sample, six standard statistics move the measured change from a -16.5% cross-sectional median to +30.3% for a fixed basket between August and October 2026."
+image: "/assets/post-images/2026-12-02-gpu-price-measurement-sensitivity-benchmark.svg"
+---
+
+"Compute is getting cheaper" and "compute is getting more expensive" are both routinely asserted, and both can be true - of the same quotes, in the same months, measured under different rules.
+
+This paper quantifies how much of an observed GPU price trend belongs to the **quotes** and how much to the **measurement rule**. Five heterogeneous sources are compared: a grouped marketplace panel of 756,152 observations, a cloud price aggregation series, a research-curated provider panel, a published composite index, and a provider-region quote panel.
+
+The headline example is brutal. On one H100 sample where all five strata are present in both endpoint months, six standard statistics move the measured change between August and October 2026 from a cross-sectional **median of -16.5%** to a **fixed basket of +30.3%**. The median falls only because rank crossings move the composition of the sample to a different stratum - the median tracks whichever mix of GPU types happens to sit in the middle, not the price of the machine you actually want.
+
+A second, independent mechanism shows up in a provider-region panel. Nine completed weeks from September to November 2026 give a median listed price of **-11.0%** alongside a matched-quote index of **+7.4%**, while the panel itself grows from 20 to 37 quotes. Here the disagreement is not rank reversal but the difference between a changing cross-sectional level and the movement of quotes you can actually match over time.
+
+Nothing here says the underlying market stopped moving. It says the measurement does more of the work than most price headlines admit, and that the direction of the conclusion is chosen largely by bookkeeping decisions - which machines to hold fixed, which quotes to match, when to draw the window - that are rarely spelled out.
+
+The authors' contribution is not a new price index but a separation of results that hold across rules, sources, and windows from results that hold only locally - plus a clear warning that with a growing and shifting quote panel, an unstated measurement rule is doing more work in the headline number than the data itself.
+
+For buyers the practical read is direct: quote comparisons are only meaningful when the basket, the matching rule, and the sample composition are all stated. A "GPU prices fell 16%" claim without those three is not a finding.
+
+Source: [arXiv: When GPU Price Measures Disagree](https://arxiv.org/abs/2612.00970)
