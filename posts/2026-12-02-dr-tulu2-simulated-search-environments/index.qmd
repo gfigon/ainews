@@ -1,0 +1,22 @@
+---
+title: "DR Tulu 2 Trains a Deep Research Agent in Search Environments It Owns"
+date: "2026-12-02 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - LLMs & Models
+summary: "Ai2's open 4B deep research agent beats Tongyi DeepResearch by 9.7 points across ten benchmarks, because DR-Anything replaces live web search during RL with simulated local corpora - cutting search costs from $4,548 to $17.52 and rollout waits from 186 seconds to 0.8."
+image: "/assets/post-images/2026-12-02-dr-tulu2-simulated-search-environments.svg"
+---
+
+Deep research agents are expensive to train for a reason that has nothing to do with GPUs. A single research attempt can trigger more than a hundred searches, and a full RL run can issue roughly ten million queries against a commercial search API. For Ai2's original DR Tulu, the search bill alone came to about **$5,000 per training run** ([Hugging Face blog](https://huggingface.co/blog/allenai/dr-tulu2), 1 December 2026).
+
+DR Tulu 2 and the accompanying **DR-Anything** framework attack that cost directly. Starting from a document collection and a handful of seed facts, DR-Anything builds a self-contained search environment: training questions with grading rubrics, a web-like corpus, and a local retriever. The agent trains against a corpus the researchers own, so search becomes a local lookup instead of a metered API call.
+
+The measured difference is stark. Search API costs in the simulated runs were **$17.52** versus **$4,548** on the live web, and rollouts waited an average of **0.8 seconds** for search instead of **186 seconds** - which is what makes long-horizon RL over hundreds of tool calls practical at all. One detail is quietly clever: the environments use **BM25**, a deliberately weaker retriever than the production search engines these agents will face at inference. A harder search environment, it turns out, pushes the agent to develop stronger information-seeking behaviour rather than relying on easy retrieval.
+
+The resulting **DR-Tulu2-4B**, post-trained from Qwen3.5-4B, sets a new state of the art among open deep research agents on **9 of 10** benchmarks. It beats the strongest open baseline, Tongyi DeepResearch with a page summarizer, by **9.7 points** on average across general web, financial and scientific research tasks, and outperforms a DR agent built on the far larger Nemotron 3 Super 120B-A12B by more than **8 points**. It was trained with a **128,000-token** context window and up to **150 tool calls** per attempt - beyond what most open DR agents attempt - and transfers to live web search with no observed sim-to-real gap. In one documented case, a seed about capybara physiology grew into a question about whether greater mass in human-modified landscapes is a nutritional advantage, with 20 rubric items and 73 mined web pages added to the corpus.
+
+Model weights, methodology, training infrastructure and the simulated environments are all released, so the environment itself - not just the agent - can be inspected and modified. That is the real story: for a class of agents whose training cost is dominated by third-party APIs, owning the training environment changes what is trainable at all.
+
+Source: [Hugging Face - Introducing DR Tulu 2](https://huggingface.co/blog/allenai/dr-tulu2)

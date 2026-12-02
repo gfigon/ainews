@@ -6899,6 +6899,30 @@
       "slugs": [
         "2026-12-01-vla-gripper-transfer-training-free-corrections"
       ]
+    },
+    {
+      "term": "DR Tulu 2 Ai2 Open Deep Research Agent 4B DR-Anything Simulated Search Environments 9 of 10 Benchmarks Tongyi DeepResearch 9.7 Points Search Cost 17.52 vs 4548 BM25 128K Context 150 Tool Calls December 2026",
+      "count": 1,
+      "last_published": "2026-12-02",
+      "slugs": [
+        "2026-12-02-dr-tulu2-simulated-search-environments"
+      ]
+    },
+    {
+      "term": "DyWAM Dynamic World Action Model Imagination Redundancy Step Branch Token Dynamic Skipping Routers LoRA Joint Training 3.2x to 11.1x FLOPs OpenWAM LIBERO 98.85% arXiv 2612.01719 December 2026",
+      "count": 1,
+      "last_published": "2026-12-02",
+      "slugs": [
+        "2026-12-02-dywam-imagination-redundancy-world-action-models"
+      ]
+    },
+    {
+      "term": "ProLA Proprioception-Aware Low-Rank Adaptation VLA Models Per-Modality Low-Rank Space Gate Flow Timestep LIBERO 62.8% vs 57.2% LoRA 18.8% Real-World 27% to 40% arXiv 2612.01526 December 2026",
+      "count": 1,
+      "last_published": "2026-12-02",
+      "slugs": [
+        "2026-12-02-prola-proprioception-aware-vla-adapters"
+      ]
     }
   ]
 }

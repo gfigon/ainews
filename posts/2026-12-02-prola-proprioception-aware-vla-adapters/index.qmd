@@ -1,0 +1,22 @@
+---
+title: "ProLA: Your VLA Adapter Was Ignoring Proprioception"
+date: "2026-12-02 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "Low-rank adapters for vision-language-action models barely use proprioception - it contributes under 5% of the update, and adding it changes success by at most 0.6 points. ProLA gives each modality its own low-rank space and a gate, lifting LIBERO success from 57.2% to 62.8% and real-world tasks from 27% to 40%."
+image: "/assets/post-images/2026-12-02-prola-proprioception-aware-vla-adapters.svg"
+---
+
+A robot can see the cup, understand the instruction "grasp the cup", and still fumble - because it does not know where its own fingers are. Vision-language-action models condition on proprioception, the robot's joint and end-effector state, precisely for that reason. The adapters used to fine-tune them apparently ignore it.
+
+The measurement is the argument. In existing low-rank adaptation setups for VLAs, proprioceptive features account for **less than 5%** of the learned adapter output. Feed proprioception to an existing adapter and the success rate moves by at most **0.6 percentage points** - the frozen base policy receives all modalities either way, so the adapter simply is not using the extra signal. The cause is structural: in a shared low-rank projection, a 16-dimensional proprioception vector gets compressed alongside visual and language representations orders of magnitude larger, and gets crushed.
+
+ProLA ([arXiv 2612.01526](https://arxiv.org/abs/2612.01526), 1 December 2026) fixes it in three parts. Each modality gets its **own** low-rank space, the compressed features are **balanced to a comparable scale** so proprioception is not simply outvoted, and a **lightweight gate** reweights the modalities at each flow timestep using feature-magnitude summaries and the timestep itself.
+
+The numbers follow from the design. Across three LIBERO suites at comparable parameter counts, ProLA reaches an average success rate of **62.8%**, against **57.2%** for LoRA and **60.0%** for the strongest of nine parameter-efficient baselines - a **+5.6 point** gain over LoRA, and up to **+18.8 points** on state-critical tasks such as pushing and grasping small objects. Crucially, the method behaves differently from its predecessors: adding proprioception to ProLA improves it by **5.0 points**, while the same addition changes existing adapters by at most 0.6. On four real-world tasks, average success rises from **27%** with LoRA to **40%**.
+
+The gap between 62.8% and 57.2% on simulation is modest; the gap between 27% and 40% on hardware is not. Most robot policies are fine-tuned from a generalist checkpoint with a handful of demonstrations, and proprioception is the one input that distinguishes the robot from the pretraining data. Leaving it unused is a quietly large loss.
+
+Source: [arXiv: ProLA](https://arxiv.org/abs/2612.01526)

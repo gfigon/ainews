@@ -1,0 +1,24 @@
+---
+title: "DyWAM Finds the Redundancy Inside Robot World Action Models"
+date: "2026-12-02 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Agents & Automation
+summary: "World Action Models spend most of their compute imagining future video frames the robot never executes. DyWAM learns to skip that work at three levels at once - denoising steps, branches and tokens - cutting per-episode FLOPs 3.2x to 11.1x while keeping 98.85% success on OpenWAM/LIBERO."
+image: "/assets/post-images/2026-12-02-dywam-imagination-redundancy-world-action-models.svg"
+---
+
+World Action Models generate actions by imagining how the scene will evolve, typically with a video diffusion branch that produces future frames, then executing the actions conditioned on those frames. The imagination is what makes them generalize. It is also where almost all the compute goes - the future frames carry far more tokens than the action chunk the robot actually needs.
+
+That gap has a name in the DyWAM paper ([arXiv 2612.01719](https://arxiv.org/abs/2612.01719), 1 December 2026): **imagination redundancy**, the computation that the action does not need. The authors break it down at three levels. Along the denoising steps, the flows that update noisy frames and actions barely change, so most steps can reuse the previous flow. Between the branches, the world needs far fewer updates than the action - computing the world branch only at the first step does not increase action error and uses **8.5x fewer FLOPs**. Among the world tokens themselves, **25%** can be skipped without lowering success rate.
+
+Existing accelerators each attack one level with a hand-crafted rule: fast samplers and distillation cut steps, feature caching reuses results, and token merging or selection reduces token count. The problem is that redundancy spans all three levels and varies with the scene, so a skip one task tolerates can make another fail.
+
+DyWAM replaces the static schedule with dynamic, hierarchical computation. **Step-wise Dynamic Skipping** drops whole denoising steps, **Branch-wise Dynamic Skipping** skips the world branch at the steps that remain, and **Token-wise Dynamic Skipping** drops part of the remaining world tokens. Four lightweight routers - step, branch, attention and FFN - make those decisions from the input, trained jointly with LoRA adapters under a single objective that trades action error against FLOPs, so the model adapts to whatever the routers choose to save.
+
+Across three WAMs and four benchmarks, the result is **3.2x to 11.1x** fewer FLOPs per episode and **1.5x to 5.0x** lower latency per action chunk than the base models, and cheaper than all five compared accelerators at comparable success. With OpenWAM on LIBERO, DyWAM uses **11.1x** fewer FLOPs per episode and has **4.9x** lower latency per action chunk, while holding a **98.85%** success rate.
+
+The interesting part is not the speedup but the framing: the robot was paying to watch a video of a future it never acts on. For a policy that has to answer a control loop in real time, learning which parts of its own imagination to skip is the difference between a research demo and something that can run on the robot.
+
+Source: [arXiv: DyWAM](https://arxiv.org/abs/2612.01719)
