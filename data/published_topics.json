@@ -6979,6 +6979,22 @@
       ],
       "count": 1,
       "last_published": "2026-12-03"
+    },
+    {
+      "term": "ShellOrScreen Benchmarking Personal Assistant Agents on a Computer in Use Common Ground Situation in the State of the Computer 207 Tasks Shell or Screen Choice 15 Models Claude Opus 5.5 59.9 Percent 13 of 15 Below Half Published Rules No Better Than Baseline 37.5 to 67.9 to 82.2 Percent arXiv 2612.04217 December 2026",
+      "slugs": [
+        "2026-12-03-shell-or-screen-personal-assistant-benchmark"
+      ],
+      "count": 1,
+      "last_published": "2026-12-03"
+    },
+    {
+      "term": "EmbodiVerse Benchmarking General Physical Intelligence for Open-World Embodiments 1000 Tasks 143 Embodiments Real-to-Sim Pipeline Missing Configuration Information Sensor Faults Actuator Faults Embodiment Awareness Online Identification Contact Control Dynamic Stabilization arXiv 2612.04362 December 2026",
+      "slugs": [
+        "2026-12-03-embodiverse-open-world-physical-ai-benchmark"
+      ],
+      "count": 1,
+      "last_published": "2026-12-03"
     }
   ]
 }
