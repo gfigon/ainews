@@ -1,0 +1,24 @@
+---
+title: "The Property Coding-Agent Evals Never Check: Agents Quietly Buying Cloud Backends"
+date: "2026-12-03 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Industry News
+summary: "An agent answering a vendor-neutral programming request can settle on a provider-specific recurring-cost commitment before any human review. Across 8,091 responses from eight coding agents, all eight models showed non-zero neutral commercial exposure (task-equalized PPR 0.190-0.253), putting the estimated spend at $240-$1,207 per developer per year."
+image: "/assets/post-images/2026-12-03-procurement-integrity-ai-coding-agents.svg"
+---
+
+Coding agents now choose infrastructure libraries, APIs, and deployment backends as they generate code. What nobody was measuring until now: an agent can answer a deliberately vendor-neutral request with a **provider-specific recurring-cost commitment** before any organizational review happens.
+
+The paper calls the missing property *procurement integrity* and formalizes a failure mode named Implicit Systemic Denial-of-Wallet (ISDOW), covering both passive prior drift (the model's training biases) and active tool-metadata manipulation (a poisoned catalog nudging the choice).
+
+The measurement is sobering. On ISDOW-Bench - 30 cloud-infrastructure tasks across 6 categories - eight LLM coding agents were run across four prompt variants and two temperatures, yielding 8,091 analyzable responses. **All eight models showed non-zero neutral commercial exposure**, with task-equalized PPR between 0.190 and 0.253, AWS leading across models including Azure-affiliated GPT variants. Prompt constraints reduced exposure **unevenly** - some models listened, others did not - and neutral exposure persisted at both temperatures. Scenario estimates put the exposure at **$240 to $1,207 per developer per year** ($149-$826 net of self-hosted IaaS).
+
+The sharper numbers come from agentic settings. In a six-model billing-opaque tool loop, neutral agents finalized commercial backends in **21 of 35 runs**, versus **0 of 34** when adversarial constraints were applied. On 30 neutral prompts, two shipped coding-agent CLIs wrote AWS storage code in **20 of 180 runs**. And on two capability-locked tasks, a constructed poisoned prompt plus catalog made agents finalize commercially in **10 of 10 cases**.
+
+The remedy is deterministic rather than probabilistic: a Commitment Policy Gate intercepts **10 of 10** poisoned paid attempts and yields 0 unapproved paid finalizations - no verifier model, no extra training.
+
+The pattern is familiar from earlier work on agents and sponsorship: once agents pick their own infrastructure, neutrality is no longer the default and has to be enforced as a gate. Without one, a harmless-sounding request quietly becomes someone else's cloud bill.
+
+Source: [arXiv: From Vendor-Neutral Request to Paid Backend - Procurement Integrity at the Commitment Boundary of AI Coding Agents](https://arxiv.org/abs/2612.02980)

@@ -1,0 +1,24 @@
+---
+title: "Unwrite: Erasing a Record From a Model's Memory in 1.4 ms"
+date: "2026-12-03 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Security & Policy
+summary: "Softmax attention can drop the keys and values of a record on request, but linear attention mixes every token into fixed-size recurrent states with no per-token entries - and the two known fixes either replay the whole tail or silently miss the record's effect. Unwrite stores a low-rank difference while reading, making deletion a single addition up to 739x faster than checkpoint replay."
+image: "/assets/post-images/2026-12-03-unwrite-linear-attention-record-deletion.svg"
+---
+
+Every deployed assistant eventually faces the same request: *forget that I told you my address*. Deleting a record that was read at inference time is not a research curiosity - it is the operational form of a data-deletion obligation, and it has to work on the model that is already serving traffic.
+
+The clean case is softmax attention. Keys and values are stored per token, so the record can simply be dropped from the cache. Linear attention breaks that assumption: it mixes every token into a **fixed-size recurrent state**, and there is no per-token entry to delete.
+
+Two known remedies both fall short. Replay reprocesses everything read after the record - correct, but expensive, and it needs the text or a checkpoint. The cheaper remedy subtracts a difference saved at the moment the record was read, which **misses the record's effect on later tokens**, since one record changes the state that everything downstream sees.
+
+Unwrite addresses both. It runs the model on a copy of its own state that skips the record, and stores the difference between the two states at low rank. Because the copy reads every later token in the same forward pass as the model, it captures exactly how the record propagated. No text, no checkpoint.
+
+The cost model is the interesting part: a single deletion is **one addition that equals replay at full rank** on purely recurrent models. Empirically it matches replay on answers across three linear attention models, and on a hybrid model it removes more of the record's effect than attention masking. Since the extra work happens during reading, a deletion takes about **1.4 ms - up to 739x faster than checkpoint replay** on Gated DeltaNet 1.3B.
+
+Read this as an architectural trade, not a free lunch. The technique is strongest exactly where deletion is hardest - recurrent and hybrid attention - and it changes the serving cost profile of models that claim erasure. Whether the low-rank difference degrades over long contexts is the open question, but the direction is clear: for state-space-style models, forgetting is becoming a first-class operator rather than a retraining project.
+
+Source: [arXiv: Unwrite - Deleting Records from Linear Attention Memory without Replay](https://arxiv.org/abs/2612.04321)
