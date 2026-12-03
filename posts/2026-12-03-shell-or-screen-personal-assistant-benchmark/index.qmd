@@ -1,0 +1,22 @@
+---
+title: "Your Request Is Only Half the Request: Assistants on the Computer Keep Missing the Situation"
+date: "2026-12-03 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "ShellOrScreen gives personal assistant agents 207 tasks where the missing information lives in the state of the computer, not in the prompt. The best of 15 models manages 59.9%, 13 of 15 score below half, and two published rules for choosing between shell and screen do no better than no rule at all."
+image: "/assets/post-images/2026-12-03-shell-or-screen-personal-assistant-benchmark.svg"
+---
+
+Ask a personal assistant to "handle the report" and you have not really specified the job. The rest - which file is the report, whether the deadline moved, whether the attachment already went out - is assumed to be shared context. An assistant working on the same computer as its user can *see* all of it, and mostly does not look.
+
+ShellOrScreen ([arXiv 2612.04217](https://arxiv.org/abs/2612.04217), 2 December 2026) turns that gap into a benchmark. Its 207 tasks place the decisive information in the state of the machine - a window, a file, a running process, a config value - and no request mentions it. The agent has to notice the situation, decide what the user actually meant, decide when to act on it, and pick the right instrument: the shell or the screen.
+
+The results are not flattering. Across 15 models, the best - Claude Opus 5.5 - completes 59.9% of tasks, and 13 of 15 manage less than half. Two published rules for choosing between shell and screen leave average success essentially at the unguided baseline of 37.5%. Handing the model a reminder plus the facts of the situation lifts the average to 67.9% and shrinks the spread between models. Spelling out what the user meant reaches 82.2%, with all seven tested models clearing three quarters of the tasks.
+
+Read the ordering carefully: the gap is not mostly reasoning, and it is not mostly about knowing what a shell is for. It is about attention to state. A model can execute the right command perfectly while working from a wrong reading of the situation - and no procedural rule fixes that, because the rule needs the same facts the model failed to notice.
+
+The practical implication is uncomfortable for anyone shipping a desktop agent. Prompt engineering and tool-selection policies look like the levers; the evidence says the lever is cheaper and less glamorous - surface the relevant state to the model before it plans, instead of asking it to go looking. The 37.5% to 67.9% jump came free of any new model.
+
+Source: [arXiv: Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use](https://arxiv.org/abs/2612.04217)

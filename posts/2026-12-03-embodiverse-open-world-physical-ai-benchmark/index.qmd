@@ -1,0 +1,22 @@
+---
+title: "143 Robots, 1,000 Tasks, and the Gap Between Knowing Your Own Body and Controlling It"
+date: "2026-12-03 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Tools & Frameworks
+summary: "EmbodiVerse is the first large-scale benchmark for open-world embodiments - 1,000 tasks across 143 robot morphologies, built real-to-sim and deliberately disrupted with sensor faults, actuator faults and missing configuration data. Frontier models show they can identify the body they are in, and still fail at contact control."
+image: "/assets/post-images/2026-12-03-embodiverse-open-world-physical-ai-benchmark.svg"
+---
+
+Most robot benchmarks assume you already know which robot you have. The same pick-and-place task, run on a Franka arm and a humanoid torso, becomes a different problem - different reach, different joint limits, different idea of what a gripper is - and that assumption has quietly narrowed what physical AI benchmarks can say.
+
+EmbodiVerse ([arXiv 2612.04362](https://arxiv.org/abs/2612.04362), 2 December 2026) drops the assumption. It is the first large-scale benchmark built around open-world embodiments: 1,000 tasks spanning 143 distinct morphologies, derived from real-world scenarios and constructed through a real-to-sim pipeline, then open-sourced as a shared platform.
+
+What makes it more than a scale story is the disruption layer. Benchmarks normally test a model in ideal conditions. EmbodiVerse deliberately breaks them - missing configuration information, sensor faults, actuator faults - the failures that actually happen once a robot leaves the lab. Adaptation to a broken body is a different capability from adaptation to a new body, and until now the field had mostly only measured the second.
+
+The findings split the capability in two. Frontier foundation models performing manipulation and locomotion across diverse morphologies show **emerging embodiment awareness**: they can work out, online, what kind of robot they have been placed in and adapt to its properties. But converting that awareness into **reliable, safe action** remains unsolved for precisely the tasks that matter most - precise contact control and continuous dynamic stabilization. Knowing your own geometry is not the same as not dropping the object.
+
+So EmbodiVerse is really a benchmark for a specific gap: between a model that can describe the body it inhabits and one that can trust itself with it. With 143 bodies and faults injected on purpose, it gives the field a way to measure embodiment generality rather than assume it - and a way to tell apart the two halves of the skill that "generalist robot policy" tends to bundle into one phrase.
+
+Source: [arXiv: EmbodiVerse - Benchmarking General Physical Intelligence for Open-World Embodiments](https://arxiv.org/abs/2612.04362)
