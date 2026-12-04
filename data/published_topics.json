@@ -7035,6 +7035,22 @@
       ],
       "count": 1,
       "last_published": "2026-12-04"
+    },
+    {
+      "term": "PQCMigrate-Bench LLM Agents Post-Quantum Cryptography Migration 22 Tasks 17 Open-Source Repositories 9 Languages ML-KEM ML-DSA SLH-DSA Kyber Falcon NIST Deprecate 2030 Disallow 2035 OpenSSH 10.0 Hybrid mlkem768x25519-sha256 ReAct Agent Inspect AI GPT-6.2 Sol 12 of 22 55 Percent GLM 5.3 Flash 11 of 22 50 Percent Protocol Redesign Skywire Xray-core Unresolved 78 Stubbed Component Variants Encapsulation Decapsulation 67 Percent vs 57 Percent No Regression Failures Backward Compatibility Fallback Classical Exchange Failed arXiv 2612.06106 December 2026",
+      "slugs": [
+        "2026-12-04-pqc-migration-benchmark-llm-agents"
+      ],
+      "count": 1,
+      "last_published": "2026-12-04"
+    },
+    {
+      "term": "Self-Reinforcing Creativity in Diffusion Generative Models Tel Aviv University Flatiron Institute Maya Vishnevsky Shelly Golan Guy Ohayon Daniel Cohen-Or Or Patashnik Novelty Reward Perceptual Distance Own Outputs Information-Estimation Metric IEM Model-Derived Score Denoising Errors KL Penalty Exponentially Tilted Pretrained Distribution RAM DiffusionNFT No External Reward Model SD3.5 20 Object Categories VQAScore 0.882 KID Novelty 0.152 vs C3 0.012 VLM-Guided 0.055 Vendi 3.032 2 Seconds Per Image ConceptLab Stacked 0.158 Human Study 34 Participants 544 Responses Distance Metric Study LPIPS CLIP DINO L2 IEM MNIST Letter-Like Forms Inference-Time Control LoRA Strength arXiv 2612.06302 December 2026",
+      "slugs": [
+        "2026-12-04-self-reinforcing-creativity-diffusion"
+      ],
+      "count": 1,
+      "last_published": "2026-12-04"
     }
   ]
 }
