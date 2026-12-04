@@ -1,0 +1,24 @@
+---
+title: "Qwen4-35B-A3B and the Trick That Makes a 20-Billion-Parameter Embedding Table Almost Free"
+date: "2026-12-04 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - AI Infrastructure
+summary: "Alibaba's open-weight Qwen4-35B-A3B is a natively multimodal MoE with 1M context, 3B active parameters and a per-layer 20.5B n-gram embedding table - but each token reads just 16 rows of it. Day-0 support across transformers, llama.cpp, vLLM, SGLang and MLX."
+image: "/assets/post-images/2026-12-04-qwen4-35b-a3b-on-device-moe.svg"
+---
+
+Qwen4-Max, the 2.4-trillion-parameter ultra-sparse flagship, was covered here in November. This week the open-weight branch of the same family arrives on Hugging Face, and it is more interesting than a smaller sibling usually is: [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) is a natively multimodal mixture-of-experts model with 35B main parameters, roughly 3B active per token, 1,048,576-token native context and an Apache-2.0 licence.
+
+The headline is the architecture. Forty layers are laid out as ten repeats of a four-layer block: three Gated DeltaNet layers (fixed-size recurrent memory) followed by one Qwen Sparse Attention layer that lets a token look back at up to 512 groups, or 2,048 individual tokens, anywhere in the context. The MoE layer routes to 8 of 256 experts plus one shared expert, and four gated residual streams carry state through the stack.
+
+Then there is the piece that makes the parameter count look strange. The second decoder layer holds a 20.5-billion-parameter per-layer n-gram embedding table. Each token reads exactly 16 rows of it - eight encoding the last two tokens, eight encoding the last three - gates them into the residual streams and mixes them with a short convolution. A 20.5B table that costs almost nothing per token is a genuinely reusable trick: quality improves without extra accelerator memory or compute.
+
+Day-0 support is the practical story. Checkpoints ship as BF16, FP8, OMLX and quantized GGUF, with a multi-token-prediction drafter and adjustable reasoning effort (xhigh, high, low, off). The model loads day zero in transformers, llama.cpp and Llama App, vLLM, SGLang, MLX, TRL and the Inference Providers stack, and accepts text, image and video natively.
+
+The benchmark table is where honesty matters. Against the larger Qwen3.8-Flash-Next, the 35B model wins on DeepSWE v1.1 (61.8 vs 58.7), NL2Repo (51.7 vs 48.1), AutomationBench-AA (57.9 vs 55.9) and HealthBench Professional (47.4 vs 34.8) - but loses on Terminal Bench 4.1 (21.2 vs 24.2), FrontierCode-AA 2.0 (16.1 vs 27.1), APEX Agents (59.0 vs 61.0), GPQA (86.9 vs 91.7) and AA-Briefcase Elo (1486 vs 1567). It is competitive, not superior.
+
+Read that pattern correctly and the takeaway is clearer than a launch: the open Qwen4 branch is not a consolation prize, but the sparse-attention-plus-ngram-embedding recipe is what makes a genuinely local multimodal agent model possible at all.
+
+Source: [Hugging Face - Welcome Qwen 4: Cutting-edge intelligence on-device](https://huggingface.co/blog/qwen4)

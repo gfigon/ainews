@@ -1,0 +1,24 @@
+---
+title: "Molmo 3 Teaches an Open VLM Where the Object Is, Not Just What It Is"
+date: "2026-12-04 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "Ai2's Molmo 3 releases 4B and 8B vision-language models with open weights, training data and code, combining attention-based pointing with native segmentation, depth estimation and 3D grounding - and beats Gemini 4 Argon and GPT-6 Astra on several geometry benchmarks."
+image: "/assets/post-images/2026-12-04-molmo-3-3d-grounding-vlm.svg"
+---
+
+A vision-language model can describe a photograph accurately and still have no idea where anything is in space - how far the kettle is from the camera, which way its lid faces, whether the handle would still be visible from the other side of the room. For robotics, AR and 3D reconstruction, that gap is the whole problem.
+
+[Molmo 3](https://allenai.org/blog/molmo3), released by Ai2 on 3 December as the final piece of its "Beyond the Model" open-research week, attacks it directly. The 4B and 8B models ship with open weights, the training data and the training code - an unusually complete release for a vision-language family.
+
+The technical bet is pointing done natively. Building on MolmoPoint, the model identifies locations using special attention tokens rather than emitting coordinates as text; swapping in text-generated coordinates measurably degraded performance. A special mask token shares components with the pointing head, which gives native segmentation without a separate segmenter, and depth maps can be fed in as extra input. The model also estimates the likelihood that a described object is present, so a user-set confidence threshold decides between a grounding result and an honest "no match".
+
+The results are the striking part, because this is an open model beating closed ones on geometry. On Depth-Eval, Molmo 3 8B scores 83.0 against Gemini 4 Argon's 62.0 - the share of depth estimates within a factor of 1.25 of reference. On 3D MVP-Eval, where a visible point must also be at the right distance, it scores 66.6 versus GPT-6 Astra's 12.3, the best of the closed models. On Normal-Eval it reaches 74.7 percent of predictions within 11.25 degrees, ahead of the specialist Metric3D v2, and it widens that lead to 75.4 on the full benchmark because it refuses 88.2 percent of unanswerable points such as sky - something dense specialist estimators cannot do. On RefDepth-Eval, Molmo 3 4B scores 79.9 F1 against Gemini 4 Argon's 64.1.
+
+The data work behind it is substantial: eleven new datasets, point-level verification extracted from more than 30 imperfect 3D sources, and 22.32 million unique training examples across two stages. A 2D-to-3D augmentation trick that lets the model learn localisation from 2D grounding examples lifted referring-expression 3D detection from 48.0 to 67.7 F1.
+
+Used as a vision-language-action backbone, Molmo 3 4B matches similarly sized Qwen models on standard manipulation benchmarks and beats them on spatially harder ones. That is the larger story: geometry-aware perception is becoming a shipped, open component rather than a research demo.
+
+Source: [Ai2 - Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://allenai.org/blog/molmo3)

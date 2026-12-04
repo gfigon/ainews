@@ -7011,6 +7011,30 @@
       ],
       "count": 1,
       "last_published": "2026-12-03"
+    },
+    {
+      "term": "Qwen4-35B-A3B Alibaba Open Weight Multimodal MoE 35B Parameters 3B Active 20.5B Per-Layer N-gram Embedding Table 16 Rows Per Token 256 Experts 8 Routed 1 Shared 40 Layers Gated DeltaNet Qwen Sparse Attention 4 Branch Gated Residual 1M Context Apache-2.0 DeepSWE 61.8 Terminal Bench 4.1 21.2 FrontierCode-AA 16.1 HealthBench Professional 47.4 GPQA 86.9 Day-0 transformers llama.cpp vLLM SGLang MLX December 2026",
+      "slugs": [
+        "2026-12-04-qwen4-35b-a3b-on-device-moe"
+      ],
+      "count": 1,
+      "last_published": "2026-12-04"
+    },
+    {
+      "term": "Molmo 3 Ai2 Open Vision-Language Family 4B 8B Open Weights Data Code Pointing Attention Architecture MolmoPoint Mask Token Native Segmentation Depth Estimation 3D Grounding 22.32 Million Training Examples Depth-Eval 83.0 vs 62.0 Gemini 4 Argon 3D MVP-Eval 66.6 vs 12.3 GPT-6 Astra Normal-Eval 74.7 Percent RefDepth-Eval 79.9 F1 Refusing 88.2 Percent Unanswerable Points Metric3D v2 2D-to-3D Augmentation 48.0 to 67.7 F1 arXiv December 2026",
+      "slugs": [
+        "2026-12-04-molmo-3-3d-grounding-vlm"
+      ],
+      "count": 1,
+      "last_published": "2026-12-04"
+    },
+    {
+      "term": "Style or Signature Emoji Fingerprints of AI Coding Agents in Pull Requests AIDev Corpus 7.69 Million PRs Six AI Coding Agents 41 Percent Emoji 8.4 Percent After Template Removal Jules Title Persona Prefix Macro-F1 0.62 vs 0.17 Chance Unicode Emoji GitHub Shortcodes AAAI 2027 Agentic Software Engineering Workshop arXiv 2612.06172 December 2026",
+      "slugs": [
+        "2026-12-04-emoji-fingerprints-ai-coding-agents"
+      ],
+      "count": 1,
+      "last_published": "2026-12-04"
     }
   ]
 }
