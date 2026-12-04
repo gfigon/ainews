@@ -1,0 +1,24 @@
+---
+title: "Coding Agents Solve Half of Post-Quantum Crypto Migrations - and Fail the Backward-Compatibility Case"
+date: "2026-12-04 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Security & Policy
+summary: "A benchmark built from 22 real post-quantum cryptography changes in 17 open-source repositories finds GPT-6.2 Sol resolves 55 percent of tasks and GLM 5.3 Flash 50 percent - with protocol redesigns solved by neither, and every protocol failure traced to the same blind spot: testing only against peers that already upgraded."
+image: "/assets/post-images/2026-12-04-pqc-migration-benchmark-llm-agents.svg"
+---
+
+Every deployment of public-key cryptography will eventually have to move to post-quantum algorithms, and NIST has set the deadline: quantum-vulnerable public-key algorithms are deprecated after 2030 and disallowed after 2035. Software that upgrades one side of a conversation before the other side does is the hard part of that migration, and it is exactly the kind of multi-file, multi-protocol work that coding agents are increasingly asked to do.
+
+[PQCMigrate-Bench](https://arxiv.org/abs/2612.06106) (arXiv 2612.06106, submitted 3 December 2026, from Louisiana State University and the University of Kentucky) asks whether LLM agents can actually perform those migrations correctly. The benchmark holds 22 tasks drawn from real-world PQC changes in 17 open-source repositories across nine languages, covering ML-KEM, ML-DSA, SLH-DSA and the earlier Kyber and Falcon schemes. One task is a binding to an existing library, seventeen extend a protocol or key format, two redesign part of a protocol, and two implement a PQC algorithm outright.
+
+Under the same ReAct-style agent harness in Inspect AI, with hidden tests for grading, GPT-6.2 Sol resolved 12 of 22 tasks (55 percent) and GLM 5.3 Flash resolved 11 (50 percent). Both solved the binding task and about ten of the seventeen extensions. Neither solved a protocol redesign - the Skywire and Xray-core cases failed in all four attempts, and those are exactly the tasks that require changing several steps of an existing protocol at once.
+
+The component-level breakdown is where the benchmark gets interesting. Using 78 stubbed variants of the reference implementations, the authors score each patch per component - key generation, key encoding, encapsulation, handshake - and find GPT-6.2 Sol passing all tests for 67 percent of components versus 57 percent for GLM, with most of the gap sitting in encapsulation and decapsulation.
+
+But the sharpest finding is behavioural. Not one regression test failed in either run, so every failure came from the requested change itself rather than from collateral damage. And several failures would have passed a naive local check: on Skywire, GPT-6.2 Sol tested a handshake between two updated peers and produced a patch that still failed the hidden test for falling back to the classical exchange when talking to an older peer. The GLM patch for SSH.NET derived the hybrid key wrongly and could not complete an exchange with OpenSSH. Both agents verified the happy path and skipped the mixed-version path.
+
+That is the real lesson. Migration work graded by self-written tests measures exactly the case the agent thought to check. Backward compatibility lives in the negative cases - the peers that did not upgrade - and it is there that agents stop looking.
+
+Source: [arXiv: PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?](https://arxiv.org/abs/2612.06106)

@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-04-self-reinforcing-creativity-diffusion/index.html",
+      "/posts/2026-12-04-pqc-migration-benchmark-llm-agents/index.html",
       "/posts/2026-12-04-emoji-fingerprints-ai-coding-agents/index.html",
       "/posts/2026-12-04-molmo-3-3d-grounding-vlm/index.html",
       "/posts/2026-12-04-qwen4-35b-a3b-on-device-moe/index.html",

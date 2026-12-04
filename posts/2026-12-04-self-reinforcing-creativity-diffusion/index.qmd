@@ -1,0 +1,20 @@
+---
+title: "Diffusion Models Can Teach Themselves to Be Creative - and the Choice of Distance Decides What Creative Means"
+date: "2026-12-04 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "A Tel Aviv University and Flatiron Institute team fine-tunes a diffusion model by rewarding it for perceptual distance from its own outputs, with no external reward model - showing that off-the-shelf RL post-training methods can amplify a model's creativity, and that swapping the distance metric from LPIPS to a self-derived one silently changes the kind of novelty you get."
+image: "/assets/post-images/2026-12-04-self-reinforcing-creativity-diffusion.svg"
+---
+
+Diffusion models are trained to match a data distribution, which is precisely why they keep producing the familiar: a "musical instrument" comes out looking like every musical instrument in the training set. A new paper asks whether a model can be pushed to invent rather than recall - without a human preference model, a reward model, or any external supervision at all.
+
+[Self-Reinforcing Creativity in Diffusion Generative Models](https://arxiv.org/abs/2612.06302) (arXiv 2612.06302, submitted 3 December 2026, by Maya Vishnevsky, Shelly Golan, Guy Ohayon, Daniel Cohen-Or and Or Patashnik of Tel Aviv University and the Flatiron Institute) does it with a self-derived signal. The pretrained diffusion model defines both what counts as typical output and how novelty is measured: the reward for a candidate image is its perceptual distance from the model's own reference samples, computed with the Information-Estimation Metric, which reads the model's denoising errors across noise levels. A KL penalty keeps the fine-tuned distribution anchored to the original one, and the target is formally the exponentially tilted pretrained distribution. Because existing RL post-training frameworks for diffusion - RAM and DiffusionNFT - already optimize KL-regularized rewards of exactly this form, they can be pointed at the novelty signal with no new machinery, making the process self-reinforcing.
+
+The numbers hold up on the standard axes. Across 20 object categories, the method posts the best prompt-adherence score in the table, VQAScore 0.882, above its own SD3.5 backbone at 0.880 and above every baseline, while scoring 0.152 on KID novelty against the reference set - roughly an order of magnitude above C3 at 0.012 and VLM-Guided at 0.055 - and generating in 2 seconds per image with no inference-time optimization, versus 7.5 to 9 minutes for the per-prompt baselines. ConceptLab stacked on top of the fine-tuned model reaches higher novelty still. A pairwise human study with 34 participants and 544 responses rates the method ahead of all three baselines on perceived creativity, diversity and prompt adherence.
+
+The more transferable result is the metric study. Swapping the reward distance between LPIPS, CLIP, DINO, L2 and IEM on MNIST produces visibly different novelty: external natural-image metrics either produce fragmented, implausible symbols or stay glued to the familiar digit clusters, while the self-derived metric populates sparse regions between clusters with letter-like forms. The metric does not just measure creativity - it defines it.
+
+Source: [arXiv: Self-Reinforcing Creativity in Diffusion Generative Models](https://arxiv.org/abs/2612.06302)
