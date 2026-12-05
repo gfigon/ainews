@@ -1,0 +1,22 @@
+---
+title: "PrismGuard: Runtime Protection That Reads Risk Signals Instead of Rendering Verdicts"
+date: "2026-12-05 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "Existing agent monitors bolt context handling onto blocking decisions, so long transcripts lose early constraints and produce false alarms. PrismGuard keeps verdict-free state, scores typed safety questions in a single forward pass with zero decoded tokens, and cuts AgentDojo attack success from 36.6 percent to 8.3 percent."
+image: "/assets/post-images/2026-12-05-prismguard-runtime-protection-tool-agents.svg"
+---
+
+Every tool-using agent needs something watching the tool calls. The design most teams reach for is a monitor that reads the transcript and emits a verdict: allow, or block. The problem is that this couples two jobs that should not be coupled - remembering what was true, and deciding what to do about it.
+
+[PrismGuard](https://arxiv.org/abs/2612.06137) (Zhu, Chen, Zhang, Gao, Yang, Xi et al., 3 December 2026) splits them. A **State Tracker** incrementally summarizes confirmed history into two isolated, verdict-free fields: **Task Intent** (the user's goals and restrictions) and **Execution Environment** (action progress and source-tagged observations). Pending tool arguments are kept literal rather than paraphrased, so the constraint check sees the actual call, not a summary of it.
+
+A **Signal Guard** then reads that state, the pending call, and typed safety questions in a single forward pass - scoring all legal answer options in parallel, with **zero decoded tokens**. No autoregressive generation, no hardcoded blocking policy. Deterministic rules combine the signals, which means an operator can tighten or loosen blocking strictness, or append questions for a domain the guard has never seen, **without retraining**.
+
+The numbers are strong where it matters. Across four offline action-safety benchmarks PrismGuard reaches up to **91.02% F1**, beating baselines by up to **10.60 F1 points** on multi-step STAC attacks, while generative state compression cuts false-positive rates by up to **22.95 percentage points** relative to fixed truncation. On unseen contextual privacy risks (PrivacyLens), appending three questions to the frozen TS-Bench Guard yields **75.13% F1 at 10.73% FPR**, outrunning prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory.
+
+Closed-loop results with host replanning are the part that matters for deployment. The same frozen Guard cuts Qwen3.6 attack success from **36.58% to 8.26%** on AgentDojo and from **36.36% to 15.19%** on AgentDyn, while retaining **89.41%** AgentDojo benign utility at a mean guard wait time of **138.7 ms** - between **5.2x and 115x faster** than the baselines it replaces.
+
+The design bet is that safety monitoring should be a cheap classifier over structured state, not a second agent having a conversation about whether to stop. The residual question is how well the state tracker holds up on very long workflows, where "incrementally summarized" becomes the weakest link in the chain.

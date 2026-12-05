@@ -1,0 +1,24 @@
+---
+title: "Waiting for Gödel: Self-Improving Agents Do Not Edit Better - They Edit Cheaper"
+date: "2026-12-05 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A new evaluation separates the editor from the edited: across five models and three benchmarks, self-modified agents improve validation performance but do not consistently produce better edits - they produce cheaper ones, with fewer tokens per edit."
+image: "/assets/post-images/2026-12-05-waiting-for-godel-self-improving-agents.svg"
+---
+
+Recursive self-improvement is the loop where a system gets better at producing its own improvements. As models write the code and papers behind their successors, the obvious question is whether that loop is actually spinning - and the obvious way to answer it, watching benchmark scores accelerate, is the wrong one.
+
+The argument of [Waiting for Gödel](https://arxiv.org/abs/2612.06167) (Surina, Foster, Kirsch, Hughes and colleagues, 3 December 2026) is that benchmark gains conflate two different things: a system that got *better at the task*, and a system that got *better at making systems better*. Only the second is recursive self-improvement, and the two have to be separated to be measured.
+
+The method does that by distinguishing two roles in an improvement loop. The **editor** is the agent making a modification; the **target** is the thing being modified. If you let the original agent and its self-modified version edit the *same* targets, the comparison isolates the editor's improving ability from the target's own difficulty. Benchmark acceleration cannot do this, because a better target looks like a better editor.
+
+Applied to self-modification of agent harnesses - the agent rewriting its own scaffolding - across **five models and three benchmarks**, the results are deflationary. Self-modification improves validation task performance for **every** model. But evolved editors do **not** consistently produce better edits than their initial counterparts, *even when the experiment explicitly selects for editor advantage*. What they do produce is fewer tokens per edit: the same or slightly worse edit, produced more cheaply.
+
+That last detail is the interesting one, because it explains why earlier work reported the opposite. The authors revisit apparently conflicting evidence in prior literature and find that a **simple prompt change** substantially narrows the reported advantage of evolved editors. Much of what looked like recursive improvement was prompt formatting, not capability.
+
+The angle generalizes past harness self-modification. If the measurable signature of RSI today is token efficiency rather than edit quality, then "self-improving" agents are mostly becoming cheaper to run, which is commercially valuable and scientifically ambiguous. Anyone claiming a capability loop should say which quantity actually improved - task success, edit quality, or cost - because the paper suggests those three can move in opposite directions.
+
+None of this settles whether recursive self-improvement is possible. It does settle how to test the claim: hold the targets fixed, compare editors, and check whether the gain survives when you remove the prompt confound.

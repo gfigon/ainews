@@ -1,0 +1,22 @@
+---
+title: "Ash: The Robot Model That Finally Fits on the Board Inside the Robot"
+date: "2026-12-05 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Multiverse Computing compressed Physical Intelligence's π0.5 by roughly 60 percent, healed it back to 30.8 percent MolmoSpaces and 41.8 percent RoboLab success - and the compact model fits on a Jetson Orin Nano Super where the original runs out of memory."
+image: "/assets/post-images/2026-12-05-ash-compact-vla-edge-robot-models.svg"
+---
+
+A vision-language-action model is the brain of a robot, and it does not fit in the robot. Physical Intelligence's π0.5 ships as 3.62B parameters and a 7.47 GB weights file; the controller stack on a robot's own board is already busy, so the usual answer is a cloud call that ties every decision to a network link.
+
+[Ash](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) is Multiverse Computing's attempt to make that problem disappear. They applied their CompactifAI tensor-network compression to π0.5 for the first time publicly, in two variants: **Ash-Droid** (1.51B, a generalist built on real-robot DROID data) and **Ash-Libero** (1.46B, a specialist on 40 simulated tabletop tasks). Weights drop to about 3 GB each.
+
+The pipeline is four steps - analyse which parts of the network carry behaviour, compress with per-component techniques, **heal** by retraining the small model against the full-size original as teacher, then fine-tune on data chosen for the original's weaknesses. That last step matters: on MolmoSpaces the 1.51B Ash-Droid scores **30.8%** against **20.5%** for the 3.62B original, +10.3 points at 42% of the size (95% interval +9.1 to +11.4), ahead on all nine tasks. It matches PI's own full-size PolaRiS-trained checkpoint (29.9%) with 58% fewer parameters.
+
+On NVIDIA's RoboLab, 120 tabletop tasks and 1,200 episodes, Ash-Droid reaches **41.8%** against **30.6%** for the original - a placement of eighth of 21 on the public leaderboard, ahead of every other VLA including the 6B HiDream-O1-Embodied (39.9%) and the 16B Cosmos3-Nano-Policy (36.8%). On LIBERO-PRO, 10,000 episodes per model across 20 perturbed suites, Ash-Libero gets **58.1%** against **53.7%**, with the gains concentrated where objects move (26.9% to 39.0%) and where the environment changes (56.5% to 66.9%). Compression and healing alone only matched the original at 53.9% - the fine-tune did the work.
+
+The numbers that matter for deployment are the boring ones. On a Jetson Orin Nano Super with 8 GB, π0.5 at full precision **ran out of memory** in both stock PyTorch and TensorRT. Ash-Droid runs there at 230 ms per decision, about 2.9 GB and 21 W of whole-board draw - roughly 5 joules per action chunk. On a Raspberry Pi 5 at INT8, latency falls from 16.9 s to 7.1 s.
+
+Caveats worth stating: the benchmark numbers are the vendor's own runs, PyTorch's team reports ~450 ms for π0.5 on the same board with a custom ExecuTorch pipeline, and a 1.5B model scoring 30% on MolmoSpaces is still a robot that fails seven times in ten. But the direction is clear - for edge robotics, memory fit, not leaderboard position, is the binding constraint.
