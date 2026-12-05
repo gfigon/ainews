@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "term": "Samsung \u20ac1B Mistral Stake \u20ac20B Valuation Investment France",
+      "term": "Samsung €1B Mistral Stake €20B Valuation Investment France",
       "count": 1,
       "last_published": "2026-07-22",
       "slugs": [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "term": "OpenAI Broadcom Jalape\u00f1o Custom Inference Chip",
+      "term": "OpenAI Broadcom Jalapeño Custom Inference Chip",
       "count": 1,
       "last_published": "2026-06-25",
       "slugs": [
@@ -5427,7 +5427,7 @@
       ]
     },
     {
-      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck T\u00fcbingen AI Center arXiv 2610.40831 October 2026",
+      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck Tübingen AI Center arXiv 2610.40831 October 2026",
       "count": 1,
       "last_published": "2026-11-03",
       "slugs": [
@@ -7051,6 +7051,30 @@
       ],
       "count": 1,
       "last_published": "2026-12-04"
+    },
+    {
+      "term": "Ash Compact VLA pi0.5 Compression CompactifAI 1.51B Jetson Orin Nano Super MolmoSpaces 30.8% RoboLab 41.8% LIBERO-PRO 58.1% December 2026",
+      "count": 1,
+      "last_published": "2026-12-05",
+      "slugs": [
+        "2026-12-05-ash-compact-vla-edge-robot-models"
+      ]
+    },
+    {
+      "term": "Waiting for Goedel Recursive Self-Improvement Editor Versus Target Role Agent Harness Self-Modification Five Models Three Benchmarks Evolved Editors Fewer Tokens Per Edit Prompt Change Confound arXiv 2612.06167 December 2026",
+      "count": 1,
+      "last_published": "2026-12-05",
+      "slugs": [
+        "2026-12-05-waiting-for-godel-self-improving-agents"
+      ]
+    },
+    {
+      "term": "PrismGuard Runtime Protection Tool-Using Agents State Tracker Task Intent Execution Environment Signal Guard Zero Decoded Tokens 91.02% F1 AgentDojo Attack Success 36.58% To 8.26% PrivacyLens 75.13% F1 138.7 ms arXiv 2612.06137 December 2026",
+      "count": 1,
+      "last_published": "2026-12-05",
+      "slugs": [
+        "2026-12-05-prismguard-runtime-protection-tool-agents"
+      ]
     }
   ]
 }
