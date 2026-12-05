@@ -1,0 +1,20 @@
+---
+title: "FireAnt: Phone Agents Trained on Mock APIs, Deployed to Real Ones"
+date: "2026-12-05 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Infrastructure
+summary: "Agentic phone control is usually treated as a vision problem, so the strongest policies are large vision-language models reading screenshots. FireAnt argues efficiency is a property of the environment and the agent together, mocks target apps as FastAPI servers, and adds a Portable Action Layer so one policy runs in the mock harness and on a real phone."
+image: "/assets/post-images/2026-12-05-fireant-api-first-phone-agents.svg"
+---
+
+Agentic phone control is treated as a vision problem, and for a good reason: apps like the ones people actually use expose only a GUI, so the only way in is screenshots and a vision-language backbone. That default quietly dictates the architecture - the best policies for that interface are large LVMs, and efficiency work then starts from shrinking or speeding up the model while leaving everything else alone.
+
+[FireAnt](https://arxiv.org/abs/2612.06285) (Jalalirad, Orekondy, Torres-Camps, Casellas, Ermolov, Masdemont, Alfarra, Tailor, Rainone, Belli, Nair, Louizos, Ros-Giralt, de Rooij, Behboodi and Major - 3 December 2026) argues the framing itself is the problem. Efficiency, the authors write, is an end-to-end property of the environment and the agent taken together, so it should be designed jointly from the start rather than retrofitted onto a fixed GUI stack.
+
+The framework has three parts. Target applications are mocked as lightweight **FastAPI servers** instead of full GUI stacks, giving a cheap, scalable substrate for data generation and training. The agent plans and acts exclusively over these structured APIs - never over pixels - so there is no screenshot encoder in the loop at all. And a **Portable Action Layer** reconciles the interface differences between the mocked training environment and the real on-device target, which is what lets the same policy deploy to either without retraining. The harness also stays flexible enough to plug in the usual agentic machinery, such as context management or safety layers.
+
+Trained this way, the resulting policy **Pareto-dominates** GUI-grounded and frontier general-purpose baselines on the success-rate-versus-efficiency trade-off in both MobileWorld and MobileGym++. The paper also demonstrates control of real phone applications under the memory and latency constraints of on-device deployment.
+
+The transferable idea is bigger than phones. Most agent benchmarks measure the policy while fixing the environment, which means the benchmark rewards models that are good at perceiving a fixed interface. FireAnt inverts that: mock the environment too, train against an interface you control, and carry the difference across with a thin adapter layer. The same recipe should apply to any GUI-only target - enterprise desktops, legacy back offices, embedded panels - where the interface is the expensive part rather than the reasoning.

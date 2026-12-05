@@ -1,0 +1,20 @@
+---
+title: "Language to Co-Design: Prompt, Optimise, 3D Print, Deploy"
+date: "2026-12-05 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "Robot design still runs on slow loops of guessing, prototyping and testing that need both mechanical and control expertise. L2D turns a prompt plus a starting robot into an optimised design, controller and printable parts, with language choosing what to change and simulation deciding how much."
+image: "/assets/post-images/2026-12-05-language-to-codesign-self-evolving-robots.svg"
+---
+
+Designing a robot is still a mechanical-engineering job with a control-theory bill attached. You pick a topology, guess at the geometry, build a prototype, run it, notice the behaviour is wrong, and go back - a slow loop that needs expertise in both mechanics and control to run at all.
+
+[Language to Co-Design](https://arxiv.org/abs/2612.06259) (Fay, Tolley, Yi and Wang - 3 December 2026) asks whether that loop can be collapsed into something closer to describing what you want the robot to do. L2D is a **training-free** co-design framework: given a prompt and a starting robot, it returns an optimised design, a controller, and the manufacturable parts needed to build it.
+
+Three ideas carry it. First, **prompt-to-design proposals grounded in measured physics**: language decides *what* to change, and simulation decides *how much*. The division of labour matters - the language model is not asked to reason about stress, motor torque or contact geometry, only about intent, while the simulator supplies the physical magnitudes. Second, a general co-design space spanning arms, grippers, hands, quadrupeds and humanoids, covering kinematics, motors, added joints and continuous contact shapes, so the search is not locked to one body plan. Third, a **training-free path from prompt to fabrication**: added parts are optimised under simulated loads, 3D printed, and deployed on real hardware.
+
+The demonstration covers **15 tasks across five robot families**, with two tasks running on physical hardware. The results, in both simulation and on real machines, are released on the project website.
+
+What stands out is the direction of the loop. Most agent research makes the robot adapt to a fixed body - better policies for the same hardware. L2D lets the body adapt to the policy, and it does so through an artefact a person can hold: a printed part. The interesting caveat is equally practical. Everything depends on simulation being a faithful stand-in for the loads the printed part will actually carry, and on a language model reliably knowing *which* geometric change is the right one before any physics is run. The framework sidesteps training entirely, which makes it cheap to try and quick to fail - and it makes the print-and-test step, rather than the prompt, the real bottleneck.
