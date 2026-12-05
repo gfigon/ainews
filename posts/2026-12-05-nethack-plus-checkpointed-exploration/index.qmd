@@ -1,0 +1,20 @@
+---
+title: "NetHack+ and BAL_min: The Benchmark Bottleneck Was Infrastructure, Not the Model"
+date: "2026-12-05 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "NetHack Learning Environment can only run one game per process, so checkpointing was impossible and leaderboard numbers reflected a fixed harness. NetHack+ adds constant-time checkpoints, 17 difficulty knobs and BAL_min, a metric that punishes descending without gaining experience; checkpointed exploration then lifts BAL_min from 1.3 to 11.4 percent."
+image: "/assets/post-images/2026-12-05-nethack-plus-checkpointed-exploration.svg"
+---
+
+NetHack is the oldest hard benchmark in the field. Only 1.8 percent of 46,800 recorded human games end in an ascension, and at the NeurIPS 2021 NetHack Challenge no agent came close. [NetHack+](https://arxiv.org/abs/2612.06161) (Liu, Zhang and Karten - Prime Intellect, 3 December 2026) makes a pointed claim about why: **the bottleneck was the engine, not the model**.
+
+The NetHack Learning Environment can run exactly one game per process, because game state is scattered across hundreds of global variables. That makes checkpointing, state restoration and anything resembling tree search impossible. NetHack+ refactors state into a per-environment struct, reaching **thousands of games per process, 2.1 times NLE's throughput** at 64 games per thread, over 20 times faster checkpoint and restore, constant-time checkpointing, and 17 configurable difficulty knobs. The harness is replaced with Claude Code and Prime Agent CLIs over MCP, and a NetCore skill set compresses up to 50 vi-style actions into a single turn.
+
+The second contribution is a metric. BALROG's BAL_max takes the maximum of human-derived ascension-probability estimates for dungeon depth and experience, which lets an agent score well by descending while staying weak. The new **BAL_min takes the minimum** of the two, so progress must be balanced across depth and experience. Four of the five harness interventions that raise BAL_min *lower* BAL_max - the metric choice alone flips the ranking of agent quality.
+
+Checkpointing is then used by **Prime-Agent-Explore**, a Go-Explore-style orchestrator that picks saved checkpoints and issues a high-level plan for the next attempt. With full vision, BAL_min rises from **1.32 percent to 11.38 percent** over a single life, and to 20.43 percent with 100 attempts. Under fog-of-war it reaches 6.03 percent, against **4.03 percent for the strongest single-life entry on the BALROG leaderboard** (GPT-6 Astra). It also beats the best of k independent lives at equal budget by 1.6 to 2.8 times, and transfers to MiniHack, Crafter and TextWorld, where it posts the highest reported TextWorld score.
+
+The caution is that NetHack+ raises BAL_min by 25 percent while cutting costs 94 percent - which means much of the reported gap to older numbers is a better harness, not a better agent.

@@ -7075,6 +7075,22 @@
       "slugs": [
         "2026-12-05-prismguard-runtime-protection-tool-agents"
       ]
+    },
+    {
+      "term": "Attention Routing Kernels Ark Not Every Token Deserves Softmax Per-Token Kernel Routing Learned Router Exponential KV Cache Linear Recurrent State 10 Sampled Query Positions KL Approximation Loss One-Sided Budget Penalty 90 Percent Linear Fraction 400M 2B Parameters 90 Percent Less Memory Than Transformer 25 to 53 Percent Less Than GLA Gated DeltaNet Hybrids 64K Context 1.8x Faster Than GLA Hybrid 3.8x Faster Than FlashAttention-4 Triton Kernels Query-Key LoRA QK-RMSNorm Answer Tokens Recurrent State Sixfold Recall Drop NVIDIA CMU arXiv 2612.06276 December 2026",
+      "slugs": [
+        "2026-12-05-attention-routing-kernels-ark"
+      ],
+      "count": 1,
+      "last_published": "2026-12-05"
+    },
+    {
+      "term": "NetHack+ Configurable Environment Long-Horizon Agent Research Prime Intellect NetHack Learning Environment One Game Per Process Constant-Time Checkpointing 17 Difficulty Settings 2.1x Throughput 64 Games Per Thread 20x Faster Checkpoint Restore NetCore Skill Set 50 Actions One Turn Claude Code Prime Agent MCP BAL_min Metric Minimum of Depth and Experience BALROG BAL_max Reward Hacking 11.38 Percent BAL_min 20.43 Percent 100 Attempts 6.03 Percent Fog-of-War 4.03 Percent GPT-6 Astra Best of k 1.6 to 2.8x MiniHack Crafter TextWorld arXiv 2612.06161 December 2026",
+      "slugs": [
+        "2026-12-05-nethack-plus-checkpointed-exploration"
+      ],
+      "count": 1,
+      "last_published": "2026-12-05"
     }
   ]
 }

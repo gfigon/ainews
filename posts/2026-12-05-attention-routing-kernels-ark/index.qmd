@@ -1,0 +1,20 @@
+---
+title: "Not Every Token Deserves Softmax: Attention Routing Kernels Pick the Kernel Per Token"
+date: "2026-12-05 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "Hybrids split attention per layer, so every attention layer still caches every token. Attention Routing Kernels learn a router that sends each token to either the exponential KV cache or the linear recurrent state, storing about a tenth of a Transformer's memory and decoding 3.8 times faster than FlashAttention-4 at 64K context."
+image: "/assets/post-images/2026-12-05-attention-routing-kernels-ark.svg"
+---
+
+Attention and recurrence are usually traded at the layer level. Softmax layers cache every token and grow linearly with sequence length; linear-attention layers fold the past into a fixed-size recurrent state but lose exact recall. Hybrid models like Gated DeltaNet and GLA interleave the two with a hand-set ratio, which means every attention layer still caches every token.
+
+[Attention Routing Kernels](https://arxiv.org/abs/2612.06276) (Bick, Afzal, Waleffe, Lahoti, Patwary, Shoeybi, Catanzaro, Xing and Gu - NVIDIA and CMU, 3 December 2026) argues the split should happen per token instead. A learned router sees only a token's own representation at write time, so routing stays causal and decoding commits each entry immediately: routed to the **exponential kernel** the entry stays in the KV cache, routed to the **linear kernel** it is folded into the recurrent state. Every query reads both memories under one shared normalizer, and the two branches compute the routed attention distribution exactly - no approximation is introduced by the split itself.
+
+The router is trained by distilling the full softmax distribution. A relaxed routed distribution mixes the two branch-normalized distributions, and a KL loss against the softmax teacher is estimated from **10 sampled query positions** per sequence, so the auxiliary pairwise work stays linear in length. A one-sided budget penalty enforces a minimum compression rate (default 90 percent of entries to the recurrent branch), with its weight auto-tuned by an EMA of the shortfall.
+
+The payoff is memory, then speed. Across 400M to 2B parameters, Ark stores roughly **90 percent less memory than a Transformer** and **25 to 53 percent less than GLA and Gated DeltaNet hybrids**, while staying competitive on language modeling and recall - and it beats training-free KV eviction at equal memory. At **64K context the 2B model decodes 1.8 times faster than a GLA hybrid and 3.8 times faster than FlashAttention-4**.
+
+The most interesting finding is behavioural. The trained model handles commonsense tasks using its recurrent state alone, but retrieval runs through a handful of cached entries: moving only the answer tokens into the recurrent state cuts mean recall accuracy about **sixfold**. The router rediscovers, unsupervised, that exact retrieval is rare and should be bought selectively.

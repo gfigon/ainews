@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-05-nethack-plus-checkpointed-exploration/index.html",
+      "/posts/2026-12-05-attention-routing-kernels-ark/index.html",
       "/posts/2026-12-05-waiting-for-godel-self-improving-agents/index.html",
       "/posts/2026-12-05-ash-compact-vla-edge-robot-models/index.html",
       "/posts/2026-12-05-prismguard-runtime-protection-tool-agents/index.html",
