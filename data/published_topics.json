@@ -7147,6 +7147,22 @@
       "slugs": [
         "2026-12-06-watermarking-breaks-uncertainty-quantification"
       ]
+    },
+    {
+      "term": "Celeritas Architecture-Aware FHE Kernel Generation Across Diverse GPUs CMU MIT NVIDIA CKKS Bootstrapping 6.55 ms B300 2.0x Faster Than Cerium 3.8 ms Multi-GPU VR200 4.37 ms Fastest Single-GPU CKKS Bootstrap 1.3x-2.1x Across Ten GPUs RTX 4090 30.7 ms H200 10.3 ms Compressed Shoup Twiddle Recovery Range-Tracked Modular Reduction Base Conversion On Tensor Cores FP16 Emulation Encrypted ResNet-50 ImageNet 0.89 s BERT-Base 4.5 s Llama3-8B Prefill 22 s Eight B300s 128-Bit Security arXiv 2612.06132 December 2026",
+      "count": 1,
+      "last_published": "2026-12-06",
+      "slugs": [
+        "2026-12-06-celeritas-fhe-kernel-generation-gpus"
+      ]
+    },
+    {
+      "term": "PLAIDEval Prompt-Level Axis-controlled Instruction Dataset IBM Research Coverage Analysis 11,619 Prompts 11 Instruction-Following Benchmarks 11-Attribute Taxonomy Reasoning Directives 1.9% Unsolvable Instructions Nearly Absent Shared Suite 78 Constraint Types Verifiers Code And LLM Judge Six Open-Source Models Fully Solve 33%-69% Of Public Benchmarks 1,450 Items Five Splits Base Reason ICL Agentic Unsolvable Hardening Filter Best Frontier Model 0.37 Strict Best Local 0.25 Versus 0.70-0.95 Held-Out Models Solve 0.7% Agentic No Model Above 14% Median 14 Verifiers ICL Hidden Rules 49.7% Versus 75.2% 20% Contradictions Acknowledged By No Model Apache 2.0 arXiv 2612.06258 December 2026",
+      "count": 1,
+      "last_published": "2026-12-06",
+      "slugs": [
+        "2026-12-06-plaideval-instruction-following-benchmark"
+      ]
     }
   ]
 }
