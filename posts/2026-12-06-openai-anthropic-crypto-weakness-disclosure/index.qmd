@@ -1,0 +1,22 @@
+---
+title: "OpenAI and Anthropic Disclose Cryptographic Weaknesses Found by Their Own Models"
+date: "2026-12-06 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Industry News
+summary: "OpenAI and Anthropic say their unreleased models independently found real weaknesses in the mathematics underpinning internet cryptography - both labs have pulled their own post-quantum migration forward to H1 2027 and tightened safeguards around their most capable models."
+image: "/assets/post-images/2026-12-06-openai-anthropic-crypto-weakness-disclosure.svg"
+---
+
+Frontier labs have spent a year arguing about what their models can break. Two of them have now quietly answered the question in the most consequential way available: while testing unreleased models, researchers at [OpenAI and Anthropic](https://openai.com/index/joint-statement-recent-advances-cryptography) separately found weaknesses in some of the cryptography that protects the internet.
+
+The joint statement is careful about what that means. The weaknesses are in the underlying mathematics and "have always existed" - this is not a zero-day, not a broken implementation, and not something that changes the security posture of any deployed system tomorrow. The statement also says explicitly that the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public.
+
+What makes it significant is the response. Both labs say they reported the weaknesses to the US government promptly and have been working with it since, including close consultation on what to disclose and when. The government referred to the discoveries in its [December 2 announcement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advices-immediate-transition-to-post-quantum-cryptography-to-protect-nation/), advising an immediate transition to post-quantum cryptography. The labs endorse that call, noting that the new standards rely on different math principles that do not share the same weaknesses. The findings are also unrelated to [Anthropic's recent papers on lattice cryptography](https://github.com/anthropics/formal-math/tree/main/lattices) - a distinction worth keeping, because the two stories have been conflated in coverage.
+
+Both companies are now accelerating their own remediation. They say they are "aggressively bringing forward" the migration of their own systems from several years out to the first half of 2027, with critical systems finishing migration earlier.
+
+The more interesting governance signal is on the model side. The labs say they test their models' cryptographic capabilities before release, precisely because finding weaknesses early gives defenders time to act. Both have restricted access to these findings, tightened security around their most capable models, and are not publishing methods or exact discovery timelines. Both are also adding safeguards around commercial and internal models to prevent them from helping develop new attacks on widely used cryptography. As Shafi Goldwasser put it in [Fortune this week](https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/), slowing legitimate research will not prevent adversaries from making similar discoveries.
+
+The pattern here is worth watching more than the specific mathematics. Pre-release capability evaluation has become a public-security function, not a marketing exercise - and the labs that find problems are the ones now under the most scrutiny for how they respond to them.

@@ -1,0 +1,22 @@
+---
+title: "AWS AI Factories Put Claude and OpenAI Models Inside the Customer's Own Data Center"
+date: "2026-12-06 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Industry News
+summary: "AWS AI Factories now serve Anthropic's Claude and OpenAI's models through Amazon Bedrock with inference running on-premises in customer data centers - deployed on AWS Nitro v7 with zero operator access to customer data."
+image: "/assets/post-images/2026-12-06-aws-ai-factories-on-premises-frontier-models.svg"
+---
+
+The default answer to "we need frontier models but our data cannot leave the building" has been to give up on frontier models. [AWS AI Factories](https://aws.amazon.com/about-aws/global-infrastructure/ai-factories) now breaks that trade-off: Claude models from Anthropic and models from OpenAI are available through Amazon Bedrock with inference running inside the customer's own data center.
+
+[An AWS announcement from December](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/) confirms both vendors are now in the same box. That is the actual news - not that AWS offers on-premises AI (it has, since 2025), but that the two labs most competitive for regulated enterprise workloads now serve their models through it.
+
+The mechanics matter more than the announcement. AWS deploys and operates the AI Factory inside the customer's facility; the customer provides floor space and power, AWS manages the rest to the same security and operational standards used in its Regions, backed by SLAs. Each factory bundles accelerators - AWS Trainium and NVIDIA GPUs - with high-speed networking, storage, databases and a broad set of AWS services. Because the models arrive through the same Bedrock APIs and capabilities customers already use in the cloud, the application code barely changes; the location of inference is what moves.
+
+The technical guarantee underneath is [AWS Nitro v7](https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents), which provides Zero Operator Access for Trainium and NVIDIA GPUs. The design goal is narrow and consequential: nobody - including AWS operators and the model providers themselves - can reach customer data. Anthropic states AWS meets its own security requirements, which is what made on-premises frontier inference possible at all. Anthropic also shipped Claude Managed Agents for Bedrock in preview, pairing its agent harness with AWS controls, and names Akbank, Forlex and Petrobras among organizations moving Claude on-premises.
+
+[OpenAI's parallel announcement](https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai) adds GPT-6 Cyber on Bedrock, up to $25 million in AWS credits, AWS Continuum integrated with Daybreak, and a joint forward-deployed engineering offering. It also notes OpenAI models have grown faster on Bedrock than any other provider's since June, with AlphaSense, Amgen, Autodesk, Box and JPMorgan Chase named as customers.
+
+The broader shift is that data sovereignty is becoming a deployment topology rather than a reason to pick a smaller model. Capacity is dedicated to a single customer or a trusted community - government agencies in a national sovereign AI program, or research institutions in a regulated industry - which means the customer is buying inference they control, at frontier-model capability, with an operator who is contractually blind to the data.

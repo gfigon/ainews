@@ -1,0 +1,22 @@
+---
+title: "Agentic Geometric Perception: A Coding Agent That Writes Its Own 3D Pipeline Per Image"
+date: "2026-12-06 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "An NVIDIA-led team showed an off-the-shelf coding agent - Claude Code, Codex, Antigravity CLI, Kimi Code - can write and run a bespoke 3D perception program per input, beating the strongest existing method on 15 of 16 benchmarks, sometimes by 5.8x."
+image: "/assets/post-images/2026-12-06-agentic-geometric-perception.svg"
+---
+
+Geometric perception - recovering 3D structure and motion from images and video - is one of the areas where the fixed-pipeline assumption hurts most. A method is trained and designed around one set of assumptions about which visual cues are informative, then applied identically to every input. In the long tail of real-world footage, those assumptions break: little camera overlap, abrupt motion, unfamiliar viewpoints. Feed-forward models fail without noticing; test-time optimization stays trapped in the objective it was given.
+
+[Agentic Geometric Perception](https://arxiv.org/abs/2612.06322), from NVIDIA with Michigan, Purdue and KAIST, attacks the assumption itself. Instead of searching over the answer, the agent searches over the inference procedure. Given an image or video, a natural-language task description and a set of existing perception methods as tools, an off-the-shelf coding agent writes and executes a program tailored to that one sample - no task-specific training.
+
+The scale of the result is unusual for agent papers. Across 12 tasks spanning camera and object pose estimation, point tracking and view synthesis, the minimal instantiation beats the strongest existing method in **15 of 16 benchmark settings**, with accuracy gains up to **5.8x**. Concrete deltas from the main table: stereo matching error drops **80%** on S²M², optical flow EPE falls **83%** on WAFT, visual odometry ATE improves **41%** on DROID-SLAM, and 2D point tracking on EgoPoints gains **18%** over AllTracker.
+
+What makes it more than a leaderboard number is that the agent is also beating its own ablations. It surpasses a per-sample oracle that picks the best existing method's output in **12 of 15** settings, and it surpasses a single fixed program the agent wrote once in **13 of 15**. That means the gain comes from sample-specific strategies that no fixed procedure - not even a hand-tuned one - would produce.
+
+The setup is honest about its cost. Each sample runs in a container with one H100, 14 CPU cores and 150 GB of memory, no internet access and web search disabled. Hard time limits are 60 minutes for image tasks, 90 minutes for video, three hours for human motion and view synthesis. Total compute runs from minutes to tens of minutes per sample against seconds for the strongest baselines.
+
+Results also vary meaningfully by agent: Claude Opus 5.5 via Claude Code leads on most tasks, but Gemini 4 Argon via Antigravity CLI takes metric depth and visual odometry, and GPT-6 Astra via Codex wins 3D point tracking by 36%. The pattern across all four - Codex, Claude Code, Antigravity, Kimi Code - is that swapping the agent swaps which tasks get solved well. That is the more portable finding: the procedure is the product, and the agent is one part of it.

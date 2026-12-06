@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-06-aws-ai-factories-on-premises-frontier-models/index.html",
+      "/posts/2026-12-06-agentic-geometric-perception/index.html",
+      "/posts/2026-12-06-openai-anthropic-crypto-weakness-disclosure/index.html",
       "/posts/2026-12-05-language-to-codesign-self-evolving-robots/index.html",
       "/posts/2026-12-05-fireant-api-first-phone-agents/index.html",
       "/posts/2026-12-05-nethack-plus-checkpointed-exploration/index.html",
