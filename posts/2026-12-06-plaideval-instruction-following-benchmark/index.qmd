@@ -1,0 +1,22 @@
+---
+title: "PLAIDEval: Instruction-Following Benchmarks Are Saturated, and Models Never Say 'Impossible'"
+date: "2026-12-06 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "IBM's PLAIDEval analyzes 11,619 prompts from 11 instruction-following benchmarks, finds reasoning directives in 1.9 percent of them and unsolvable instructions nearly absent, and shows frontier models solving only 0.7 percent of its harder items while mostly ignoring contradictions."
+image: "/assets/post-images/2026-12-06-plaideval-instruction-following-benchmark.svg"
+---
+
+Instruction following is the workhorse evaluation for language models, and it is quietly broken. Every benchmark defines its own constraint vocabulary and ships its own scorer, so a lower score on one versus another tells you nothing about whether the instructions were harder, the constraints stricter, or the scorer buggy. Worse, the field has run out of headroom: the best models sit near the ceiling on IFEval and InFoBench, so it is unclear what any remaining gap even measures.
+
+IBM Research set out to find what the existing benchmarks leave untested. The team classified 11,619 prompts from 11 instruction-following benchmarks against an 11-attribute taxonomy. Three gaps stood out: reasoning directives appear in only 1.9 percent of prompts, in-context examples mostly serve as formatting templates rather than rules, and instructions that cannot be satisfied as written are essentially absent. To fix comparability, they built a shared suite of 78 constraint types, each criterion turned into a verifier decided by code or an LLM judge. Re-scored on that scale, six strong open-source models fully solve 33 to 69 percent of each public benchmark - saturation confirmed.
+
+PLAIDEval itself is 1,450 items across five splits: Base, Reason, ICL, Agentic and Unsolvable. A synthetic pipeline generates each instruction together with its verifiers, and a hardening filter keeps only items that proved challenging to six locally served models. The result is far harder: over the 1,300 non-Unsolvable items, the best frontier model scores 0.37 strict and the best local model 0.25, against 0.70 to 0.95 on existing benchmarks. Six held-out local models solve 33 to 69 percent of public benchmark items but just 0.7 percent of PLAIDEval's.
+
+The splits are where the paper gets interesting. On Agentic, no model solves more than 14 percent of items - each carries a median of 14 verifiers against 6 on Base, and reasoning rules are most often broken (54 percent pass, versus 75 percent for other rules). On ICL, rules taught only through demonstrations pass 49.7 percent of the time against 75.2 percent for the stated verifiers on the same items.
+
+The Unsolvable split is the sharpest finding. When an instruction is contradictory or underspecified, models do the task anyway - picking a side of the contradiction or inventing the missing input, usually without a word about the defect. The rate is unrelated to instruction-following skill or scale; 20 percent of contradictions are acknowledged by no model in any run. A manual review of 25 items found only one actually solvable, so the all-fail rate reflects genuine difficulty rather than label noise.
+
+Human evaluation of 145 items rated 70 percent valid as written, with the weakest split ICL-deduce at 31 percent valid. The benchmark and its verifiers ship under Apache 2.0, and no verifier checks factual correctness - only whether the answer follows the instruction.

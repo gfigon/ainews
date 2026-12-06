@@ -1,0 +1,22 @@
+---
+title: "Celeritas: FHE Kernels Generated for the GPU You Actually Have"
+date: "2026-12-06 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - AI Security & Policy
+summary: "Fully homomorphic encryption on GPUs hits a wall of hardware-specific bottlenecks - Celeritas generates CKKS kernels per architecture and fused shape, cutting bootstrap time on an NVIDIA B300 from 13.1 ms to 6.6 ms and running encrypted Llama-3-8B prefill in 22 seconds."
+image: "/assets/post-images/2026-12-06-celeritas-fhe-kernel-generation-gpus.svg"
+---
+
+Fully homomorphic encryption - computing directly on ciphertext without decrypting it - has always been the interesting-but-useless corner of applied cryptography, because the overhead was brutal and custom ASICs were impractical to manufacture. GPUs broke that stalemate: Cerium showed commercial hardware could run CKKS bootstrapping competitively with purpose-built chips, and encrypted inference started looking like a real deployment option rather than a demo.
+
+Celeritas, from Carnegie Mellon, MIT and NVIDIA, attacks the problem GPU FHE hit next. The same cryptographic program has a different bottleneck on every card. In Cerium's bootstrap, 96 percent of execution time on an RTX PRO 6000 is memory-bound, while 73 percent on a B300 is compute-bound - the B300's integer throughput sits far below its bandwidth. Tensor Core economics invert too: INT8 throughput per unit of DRAM bandwidth is roughly 15 times lower on B300 than on A100, while FP16 nearly doubles.
+
+Instead of one tuned kernel set, Celeritas is a code-generation framework that specializes CKKS kernels to the target GPU and to the fused call shape it lands in. Three findings drive the design: address generation competes with modular arithmetic for the same integer pipeline, so shared access patterns get amortized; compile-time value bounds let range-tracked arithmetic pick cheaper modular reductions; and twiddle tables can be halved by recovering twiddles from their Shoup quotients. Base conversion moves onto Tensor Cores through FP16 emulation, splitting residues into signed digits.
+
+The numbers are large. On an NVIDIA B300, CKKS bootstrapping takes 6.55 ms against Cerium's 13.1 ms - a 2.0x speedup - and 3.8 ms with multi-GPU scaling. On the next-generation VR200 it drops to 4.37 ms, the fastest reported single-GPU bootstrap time. The gains are not B300-specific: Celeritas beats Cerium's backend by 1.3x to 2.1x across ten GPUs, including 30.7 ms on an RTX 4090 and 10.3 ms on H200. The techniques port cleanly - bolted onto the unrelated Cheddar library as Ch.+Cl, they still deliver 1.4x to 1.6x over Cheddar on B200-class parts.
+
+What matters for deployment is the application layer. On eight B300s, an encrypted ResNet-50 classifies an ImageNet image in 0.89 seconds, encrypted BERT-Base runs in 4.5 seconds, and Llama-3-8B prefill takes 22 seconds, with end-to-end speedups of 1.8x to 2.2x over prior state of the art. Profiling shows why: issue utilization on B300 falls from 52 to 33 percent while DRAM utilization rises from 33 to 55 percent.
+
+The honest limitation is instructive too. VR200 gets 1.5x over B300 even though its integer throughput and bandwidth grow faster, so neither resource is the binding constraint - memory access latency is. All evaluation stays at 128-bit security parameters, which is the part most deployment sketches tend to leave implicit.
