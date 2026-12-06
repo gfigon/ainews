@@ -7107,6 +7107,30 @@
       "slugs": [
         "2026-12-05-language-to-codesign-self-evolving-robots"
       ]
+    },
+    {
+      "term": "OpenAI Anthropic Joint Statement Cryptographic Weaknesses Internet Cryptography Mathematics Unreleased Models NSA CISA December 2 Announcement Post-Quantum Migration H1 2027 Critical Systems Earlier Model Access Restrictions Safeguards Shafi Goldwasser Lattice Papers Unrelated arXiv December 2026",
+      "count": 1,
+      "last_published": "2026-12-06",
+      "slugs": [
+        "2026-12-06-openai-anthropic-crypto-weakness-disclosure"
+      ]
+    },
+    {
+      "term": "AWS AI Factories On-Premises Frontier Models Amazon Bedrock Claude Anthropic OpenAI GPT-6 Cyber Trainium NVIDIA GPUs Nitro v7 Zero Operator Access Dedicated Capacity Sovereign AI Program Akbank Forlex Petrobras Managed Agents Preview Continuum Daybreak Forward-Deployed Engineers December 2026",
+      "count": 1,
+      "last_published": "2026-12-06",
+      "slugs": [
+        "2026-12-06-aws-ai-factories-on-premises-frontier-models"
+      ]
+    },
+    {
+      "term": "Agentic Geometric Perception Coding Agent Writes 3D Pipeline Per Sample NVIDIA Michigan Purdue KAIST Test-Time Search Over Inference Procedure 12 Tasks 15 of 16 Benchmark Settings 5.8x Stereo S2M2 EPE 80 Percent WAFT Optical Flow 83 Percent DROID-SLAM ATE 41 Percent EgoPoints AllTracker 18 Percent TAPVid-3D 36 Percent Per-Sample Oracle 12 of 15 Fixed Program 13 of 15 H100 14 CPU Cores 150GB No Internet Codex GPT-6 Astra Claude Code Opus 5.5 Antigravity CLI Gemini 4 Argon Kimi Code K3.1 arXiv 2612.06322 December 2026",
+      "count": 1,
+      "last_published": "2026-12-06",
+      "slugs": [
+        "2026-12-06-agentic-geometric-perception"
+      ]
     }
   ]
 }
