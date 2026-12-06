@@ -7131,6 +7131,22 @@
       "slugs": [
         "2026-12-06-agentic-geometric-perception"
       ]
+    },
+    {
+      "term": "Gemini API Interactions API Mid-Conversation Instructions system_input Step Prompt Cache Preserved Tool Updates added_tools removed_tools Function Tools Only MCP Server Tools Not Supported Previous Interaction ID Deployment Freeze Read-Only Diagnostics Backend Authorization Requirement Untrusted Content Exclusion Google Preview December 3 2026",
+      "count": 1,
+      "last_published": "2026-12-06",
+      "slugs": [
+        "2026-12-06-gemini-mid-conversation-instructions"
+      ]
+    },
+    {
+      "term": "Watermarking Undermines Uncertainty Quantification Take It with a Grain of Salt SynthID GumbelSoft KGW DiPmark AUROC Drop Token Probability Scorers Self-Consistency Semantic Entropy Echoed-Salt Generation Distortion-Free Watermark Theorem Fresh Key Commercial GPT-6-luna Grok-4.20 EU AI Act Detectable Marking arXiv 2612.06243 December 2026",
+      "count": 1,
+      "last_published": "2026-12-06",
+      "slugs": [
+        "2026-12-06-watermarking-breaks-uncertainty-quantification"
+      ]
     }
   ]
 }
