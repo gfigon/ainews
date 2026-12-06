@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-06-watermarking-breaks-uncertainty-quantification/index.html",
+      "/posts/2026-12-06-gemini-mid-conversation-instructions/index.html",
       "/posts/2026-12-06-aws-ai-factories-on-premises-frontier-models/index.html",
       "/posts/2026-12-06-agentic-geometric-perception/index.html",
       "/posts/2026-12-06-openai-anthropic-crypto-weakness-disclosure/index.html",

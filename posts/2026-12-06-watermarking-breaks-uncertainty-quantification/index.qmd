@@ -1,0 +1,22 @@
+---
+title: "Watermarking Quietly Breaks Hallucination Detection - and the Fix Is a Random String"
+date: "2026-12-06 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "A new study shows that the watermarks now required by regulation and shipped by default by major labs degrade the confidence scores used to detect hallucinations - self-consistency scorers lose 0.10-0.15 AUROC - and proposes echoing a random salt to restore them."
+image: "/assets/post-images/2026-12-06-watermarking-breaks-uncertainty-quantification.svg"
+---
+
+Regulation and safety tooling are colliding. The EU AI Act requires providers of generative AI systems to mark synthetic text in a detectable form, and labs including Google DeepMind and Anthropic now ship text watermarks by default. But a watermark is not a neutral label - it reshapes how the model picks tokens, and the confidence scores used to catch hallucinations are computed from exactly those token probabilities.
+
+[Take It with a Grain of Salt](https://arxiv.org/abs/2612.06243) by Dylan Bouchard is the first study to measure that collision directly. It evaluates four watermark families - KGW, DiPmark, SynthID and GumbelSoft - across five open-weight models and four short-form datasets, using three families of uncertainty quantification scorers: token-probability aggregation, sampling-based self-consistency and semantic entropy, and the model's own self-assessment.
+
+The results split cleanly by *where* the scorer gets its signal. Scorers computed from unwatermarked probabilities, or from samples each generated under a *fresh* watermark key, are essentially unaffected - and the paper proves this, showing that under distortion-free watermarks their joint distribution with response correctness is identical to the unwatermarked case. The damage appears in the two settings real users hit. Under SynthID and GumbelSoft, mean AUROC falls by **0.05-0.09** when scorers read watermarked token probabilities, and by **0.10-0.15** when self-consistency scorers compare repeated generations that share a single API key.
+
+That second number is the practical alarm. Anyone calling a commercial API usually lacks token probabilities, so self-consistency is the default approach - and a shared server-side watermark key is exactly the case that degrades it. The effect reproduces on commercial models: GPT-6-luna and Grok-4.20, with watermarking switchable on and off, show the same loss.
+
+The proposed repair is almost disarmingly simple. Echoed-salt generation prompts the model to begin each sampled response with a distinct random string, then discards the string before scoring. Because a watermark derives its pseudorandom values from the preceding tokens, a different salt produces a different effective key - approximating the new-key case without any access to the secret. Across all four schemes on five open-weight models, it restores self-consistency AUROC to within **0.01** of standard unwatermarked sampling on the four short-form datasets, and recovers most of the loss on the commercial APIs. Code is at [github.com/dylanbouchard/watermark-uq](https://github.com/dylanbouchard/watermark-uq).
+
+The takeaway for anyone building a hallucination filter: a watermark and a confidence scorer are not independent layers, and adding provenance marking can quietly blind the layer underneath it.

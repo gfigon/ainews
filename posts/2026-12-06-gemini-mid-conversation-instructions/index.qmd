@@ -1,0 +1,22 @@
+---
+title: "Mid-Conversation Instructions: Gemini's API Lets Agents Change the Rules Without Losing the Cache"
+date: "2026-12-06 08:45"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Agents & Automation
+summary: "Google's Interactions API now accepts system instructions and tool changes mid-session via a new system_input step - same authority as the top-level system prompt, but with earlier turns staying cached and revoked tools staying revoked."
+image: "/assets/post-images/2026-12-06-gemini-mid-conversation-instructions.svg"
+---
+
+Long-running agents run into a problem that has nothing to do with model quality: rules change in the middle of a session, but the usual ways of changing them are bad. Rewrite the system instruction and the prompt cache dies - the whole conversation is reprocessed, adding cost and latency on exactly the turns where latency hurts most. Stuff the new rule into a user message and it loses authority: it sits at the same level as text the user typed, which the user can imitate, argue with or override.
+
+[Google's December announcement](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/) adds a third option, now in preview in the Gemini API: a `system_input` step that can be sent at any turn through the Interactions API.
+
+The mechanics are straightforward. You pass the previous turn's ID in `previous_interaction_id` and place a `system_input` step directly before `user_input` in the input array, keeping the top-level `system_instruction` byte-identical across turns so the prefix stays cacheable. The new step carries the same authority as the top-level system instruction and takes precedence over user messages, while all preceding tokens remain reusable from the cache. Each `system_input` appends to the history as its own step and stays active for the rest of the session, so rules covering different topics accumulate rather than replace each other; when two conflict, the model favors the most recent.
+
+Tool changes follow the same path but with a caveat. Tool declarations sit at the very start of the prompt, so changing the top-level tool list between turns breaks the cache anyway. The workaround is to keep the top-level list fixed and express changes as `added_tools` and `removed_tools` inside the `system_input` step. When both appear in one step, removals are processed before additions, so a definition can be swapped in place. For a support agent, that means revoking `issue_refund` and granting `create_escalation_ticket` on turn two without ever re-reading the conversation.
+
+Two details deserve attention from anyone shipping this. Only function tools can be added or removed this way - MCP server tools are not supported - and Google is explicit that `system_input` is an orchestration control, not a security boundary: the backend must still authorize every function call, and untrusted external or end-user content must never end up in a `system_input` step.
+
+The practical payoff is auditability as much as cost. Retrieving an interaction returns `system_input`, `user_input` and `model_output` steps in order, so a multi-turn agent trace shows exactly which rule was in force at each point - the kind of record you need when a session changes behavior halfway through and someone asks why.
