@@ -7163,6 +7163,30 @@
       "slugs": [
         "2026-12-06-plaideval-instruction-following-benchmark"
       ]
+    },
+    {
+      "term": "ARC Prize 2026 ARC-AGI-2 ARC-AGI-3 Kaggle Coding Agent System Qwen3.8-Flash-Next 176B Expert Pruning Three-Bit Expert Quantization SGLang Host Memory Sparse Attention Speculative Drafter Trajectory Recorder RL Weights 87.22 75.56 arXiv 2612.07885 December 2026",
+      "count": 1,
+      "last_published": "2026-12-07",
+      "slugs": [
+        "2026-12-07-arc-prize-2026-agent-stack"
+      ]
+    },
+    {
+      "term": "Learned Behavior as Ambient Authority Self-Evolving LLM Agents Cross-Context Disclosure Drift Policy Key Scope Binding Label Filter Memory Notes 1.7x 3.2x 3672 Comparisons 1280 Learning Lineages MIMIC-IV PKDD arXiv 2612.07857 December 2026",
+      "count": 1,
+      "last_published": "2026-12-07",
+      "slugs": [
+        "2026-12-07-self-evolving-agents-scope-leak"
+      ]
+    },
+    {
+      "term": "StateTier Run Exact Rest Compressed Slot-Efficient Recurrent State Caching Hybrid LLM Serving fp32 Running State int8 Resting Checkpoint Elastic Memory Pool 2.2x SGLang Throughput 11 Points Reasoning Accuracy arXiv 2612.07603 December 2026",
+      "count": 1,
+      "last_published": "2026-12-07",
+      "slugs": [
+        "2026-12-07-statetier-hybrid-state-precision"
+      ]
     }
   ]
 }
