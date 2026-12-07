@@ -7187,6 +7187,38 @@
       "slugs": [
         "2026-12-07-statetier-hybrid-state-precision"
       ]
+    },
+    {
+      "term": "Amazon Chronos-3 Text-Steered Time Series Foundation Model Five Sizes 25M 46M 156M 473M 1.5B Apache 2.0 Encoder-Only Transformer 32768 Context 103 Quantile Levels Event Markers Qwen3-Embedding-0.6B Frozen Text Encoder Restricted Template Vocabulary Synthetic Event Data fev-text Benchmark 515 Forecasts 44 Tasks 30 Percent Error Reduction Austrian Electricity Load 53 Percent Supermarket Soft Opening 79 Percent Cloud Traffic Handover 92 Percent fev-bench 53.5 GIFT-Eval 56.9 TIME 48.5 Probabilistic Skill Chronos-2 90 Percent Tasks 1.3 Billion Downloads Text Steering 12x Faster 98 Percent Cheaper Than LLM Revision December 2026",
+      "count": 1,
+      "last_published": "2026-12-07",
+      "slugs": [
+        "2026-12-07-amazon-chronos-3-text-steered-forecasting"
+      ]
+    },
+    {
+      "term": "When AI Agents Fall Short Computer-Use Agents Nonvisual Interaction Blind Screen-Reader Users Three-Week Diary Study 8 Participants 1258 Commands 12 Desktop Applications OLLA Screen-Reader-Accessible Prototype Five CUAs GPT-5 52.5 Percent Claude Sonnet 48.5 Gemini 2.5 43.9 UI-TARS 39.8 Qwen3-VL 37.9 Partial Completion 33.3-34.9 Percent Step Progress 68.3 Percent Ungrounded Actions 22.6 Percent Hidden Interface Paths 20.7 Percent Lost User Constraints 22.4 Percent Termination-Recognition Failures 19.1 Percent 3489 Unsuccessful Executions 2148 Partial Executions Krippendorff Alpha 0.84 arXiv 2612.07780 December 2026",
+      "count": 1,
+      "last_published": "2026-12-07",
+      "slugs": [
+        "2026-12-07-computer-use-agents-accessibility-gap"
+      ]
+    },
+    {
+      "term": "UnderPar Budget-Capped LLM Agent Harness Lean Proof Optimization Lean Refactor Arena Lean 4 Proof Shortening Elaboration Cost Hard Ceiling USD 3 Per Problem OpenRouter Claude Opus 5.5 Three Agents Delta Conversation Cached 5793 To 175 Uncached Input Tokens Mean Input 24 Percent More 10 Percent Lower Cost Rule-Based Search No Model Eight Edit Families Score 33.2 To 39.8 Before First Model Call Category-Specialized Agents Strata PhysLib CSLib ArkLib LeanPool PutnamBench 18 Benchmark Problems 84.71 Percent Leaderboard Score Length Reduction 74.04 Percent Heartbeat Reduction 80.08 Percent 47 Problems 1250 Calls USD 116.96 Georgia Tech arXiv 2612.07926 December 2026",
+      "count": 1,
+      "last_published": "2026-12-07",
+      "slugs": [
+        "2026-12-07-underpar-budget-capped-proof-agent"
+      ]
+    },
+    {
+      "term": "Predicting Final Model Behavior with Function Coordinates is Feasible Function-Space Endpoint Forecasting CLIP Vision Encoder Pretraining 1061 Runs 15500 Checkpoints 13 ViT Configurations DataComp 1B DFN 2B Re-LAION 2B EN ImageNet-1K Linear Probe 50000 Validation Examples 1000 Classes Analog Estimator 20 Percent Of Training 0.5 To 0.7 Nats KL Divergence Versus 1.8 To 2.1 Nats Last Checkpoint Cross-Architecture 0.7 To 1.1 Nats Accuracy Forecast Standard Errors 1.0 Percent arXiv 2612.07984 December 2026",
+      "count": 1,
+      "last_published": "2026-12-07",
+      "slugs": [
+        "2026-12-07-function-space-endpoint-forecasting"
+      ]
     }
   ]
 }
