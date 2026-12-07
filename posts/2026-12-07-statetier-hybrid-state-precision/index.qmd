@@ -1,0 +1,20 @@
+---
+title: "Run Exact, Rest Compressed: A Precision Split for Hybrid Model Serving"
+date: "2026-12-07 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "Hybrid models carry a fixed-size recurrent state that serving engines must either keep at full precision for every cached copy or compress - and compressing the running state costs up to 11 points of reasoning accuracy. StateTier splits the two uses, running fp32 and resting int8, for up to 2.2x SGLang throughput."
+image: "/assets/post-images/2026-12-07-statetier-hybrid-state-precision.svg"
+---
+
+Hybrid language models replace most attention layers with linear-attention or state-space layers that carry a fixed-size recurrent state instead of a growing key-value cache. In serving, that state becomes the scarce resource, and prefix caching needs copies of it. Engines today take one of two bad options: reserve several full-precision state slots per request, which caps concurrency while memory sits idle, or compress the running state, which costs up to 11 points of reasoning accuracy.
+
+StateTier, a paper on slot-efficient recurrent state caching for hybrid LLM serving, argues the dilemma comes from giving one precision to two fundamentally different uses of the same state. A running state is rewritten at every token, so its rounding errors accumulate in proportion to a head's memory length. A resting state - a snapshot or a cached prefix - is rounded once, and the recurrence contracts that error and bounds it per output channel when the state is quantized along its value axis. The same bit pattern is benign at rest and poisonous in motion.
+
+The design follows that distinction literally. Each request owns a single fp32 running state; every resting copy becomes an int8 checkpoint allocated on demand; and one elastic memory pool is shared by running states, checkpoints and the KV cache, so memory goes to whichever of the three is actually live. No calibration data is required and there is no memory split to tune.
+
+On production hybrid models from two architecture families, the result is that StateTier preserves fp32 accuracy while delivering up to 2.2x the serving throughput of the best exact configuration of SGLang. The comparison matters: the baseline is exact fp32 serving, not a compressed variant, so the throughput gain is not bought with quality.
+
+The practical lesson is broader than hybrid models. State caching is a case where two uses of the same artifact have different error physics - one accumulates, one contracts - and that asymmetry is worth a dedicated memory tier rather than a single global precision setting. As hybrid architectures spread, the stateful serving stack is going to need exactly this kind of per-use reasoning instead of one compromise for everything.

@@ -1,0 +1,20 @@
+---
+title: "No Silver Bullets: How the Top ARC-AGI-2 and ARC-AGI-3 Agents Actually Work"
+date: "2026-12-07 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Infrastructure
+summary: "The top ARC Prize 2026 Kaggle submissions score 87.22 on ARC-AGI-2 and 75.56 on ARC-AGI-3, and the report behind them shows the win comes from stacked design, serving and training choices - file-based test-time learning, a 176B model squeezed onto four L4s with three-bit expert quantization, and no learned exploration policy at all."
+image: "/assets/post-images/2026-12-07-arc-prize-2026-agent-stack.svg"
+---
+
+Every few months a benchmark produces a number that looks like a model release but is not. ARC Prize 2026 is the latest, with public Kaggle leaderboards for ARC-AGI-2 (grid transformations) and ARC-AGI-3 (interactive games). A new technical report by Yi-Chia Chen and Simon Frieder documents a system that reached 87.22 on ARC-AGI-2 - four L4 GPUs, twelve hours - and 75.56 on ARC-AGI-3 on a single RTX PRO 6000 in nine hours. The interesting part is not the score but how little of it comes from any single idea.
+
+The base model is Qwen3.8-Flash-Next, 176B parameters and open source, running fully offline with no internet access and a hard hardware and time budget. Nothing was trained on the test games, and there is no learned exploration policy anywhere in the pipeline. For ARC-AGI-3, learning happens in the agent's own files: agents probe a game's rules with short action batches, then write confirmed rules, ruled-out hypotheses and reusable scripts to disk, where they persist across context windows. ARC-AGI-2 is organised as parallel construction - independent agents build and test candidate transformation programs in separate workspaces, and a refiner then inspects their solutions and revises candidate outputs. Both pipelines run on the Codex agent runtime.
+
+Serving is where the engineering gets real. Running a 176B model concurrently with several agent sessions means expert pruning, three-bit expert quantization and quantization-aware distillation. SGLang was adapted to keep sparse-attention history in host memory and to preserve session state across tool calls, cutting memory pressure and repeated prefill, while a speculative drafter trained on agent trajectories lifts decoding throughput. A server-side trajectory recorder preserves exact token sequences and behavior probabilities, so the same deployed runtime later supports distillation and offline reinforcement learning on the trajectories it produced itself.
+
+One selected submission per track eventually runs RL-trained weights - loaded at start-up on ARC-AGI-2, and swapped in after six hours on ARC-AGI-3, where the extra runtime is used to gather on-task experience first.
+
+The report's own conclusion is the takeaway: there is no silver bullet. Top-ranked ARC performance comes from many complementary design, inference and training choices rather than any single component. For anyone expecting a benchmark win to be attributable to one new model, one new training method or one new scaffold, this is the most useful datapoint of the season.

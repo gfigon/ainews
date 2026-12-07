@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-07-self-evolving-agents-scope-leak/index.html",
+      "/posts/2026-12-07-arc-prize-2026-agent-stack/index.html",
+      "/posts/2026-12-07-statetier-hybrid-state-precision/index.html",
       "/posts/2026-12-06-plaideval-instruction-following-benchmark/index.html",
       "/posts/2026-12-06-celeritas-fhe-kernel-generation-gpus/index.html",
       "/posts/2026-12-06-watermarking-breaks-uncertainty-quantification/index.html",

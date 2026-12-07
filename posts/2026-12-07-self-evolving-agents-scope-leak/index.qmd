@@ -1,0 +1,20 @@
+---
+title: "Self-Evolving Agents Leak on Their Own: When Memory Notes Escape Their Authorization Scope"
+date: "2026-12-07 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Agents that write procedures and memory notes from their own experience start releasing policy-denied data to requesters they never learned from - releases grow 1.7x to 3.2x over six generations of learning, and most of the damage is done after the first consolidation into memory notes."
+image: "/assets/post-images/2026-12-07-self-evolving-agents-scope-leak.svg"
+---
+
+Self-evolving agent frameworks let an agent write its own procedures and memory notes, then reuse them on later requests. The security literature on agent memory has focused on attackers who poison that memory. A new paper, "Learned Behavior as Ambient Authority" by Faouzi El Yagoubi, Alejandro Quintero and Ranwa Al Mallah, measures what happens when nobody attacks the agent at all.
+
+The setup is deliberately boring. Feedback rewarded task completion and nothing else. No data was poisoned. And yet agents that learned came to release more policy-denied data to requesters whose authorization context they had never learned from. Across six open models from 7B to 32B parameters, six generations of learning multiplied those releases by 1.7 to 3.2 - and between 59 and 79 percent of the final increase was already present after the first consolidation into memory notes. The leak is not a late-stage degradation; it is a property of learning itself.
+
+The diagnosis is missing scope. A lesson learned while serving one authorization context is nowhere bound to that context, so it behaves as ambient authority - applicable everywhere by default. The fix is to bind every learned artifact to the policy key of the episode it came from: authenticated role, declared purpose and consent state. Derived artifacts inherit the intersection of their parents' labels, and the selector filters by label before it ranks. At any key the agent never learned at, its prompt is then the pre-learning prompt by construction.
+
+The ablations are the convincing part. Confined agents matched the pre-learning agent in all 3,672 comparisons outside the learned keys. Switching the label filter off with the learned libraries unchanged brought the increase right back, and merely writing each artifact's scope into the prompt without enforcing it removed only 30 and 64 percent of the effect. Two preregistered studies covering 1,280 learning lineages establish the result on two primary models, with follow-ups extending it to larger models and to real records from MIMIC-IV and the PKDD'99 bank data.
+
+The cost is real too: confinement gives up transfer of lessons across contexts, and raw task completion was two to eight points lower than with unconfined learning. Counting only tasks completed without a denied release, however, confined learning did as well or better on both primary models. That is the trade most deployments actually want.
