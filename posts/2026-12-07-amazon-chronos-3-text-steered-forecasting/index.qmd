@@ -1,0 +1,22 @@
+---
+title: "Amazon Chronos-3 Lets You Steer a Forecast With a Sentence"
+date: "2026-12-07 08:45"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - AI Tools & Frameworks
+summary: "Chronos-3 adds natural-language steering to Amazon's open time series foundation models: a note about Easter Monday or a deployment handover cuts forecast error by 53 to 92 percent, and it does so roughly 12 times faster and 98 percent cheaper than letting a frontier LLM rewrite the forecast."
+image: "/assets/post-images/2026-12-07-amazon-chronos-3-text-steered-forecasting.svg"
+---
+
+Amazon has released Chronos-3, the third generation of its open time series foundation models, and the headline feature is not accuracy but steering. The model accepts a plain-language note - that next Monday is Easter Monday, that a new store opens fully on Saturday, that traffic will move to a new model deployment over 24 hours - and folds it into the forecast. The same weights, in five Apache 2.0 sizes from 25M to 1.5B parameters, now run on 32,768 steps of context and emit 103 quantile levels, up from 21 in Chronos-2.
+
+The numbers Amazon reports are specific. On the new fev-text benchmark, covering 515 forecasts across 44 tasks in seven scenario families, text context cuts forecast error by about 30 percent on average. Three case studies are larger: Austrian hourly electricity load falls 53 percent in error, a supermarket's soft-opening forecast 79 percent, and a simulated cloud traffic handover 92 percent. On the established fev-bench, GIFT-Eval and TIME, the Large model scores 53.5, 56.9 and 48.5 probabilistic skill, and even the 25M Tiny beats Chronos-2 - the 473M Base beats it on 90 percent of tasks and lands within 0.5 points of Large at roughly half the serving cost.
+
+The mechanism explains why this is different from handing context to a chatbot. Chronos-3 is an encoder-only transformer that patches the series and predicts all future quantiles in one feed-forward pass, with no autoregressive sampling. A frozen Qwen3-Embedding-0.6B encoder turns templated statements into prefix tokens, and binary event markers flag the steps each statement refers to. Because public text-annotated time series do not exist, training used synthetic generators that inject spikes, level shifts and trends, each paired with a sentence describing it - accurate by construction, and plentiful in volume.
+
+The economics make this interesting beyond forecasting. Instead of asking Claude to revise a forecast, the text is translated into the restricted template vocabulary and used as a prefix. On Amazon's figures that path runs about 12 times faster than Opus 5.5 revising forecasts, widening to 32-33 times with Haiku 5.5, and 1,000 forecasts cost roughly 27 dollars against about 1,120 - about 98 percent cheaper - for a small skill gap, 59.1 against 62.1. The Chronos family has passed 1.3 billion Hugging Face downloads; fine-tuning is promised but not shipped.
+
+The broader signal is that for a growing class of prediction tasks, the winning architecture is a small specialised model with an LLM acting as a translator in front of it - not a large model doing the whole job. That pattern is likely to spread well beyond time series.
+
+Sources: [Amazon Science blog](https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language) · [Model card](https://huggingface.co/amazon/chronos-3-base) · [MarkTechPost](https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation/)

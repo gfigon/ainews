@@ -1,0 +1,24 @@
+---
+title: "Computer-Use Agents Score 52 Percent on Blind Users' Real Desktop Tasks"
+date: "2026-12-07 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A three-week diary study with eight blind screen-reader users produced 1,258 real commands across 12 desktop applications; replayed against five computer-use agents, the best completed 52.5 percent of them, and most failures were grounding and termination problems rather than reasoning failures."
+image: "/assets/post-images/2026-12-07-computer-use-agents-accessibility-gap.svg"
+---
+
+Computer-use agents are usually measured on benchmarks with predefined tasks and end-to-end success rates, which says little about how they behave in a blind user's actual desktop session. A new evaluation, presented at the Agent Evaluation Science Symposium, starts from real data instead: a three-week IRB-approved diary study with eight blind screen-reader users who issued 1,258 natural-language commands across 12 Windows desktop applications, normalised into 304 task intents. Every interaction was logged - command, screenshots, UI tree, model response, action, execution history - through OLLA, a screen-reader-accessible CUA prototype.
+
+Those commands were then replayed against five agents, with prompts, observations, action schema and environment held constant and each command run in a fresh application instance. Results were annotated by four humans as success, partial completion or failure, with Krippendorff's alpha of 0.84, and step-level progress was measured as the fraction of required steps completed before breakdown.
+
+GPT-5 led with 52.5 percent task success, Claude Sonnet followed at 48.5 percent - a difference that was not statistically significant at p = 0.071 - then Gemini 2.5 Computer Use at 43.9 percent, UI-TARS at 39.8 percent and Qwen3-VL at 37.9 percent. Across models, roughly a third of attempts were partial completions, and those attempts executed 53.0 to 68.3 percent of the required steps. The gap between those two numbers is the paper's central point: agents get most of the way and then stop, and an end-to-end success metric hides exactly that.
+
+The failure taxonomy shows where the breakdowns come from. Across 3,489 unsuccessful executions, 22.6 percent involved ungrounded actions and 20.7 percent failures to discover hidden interface paths. Among 2,148 partial executions, 22.4 percent lost the user's constraints and 19.1 percent failed to recognise that the task was finished. Those are grounding, state-tracking and termination problems, not reasoning problems - and the last one is arguably the most dangerous, since an agent that keeps acting after the work is done is worse than one that stops early.
+
+Interviews added what automation alone does not cover. Blind users wanted interface explanations, situated troubleshooting, workflow learning and control over consequential actions. The authors argue for evaluations scoring not just completion but reliability and usefulness; the underlying work appeared in the EMNLP 2026 main proceedings.
+
+The practical read for anyone shipping a computer-use agent: a 52.5 percent success rate on real user commands is not a shipping bar, and a success rate on curated benchmark tasks says even less about what happens when the agent is the only way a person can check their email.
+
+Sources: [Paper (arXiv:2612.07780)](https://arxiv.org/abs/2612.07780) · [HTML version](https://arxiv.org/html/2612.07780v1) · [Earlier EMNLP 2026 study (arXiv:2609.00524)](https://arxiv.org/abs/2609.00524)
