@@ -1,0 +1,24 @@
+---
+title: "You Can Forecast a Model's Final Behaviour From 20 Percent of Its Training"
+date: "2026-12-07 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Using function coordinates - predicted class distributions over a fixed evaluation set - and a simple non-parametric analog estimator, researchers forecast a run's endpoint from only 20 percent of its trajectory, reaching 0.5 to 0.7 nats of KL divergence from the final checkpoint, versus 1.8 to 2.1 nats for the latest observed checkpoint."
+image: "/assets/post-images/2026-12-07-function-space-endpoint-forecasting.svg"
+---
+
+Killing a pretraining run that is going to land in the wrong place is one of the oldest unclaimed wins in large-scale training, and the usual attempts predict aggregate metrics - loss, top-1 accuracy - which say nothing about how the finished model will behave on individual examples. A paper from Georgia Tech, the University of Washington and UC Irvine (George Stoica, Yashas Samaga, Ali Farhadi, Ranjay Krishna and Judy Hoffman) reframes the problem as function-space endpoint forecasting and shows it is solvable.
+
+The representation is the trick. Instead of scalar metrics, the authors describe a model by its function coordinates: the predicted class distributions over a fixed evaluation set. Every checkpoint gets a linear probe on ImageNet-1K, producing a probability vector over all 50,000 validation examples for 1,000 classes. The estimator is then deliberately simple - a non-parametric analog forecaster that transfers changes observed in function space from similar completed runs to the run being predicted, with no learned component.
+
+The evidence base is unusually large: 1,061 CLIP vision-encoder pretraining runs, more than 15,500 checkpoints, 13 Vision Transformer configurations from ViT-S to ViT-H, and three image-text corpora - DataComp 1B, DFN 2B and Re-LAION 2B EN. Runs are split 80/20 into a historical pool and a held-out set, with two settings: forecasting a held-out run from completed runs of the same architecture, and forecasting a larger architecture from smaller ones on the same data.
+
+The numbers are what make the result worth acting on. Observing as little as 20 percent of a new run yields roughly 0.5 to 0.7 nats of KL divergence from the final distributions in the matched-architecture setting, against 1.8 to 2.1 nats for the last observed checkpoint at the same point. Put differently, the forecast at 20 percent of training is about as close to the endpoint as the model's own checkpoint is at roughly 70 percent, and the latest checkpoint only drops below 0.5 nats after 70 to 80 percent of training. In the harder cross-architecture setting, a larger held-out model forecast from smaller completed runs lands at 0.7 to 1.1 nats at 20 percent.
+
+Derived metrics follow: forecasts of aggregate and per-class accuracy are competitive with extrapolating each metric directly from its own learning curve, with standard errors at or below 1.0 percent, and they can predict the class decision the final model will make on individual examples - something aggregate curves cannot do.
+
+The practical read for anyone spending on pretraining: function coordinates are cheap to compute from any checkpoint you already have, and they turn a history of finished runs into a predictor of what an in-flight run will become. The result extends performance forecasting from "what number will the loss reach" to "what will this model actually think".
+
+Sources: [Paper (arXiv:2612.07984)](https://arxiv.org/abs/2612.07984) · [Code (github.com/gstoica27/PredictingModelBehavior)](https://github.com/gstoica27/PredictingModelBehavior)

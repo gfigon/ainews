@@ -1,0 +1,22 @@
+---
+title: "UnderPar: Proving Lean Refactoring Works on a Three-Dollar Budget"
+date: "2026-12-07 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A Georgia Tech entry in the Lean Refactor Arena shortens Lean 4 proofs under a hard USD 3 per-problem model cap by combining cached delta conversations, a model-free rule-based edit search, and category-specialised agents - reaching an 84.71 percent leaderboard score without ever exceeding the budget."
+image: "/assets/post-images/2026-12-07-underpar-budget-capped-proof-agent.svg"
+---
+
+The Lean Refactor Arena asks a simple question: can you make an existing Lean 4 proof shorter and cheaper to elaborate without changing what it states? Scoring rewards length reduction, fewer heartbeats and zero-shot behaviour, so the task is editing proofs, not proving anything new. Most agent submissions treat this as a model-strength problem. UnderPar, an entry from Georgia Tech (Xinyu Guo, Zelin Zhao, Cassie S. Mitchell and Yongxin Chen), treats it as a budget problem.
+
+The constraint is a hard ceiling of USD 3 in model spend per problem at OpenRouter list prices, with Claude Opus 5.5 proposing across three agents. Every patch must compile on every listed toolchain and improve the local score, and a ledger reserves funds against the cap before each call. Over 47 problems, 1,250 model calls totalled USD 116.96 - a mean of USD 2.49 and a maximum of USD 2.86, so nothing came close to blowing the budget.
+
+Three ideas do the work. The first is the delta conversation: instead of resending a full transcript each turn, later turns append only new information inside a cached conversation. Uncached input billed at the standard rate collapsed from 5,793 tokens per call to 175, at the price of more cache writes and reads - mean input tokens per call rose 24 percent while mean input cost fell about 10 percent. The second is a rule-based search that calls no model at all: eight families of text edits, each kept only if Lean accepts it and the score rises. That alone lifted the mean score across 47 problems from 33.2 to 39.8 before the first model call.
+
+The third is to specialise. Rather than one agent for all six corpora - Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench - the harness runs category-specific agents. On 18 benchmark problems four recipe variants differed by at most 1.7 points overall but by up to 10.8 points in three-problem category means. The edit families are themselves uneven: dropping a stated type accounts for 3 percent of compiles but 44 percent of the improvements, while replacing a block with a closing tactic accounts for 35 percent of compiles and almost no gains.
+
+The final submission carries 47 proofs from the reported run plus 13 from earlier ones, all under the USD 3 cap, for a combined leaderboard score of 84.71 percent - 74.04 percent length reduction, 80.08 percent heartbeat reduction and 100 percent zero-shot. The transferable lesson is not about Lean: when a hard budget is the real problem, a harness that spends nothing on search it can do deterministically, and reuses a cached context instead of resending it, can outspend a bigger model on a bigger budget.
+
+Sources: [Paper (arXiv:2612.07926)](https://arxiv.org/abs/2612.07926) · [Code (github.com/Xinyu-XC/underpar)](https://github.com/Xinyu-XC/underpar)
