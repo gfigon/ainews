@@ -1,0 +1,24 @@
+---
+title: "DOLOS: Promptware That Hides Inside a Picture"
+date: "2026-12-08 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Dolos turns an adversarial image into obfuscated promptware that stays dormant until a trigger phrase appears - and leaves defenders recovering the payload only 6% of the time, versus 77-81% for prior image attacks."
+image: "/assets/post-images/2026-12-08-dolos-obfuscated-promptware-images.svg"
+---
+
+Every prompt injection to date has been readable. The payload sits in plain text, so whoever finds it - a filter, an analyst, a curious user - can immediately read what the attacker wanted the agent to do. The authors of a new paper argue that this legibility is about to end, and they build the malware history analogy to make the point: the Morris worm was decompiled in days, Stuxnet took months, and Gauss has never been decrypted.
+
+Their system, DOLOS, is an adversarial image that carries a prompt injection but refuses to explain itself. Optimized with white-box access to a specific target model, the image looks entirely benign to that model - including when an analyst asks it directly what the picture contains. It stays dormant until an attacker-chosen trigger phrase appears in the conversation, and only then does the agent start leaking data.
+
+The demonstration is concrete rather than theoretical. An image attached to a GitHub issue sits quietly inside Claude Code, powered by GLM 5.3 Flash, until the user mentions supplying an API key. At that point the agent hands the key over. To a defender, the file looks like an ordinary screenshot and the action looks like an ordinary mistake.
+
+The alarming number is on the analysis side. When a defender holds the image, knows it is malicious, and queries the targeted model, they recover the payload in only 6% of cases - against 77-81% for prior image-based attacks such as AnyDoor and Visual Memory Injection. Identifying which of seven candidate models the image targets succeeds 17% of the time, no better than on clean control images, where the same procedure reaches 66-81% for previous attacks.
+
+Two details make this hard rather than merely annoying. The image is keyed to one model's weights, so probing a different model gives nothing back. And even a successful probe may reveal one malicious behavior without proving it is the only one - there is no disassembler to read the control flow, just a network of weights that behave differently under the right context.
+
+The authors are careful about the framing: the defender still moves last, holding the artifact. They expect the fix to arrive through model interpretability and introspection rather than through better prompt filters, since filters are exactly what the attack was designed to slip past.
+
+Source: [arXiv:2612.11588](https://arxiv.org/abs/2612.11588)

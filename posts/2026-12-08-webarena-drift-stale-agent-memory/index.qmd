@@ -1,0 +1,26 @@
+---
+title: "Memory Staleness in Web Agents: WebArena-Drift and MemoryRepair"
+date: "2026-12-08 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A controlled benchmark shows that roughly a quarter of a GUI agent's stored memories go stale when the web app changes under it - and that selective repair beats both doing nothing and rebuilding everything."
+image: "/assets/post-images/2026-12-08-webarena-drift-stale-agent-memory.svg"
+---
+
+Memory-augmented web agents are sold on a simple promise: let the agent write down what it learned last time and reuse it next time. The catch is that web apps change. Labels get renamed, navigation gets rearranged, workflows get rewritten by a product team, and every stored instruction quietly becomes advice from a version of the product that no longer exists.
+
+A new benchmark, WebArena-Drift, quantifies that failure. It takes the standard WebArena environment and produces a drifted copy where UI elements are relabelled and workflow transitions are altered, while keeping every task solvable - so the only variable is whether the agent's memory still matches the world it is standing in.
+
+The results are worse than a mild degradation. Roughly a quarter of pre-drift memory entries are judged stale after the change: 25.9% for Gemini-2.5-Flash and 23.1% for Gemini-2.5-Pro. A representative case is navigation guidance that points at a button renamed from Reports to Analytics - harmless on paper, fatal to the click sequence built on top of it.
+
+What matters more is the effect on results. Memory utility, defined as the success-rate gain over a memory-free agent in the same environment, collapses. Flash goes from +6.2 percentage points to +3.1. Pro goes from +5.4 points to -3.9 - after the drift, the memory is actively worse than having no memory at all. This is the real risk of persistent agent memory: it does not degrade to neutral, it can invert.
+
+The proposed fix is selective rather than wholesale. MemoryRepair re-explores only the source tasks implicated in a failed execution and replaces just those entries, leaving everything else alone. It cuts staleness from 25.9% to 20.5% for Flash and 23.1% to 20.3% for Pro, and lifts post-drift utility to +10.1 points for Flash, an improvement of 7.0 points over unrepaired memory.
+
+The ablation is the most useful part for practitioners. Rebuilding all memories from scratch does best on raw numbers - 58.1% success and 7.9% staleness - but costs 10.1x more than selective repair. Randomly deleting 20% of memories actually hurts, dropping Flash success to 39.5%. And adding memory retrieval to the repair loop makes things worse, not better. Targeted maintenance is not a compromise here; it is the cheap option.
+
+The authors note the limits honestly: overall lifts are not statistically significant, repaired memories are only retrieved in about 9% of episodes, and one site shows repair occurring but zero downstream gain. The conclusion they draw is the one worth keeping - memory validation and maintenance belong next to memory accumulation, not after it.
+
+Source: [arXiv:2612.11614](https://arxiv.org/abs/2612.11614)

@@ -7259,6 +7259,22 @@
       "slugs": [
         "2026-12-08-public-audits-llm-reranking-certification"
       ]
+    },
+    {
+      "term": "Obfuscation as the Next Stage of Prompt Injections Dolos Obfuscated Promptware Adversarial Image Trigger Phrase Exfiltration GitHub Issue Claude Code GLM 5.3 Flash Payload Recovery 6% Versus 77-81% AnyDoor Visual Memory Injection Victim Model Identification 17% Versus 66-81% ETH Zurich arXiv 2612.11588 December 2026",
+      "count": 1,
+      "last_published": "2026-12-08",
+      "slugs": [
+        "2026-12-08-dolos-obfuscated-promptware-images"
+      ]
+    },
+    {
+      "term": "When Knowledge Goes Stale WebArena-Drift Memory Staleness Rate 25.9% 23.1% Memory Utility 6.2 To 3.1 Minus 3.9 Percentage Points MemoryRepair Selective Repair 20.5% 20.3% Rebuild 58.1% 10.1x Cost Gemini-2.5-Flash Gemini-2.5-Pro arXiv 2612.11614 December 2026",
+      "count": 1,
+      "last_published": "2026-12-08",
+      "slugs": [
+        "2026-12-08-webarena-drift-stale-agent-memory"
+      ]
     }
   ]
 }

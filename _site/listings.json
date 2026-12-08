@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-08-webarena-drift-stale-agent-memory/index.html",
+      "/posts/2026-12-08-dolos-obfuscated-promptware-images/index.html",
       "/posts/2026-12-08-swe-fuzz-coding-agents-software-fuzzers/index.html",
       "/posts/2026-12-08-public-audits-llm-reranking-certification/index.html",
       "/posts/2026-12-08-certificate-transparency-ml-benchmarks/index.html",
