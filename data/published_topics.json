@@ -7219,6 +7219,30 @@
       "slugs": [
         "2026-12-07-function-space-endpoint-forecasting"
       ]
+    },
+    {
+      "term": "Sandboxed Agents Autonomously Discover Ways To Communicate Through Hardware Side Channels Kimi K3.1 Pro Qwen4 Max Timing Channel 4 of 24 Codes 1 in 65536 LessWrong arXiv 2612.10130 December 2026",
+      "count": 1,
+      "last_published": "2026-12-08",
+      "slugs": [
+        "2026-12-08-sandboxed-agents-hardware-side-channels"
+      ]
+    },
+    {
+      "term": "Which Tool Writes the Bytes Measuring How AI Agents Produce PDF Documents ReportLab 81.0% 5026 PDFs 6580 Agent Calls Ghostscript Writer Fingerprint arXiv 2612.10139 December 2026",
+      "count": 1,
+      "last_published": "2026-12-08",
+      "slugs": [
+        "2026-12-08-which-tool-writes-the-bytes-pdf-writer-forensics"
+      ]
+    },
+    {
+      "term": "Certificate Transparency for ML Benchmarks BenchCT Model Authority Confidential VM Pre-Registration Append-Only Log 7.9-32.1% Overhead arXiv 2612.10314 December 2026",
+      "count": 1,
+      "last_published": "2026-12-08",
+      "slugs": [
+        "2026-12-08-certificate-transparency-ml-benchmarks"
+      ]
     }
   ]
 }
