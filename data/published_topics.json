@@ -7243,6 +7243,22 @@
       "slugs": [
         "2026-12-08-certificate-transparency-ml-benchmarks"
       ]
+    },
+    {
+      "term": "SWE-Fuzz Coding Agents Are Autonomous Software Fuzzers Off-The-Shelf Codex CLI Claude Code Coverage-Guided Rounds LLVM GCC PHP SQLite OpenSSL FFmpeg 12 Systems 38.5% More Branches Than Developer Tests 339 Unknown Bugs 126 Reported 120 Confirmed 96 Fixed arXiv 2612.11350 December 2026",
+      "count": 1,
+      "last_published": "2026-12-08",
+      "slugs": [
+        "2026-12-08-swe-fuzz-coding-agents-software-fuzzers"
+      ]
+    },
+    {
+      "term": "Detection Is Not Protection What Public Audits Certify After LLM Reranking Correctness Floor Zero Near-Perfect AUROC Min-Cost Flow Failure Capacity 5 Cached Domains 6 Fresh Generators 60 Batches 7.2 Correctness Point Drop 95% Acceptance Region Stateful Selector AAAI-27 arXiv 2612.11532 December 2026",
+      "count": 1,
+      "last_published": "2026-12-08",
+      "slugs": [
+        "2026-12-08-public-audits-llm-reranking-certification"
+      ]
     }
   ]
 }
