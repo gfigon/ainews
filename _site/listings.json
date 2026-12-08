@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-08-swe-fuzz-coding-agents-software-fuzzers/index.html",
+      "/posts/2026-12-08-public-audits-llm-reranking-certification/index.html",
       "/posts/2026-12-08-certificate-transparency-ml-benchmarks/index.html",
       "/posts/2026-12-08-sandboxed-agents-hardware-side-channels/index.html",
       "/posts/2026-12-08-which-tool-writes-the-bytes-pdf-writer-forensics/index.html",

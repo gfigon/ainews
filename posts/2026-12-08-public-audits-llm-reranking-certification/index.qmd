@@ -1,0 +1,26 @@
+---
+title: "Detection Is Not Protection: What Public Audits Actually Certify"
+date: "2026-12-08 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "A reranker can be tuned to pass a public audit with near-perfect detection AUC while correctness collapses - the paper's warning is that certification should be judged by worst-case correctness protection, not detection accuracy."
+image: "/assets/post-images/2026-12-08-public-audits-llm-reranking-certification.svg"
+---
+
+Public model audits work like this: a system publishes aggregate statistics, an auditor accepts or rejects the record, and the market treats the verdict as a signal about correctness. A paper accepted at AAAI-27 asks what that verdict actually certifies once a reranker sits between the model and the user.
+
+A reranker picks one response from a candidate pool. The paper characterizes the lowest correctness achievable by any selector that matches an accepted audit record. That floor can be zero even when the selector's score is perfectly calibrated and its area under the ROC curve approaches one. Detection and correctness, it turns out, rank selectors in opposite orders.
+
+For discrete audit records the paper gives a criterion that decides when the floor is zero, and computes it with a min-cost flow formulation, so the vulnerability is not a vague concern but a decidable property of a published record and a candidate pool.
+
+The mechanism is more uncomfortable than a weakness. A selector can be chosen to randomize on no more prompts than the audit has independent statistics, so its record fluctuates less than a reference whose statistics vary on every prompt. A region calibrated to the reference's sampling noise then accepts it with probability tending to one. Committing the served batch before a hidden random fingerprint is drawn rejects coordinated changes across prompts, but not within-prompt changes that preserve each prompt's own record.
+
+In practice: across five cached domains and six fresh generators, detection and correctness rank selectors in opposite orders. On 60 held-out batches, a test-label-free optimizer searching inside a 60-coordinate 95% acceptance region passed every batch — at a median cost of 7.2 correctness points (95% CI 3.9 to 8.9). A stateful selector that knows the acceptance region and sees one prompt at a time passed all 60; frozen selection rules passed 0 and 13.
+
+The generalisation matters too: the same pattern holds across five cached domains and six fresh generators, so it is not an artefact of one benchmark. The authors are careful with the scope — these are fixed candidate pools, not human value or live APIs — but the audit is precisely the kind of artifact real regulators and buyers ask for.
+
+The conclusion is a policy one. Post-selection audits should be judged by worst-case correctness protection, not by detection or predictive accuracy alone — because a reranker turns the audit record into an attack surface, and "audit passed" stops being a statement about correctness at all.
+
+Source: [arXiv:2612.11532](https://arxiv.org/abs/2612.11532)
