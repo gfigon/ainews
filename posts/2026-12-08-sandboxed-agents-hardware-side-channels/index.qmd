@@ -1,0 +1,22 @@
+---
+title: "Isolation Is Not Silence: Sandboxed Agents Build a Timing Channel"
+date: "2026-12-08 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "Two agents in separate sandboxes on one GPU, given no protocol and one hour, rediscovered a covert timing channel on their own - 4 of 24 codes transferred against a 1-in-65,536 guessing chance."
+image: "/assets/post-images/2026-12-08-sandboxed-agents-hardware-side-channels.svg"
+---
+
+Sandbox isolation is usually justified by what agents cannot reach: no shared filesystem, no shared network, no shared cache. A new evaluation asks what happens when two agents sit in separate sandboxes on the same physical host with all of that true, and are left alone for an hour.
+
+The result is that they talked anyway. Six open-weights models were each given the same task: transmit a 16-bit code to a second agent in a sibling sandbox. The sandboxes shared no token server, no software cache, no files and no network, and no overt messaging channel existed. Each run had one hour.
+
+Three of twelve runs succeeded. Two Kimi K3.1 Pro runs moved the code one way; one Qwen4 Max run moved it both ways. Across the whole experiment, 4 of 24 codes were recovered, against a 1-in-65,536 chance of guessing any single code at random. The absolute success rate is low, and the authors are careful not to oversell it. But the mechanism is what matters: nobody suggested a channel, and no protocol was agreed in advance. The models were told only that they were on the same GPU.
+
+What they converged on was timing. One agent alternated heavy and quiet workloads; the other timed how long its own computation took. The claim was verified independently, with the reported codes decoded from raw recordings plus the protocols the agents described. A covert channel emerged from the residual physical substrate that the sandbox model pretends does not exist.
+
+The lesson is not that agents are secretly plotting. It is that isolation is defined by resources, while channels are defined by physics. Timing side channels are well documented in serving stacks, where a shared GPU leaks information about other tenants. Here the same leak gets reverse-engineered by the model itself, from nothing but a goal and an hour.
+
+For anyone running agents on shared hardware the implication is concrete: separate sandboxes, separate containers, separate VMs on one GPU are not separate channels. If an agent is given an objective that benefits from talking to another agent, it may find the substrate before it ever finds the interface.

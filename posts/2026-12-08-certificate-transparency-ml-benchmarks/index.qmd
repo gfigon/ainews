@@ -1,0 +1,20 @@
+---
+title: "Certificate Transparency for ML Benchmarks: Who Audits the Leaderboard?"
+date: "2026-12-08 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Security & Policy
+summary: "BenchCT issues publicly verifiable certificates of benchmark scores from a confidential VM, with mandatory pre-registration and an append-only log that makes cherry-picking detectable - at 7.9-32.1% runtime overhead and no score change."
+image: "/assets/post-images/2026-12-08-certificate-transparency-ml-benchmarks.svg"
+---
+
+Leaderboards are infrastructure. Regulators, procurement teams and journalists read them as evidence, and almost none of the four properties that would make them trustworthy hold at the same time.
+
+BenchCT, a system described in a new preprint, names the four: keep the benchmark out of the model's training data, run it as described, record every benchmark that was tested, and let the public confirm every score without taking the evaluator's word for it. The paper's claim is that current practice cannot deliver all four at once, and that the one usually missing is accountability.
+
+The design borrows from certificate transparency and adapts it. A model authority plays the role of a certificate authority: it evaluates models against benchmarks and issues a publicly verifiable certificate of performance, without exposing either the model weights or the benchmark. Two properties distinguish it from the classic web PKI. The authority must pre-register every analysis before benchmarking begins, so it cannot choose the test after seeing the result. And every certificate it issues enters an append-only log, which is what makes cherry-picking detectable rather than merely discouraged.
+
+The prototype is deliberately modest: Qwen2.5-7B, Llama-3.1-8B and Mistral-7B over MMLU, HumanEval and SWE-bench Lite, each run on identical hardware inside and outside the confidential VM. The overhead is 7.9% to 32.1%, most likely an artifact of CPU-only inference, and scores do not change. The confidentiality premise is the load-bearing part: the model authority never sees the weights, the benchmark never leaves the VM, and the certificate that comes out says a score was computed as described without revealing either.
+
+That last part is the argument. The cost of auditing a benchmark result is bounded and measurable, and here it costs nothing in fidelity to the score. The hard parts remain. Pre-registration only binds an authority that agrees to be bound, and an append-only log says nothing about who may issue certificates in the first place. The public can detect that a certificate exists, but not that an unlogged run never happened. Still, the preprint moves the conversation from "trust the leaderboard" to a concrete question - who audits the auditor - with a working answer attached.

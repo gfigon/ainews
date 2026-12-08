@@ -1,0 +1,24 @@
+---
+title: "Which Tool Writes the Bytes? Agent PDFs Forged by the Sandbox"
+date: "2026-12-08 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Tools & Frameworks
+  - AI Security & Policy
+summary: "Nine models, 5,026 PDFs and 6,580 agent calls show that byte-level forensics of an agent's PDF mostly identifies the writing library, not the model - and that sandbox contents decide which library that is."
+image: "/assets/post-images/2026-12-08-which-tool-writes-the-bytes-pdf-writer-forensics.svg"
+---
+
+Ask a coding agent to produce a PDF and the interesting question is not which model wrote it. It is which library did.
+
+A measurement study of nine models run as coding agents across five sandbox images answers that by reading bytes instead of metadata. The agents produced 5,026 PDFs over 6,580 English-language calls, covering whole documents from scratch, filled templates, and edited or recreated public issuer samples. The authors then extracted the writer from file structure alone.
+
+The sandbox turns out to decide the answer. In images with no PDF library and no registry available, three Claude models and GPT-6 Astra wrote raw PDF syntax by hand for every whole document they delivered. In the four images that shipped ReportLab, ReportLab wrote 81.0% of whole documents - 719 of 888 - even for non-persona prompts, and the model turned out to explain the writer family better than the image configuration did.
+
+The editing task split the models in two. GPT-6 Astra, Kimi K3.1 Pro and MiniMax-M3 mostly modified the issuer's original file; the rest mostly redrew it, refused or failed, with refusal rates ranging from zero to every call depending on the model and its CLI.
+
+The detection numbers are why the paper matters. A post hoc check that only looks for ReportLab flags 65.8% of financial whole documents across all five images - mostly framed as test or made-up data - and 30.9% of new or edited samples, while missing all 92,024 genuine files in two in-house convenience sets. But the classifier names no writer for 87.5% of those genuine files, so silence is not proof of authenticity. Checking every writer an agent might use instead flags 98.1% of whole documents and also 4.76% of genuine files - 11.1% of 6,011 bank statements and pay stubs - dropping to 0.742% once Ghostscript, which wrote three agent files, is excluded.
+
+The conclusion is practical rather than philosophical. Generators rerunning the same models' writers produced only values those models' files actually show, so writer-reading detectors should track what agent sandboxes ship, not a generic notion of authorship.
+
+For anyone auditing documents, the ordering matters more than any single rate. A detector that recognises one writer will fire on a quarter of agent-generated financial documents and stay quiet on genuine paperwork, and a detector that knows every writer will fire on one genuine bank statement in twenty. Neither is an authorship test. Both are tests of whether the document was produced inside a sandbox that happened to ship a given library, which is a narrower and far more tractable question than whether a model wrote it.
