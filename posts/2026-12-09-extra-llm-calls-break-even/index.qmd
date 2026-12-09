@@ -1,0 +1,24 @@
+---
+title: "What Do Extra LLM Calls Buy? Pricing Voting, Discussion, and Cascades"
+date: "2026-12-09 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - LLMs & Models
+summary: "A cost-aware comparison of multi-sample voting, multi-agent discussion, and cheap-first cascades on financial numerical QA finds that extra calls mostly break ties - and that under a realistic error cost, the cascades never pay off."
+image: "/assets/post-images/2026-12-09-extra-llm-calls-break-even.svg"
+---
+
+Voting, multi-agent discussion, and cheap-first cascades all trade API cost for accuracy. Most comparisons price the wrong side of the ledger: they count calls or tokens, or price errors only for the choice of model and cascade. A deployment pays for calls and for fixing the errors that remain, and a new analysis prices both in US dollars on financial numerical question answering.
+
+Five LLMs answer 1,047 FinQA and 695 TAT-QA questions under single calls, three-sample voting, and two-round discussion, with agreement-gated cascades frozen on the FinQA dev split.
+
+The headline finding is that extra calls mainly break ties. Tie-fallback voting stays within about 1.0 point of its first draw, and discussion fixes wrong majorities on at most 1.6% of questions. Worse, among questions with at least two valid wrong draws, 63.5-100% yield a majority for the same wrong answer - errors are correlated, not independent, which is exactly the regime where self-consistency sampling stops paying.
+
+All three prespecified cascades capped at 30% of baseline cost fail the non-inferiority test with a 3-point margin on FinQA under both the primary and post-hoc scorers; two recover it under a sensitivity check based on FinQA's execution metric.
+
+The break-even arithmetic is what makes this actionable. At $0.56 per error, one percentage point of accuracy is worth roughly five times the API savings each cascade offers. For GLM, plurality and discussion produce FinQA break-even gains of 0.14-0.65 points - smaller than the estimated minimum detectable effects of 2.1-2.8 points across both datasets. In other words, the measured benefit is below the threshold at which you could even tell it apart from noise.
+
+The deployment advice is blunt: price your error correction, not just your tokens. Self-consistency only pays when errors are independent, and in reasoning-heavy numeric work they are not.
+
+Source: [arXiv:2612.13402](https://arxiv.org/abs/2612.13402)

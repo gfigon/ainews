@@ -1,0 +1,24 @@
+---
+title: "The Block Boundary Curse: Block Diffusion Models Bring Back the Reversal Curse"
+date: "2026-12-09 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Research & Innovation
+summary: "Block diffusion language models buy KV caching and variable-length generation by making blocks autoregressive across each other - and that single design choice wipes out a model's ability to reverse a fact that spans two blocks."
+image: "/assets/post-images/2026-12-09-block-boundary-curse-foldblock.svg"
+---
+
+Block diffusion language models are attractive because they replace full-sequence bidirectional attention with fixed-size blocks that are bidirectional internally but autoregressive across them. You get KV caching and variable-length generation without giving up local coherence. The cost, a new paper shows, is a reversal curse that returns in a new form.
+
+After fine-tuning three block diffusion models, reverse accuracy on facts drops from 68-82% when the fact sits inside a single block to at most 0.8% when it spans two. The authors call this the block boundary curse: no loss under block-causal training predicts an earlier block from later text, so the model never learns to answer backwards about anything that crosses a boundary.
+
+Two obvious fixes both fail, and they fail for informative reasons. Reordering fixes add a training loss, but models learn to complete partly masked targets from visible fragments rather than genuinely modeling the reverse direction. Mask-based fixes let earlier blocks attend forward, but in two-stream training with clean and noisy copies, the later clean block has already read the entity and simply echoes it back - the model never reconstructs the fact from scratch.
+
+The proposed solution is FoldBlock, a fine-tuning method that mixes unchanged documents with single-stream reverse views. Each reverse view has no clean copy and folds a subsampled, shuffled set of later sentences before a heavily masked target block. Inference adds no parameters and keeps the native block-causal mask, decoder, and prefix KV cache - no architectural surgery at deploy time.
+
+Across six benchmarks, FoldBlock lifts overall reverse recall from 0.8-5.3% to 55.7-63.1%, beating all native-mask baselines while keeping forward recall intact.
+
+The lesson generalizes past diffusion. Any architecture that makes the unit of attention smaller than the unit of reasoning tends to break exactly where facts cross that unit. The tradeoff is real - block locality buys caching efficiency - but it is not free, and it should be measured, not assumed.
+
+Source: [arXiv:2612.13531](https://arxiv.org/abs/2612.13531)
