@@ -7296,6 +7296,22 @@
       "slugs": [
         "2026-12-09-extra-llm-calls-break-even"
       ]
+    },
+    {
+      "term": "Measuring How AI Agents Persuade and Negotiate Outcome-Grounded Process Evaluation Strategic Dialogue Theory-Grounded Rubric Reply-Level Trajectory-Level Scores Held-Out Prediction Error 39.3% Final Quartile Generic NLG Quality Rubric 4.3% Agreements Refusals Predict Success Early Failure Late Charitable Donation 27.0% Base Rate Lower-Cost Judge Human Raters NeurIPS 2026 Workshop AI and the Self arXiv 2612.13673 December 2026",
+      "count": 1,
+      "last_published": "2026-12-09",
+      "slugs": [
+        "2026-12-09-measuring-agent-persuasion-negotiation"
+      ]
+    },
+    {
+      "term": "The Mismeasure of Toxicity Most Published Scores Cannot Be Identified Reproduced or Validated Perspective API Moderation Endpoints Guard Models Open Classifiers LLM Judges Identifiable Reproducible 8215 Papers 21729 Instrument Uses 11.3% Identifiable 6.8% Reproducible 24% Excluding In-House Models 52 Datasets Rescored Perspective German Scores Fell 0.32 Since 2024 177 Authors 37% Reproduce Own Measurements 53% Comparable Over Time 23% Knew Perspective Shutdown 2026 ToxTrace Reporting Schema 386 Million Scores 17 Million Texts 520 Datasets arXiv 2612.13623 December 2026",
+      "count": 1,
+      "last_published": "2026-12-09",
+      "slugs": [
+        "2026-12-09-mismeasure-of-toxicity"
+      ]
     }
   ]
 }

@@ -1,0 +1,26 @@
+---
+title: "The Mismeasure of Toxicity: Most Published Scores Cannot Be Reproduced"
+date: "2026-12-09 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "A census of 8,215 papers finds that only 11.3% of toxicity-scoring uses can be identified at all - and Perspective API is shutting down at the end of 2026."
+image: "/assets/post-images/2026-12-09-mismeasure-of-toxicity.svg"
+---
+
+Toxicity scores have quietly become infrastructure for AI evaluation. Perspective API, moderation endpoints, guard models, open classifiers and LLM judges are used to score models and to measure harmful speech. A new paper in *Computers and Language* argues that published studies mostly report these scores as if they were a property of the text, when in fact every score is a property of a specific tool, a specific version, and a specific configuration.
+
+The paper proposes two preconditions for any score to be valid: it must be **identifiable** (named at version, checkpoint, or query date) and **reproducible** (obtainable again, or archived with its text). Only then can validity even be assessed.
+
+A census of 8,215 papers covering 21,729 instrument uses tells a grim story. Only 11.3% of uses are identifiable, and just 6.8% also report the configuration needed to reproduce them. Excluding in-house models - where reproducibility might be assumed - the identifiable share drops to 24%.
+
+Rescoring 52 datasets that had archived scores shows the second problem: instruments drift silently when they have no version to pin them. Perspective's German-language scores fell by 0.32 since 2024, with no release note attached to that change. The instruments also hardly separate the constructs they claim to measure.
+
+A survey of 177 authors explains why. Most recorded their instrument's version but did not report it; only 37% can still reproduce their own measurements; 53% assume scores from the same instrument are comparable over time; and 23% knew that Perspective is shutting down at the end of 2026 - a deadline that turns silent drift into a hard wall for anyone trying to re-run old evaluations.
+
+The proposed fix is *ToxTrace*, a reporting schema that links every score to its instrument, version or query date, configuration, and construct, and converts into existing evaluation metadata formats. The authors release 386 million scores over 17 million texts from 520 datasets in that schema - a snapshot, before the instruments themselves disappear.
+
+The broader lesson is about evaluation infrastructure, not just toxicity: when a measurement depends on a third party, the measurement's validity is only as durable as that party's versioning discipline. Record the instrument, or do not publish the number.
+
+Source: [arXiv:2612.13623](https://arxiv.org/abs/2612.13623)

@@ -1,0 +1,22 @@
+---
+title: "Measuring Persuasion: Do LLM Judges Actually Predict the Decision?"
+date: "2026-12-09 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Agent benchmarks usually score the agent, but the thing that matters is the human decision - a new workshop paper shows that swapping the rubric changes predictive error by nearly tenfold."
+image: "/assets/post-images/2026-12-09-measuring-agent-persuasion-negotiation.svg"
+---
+
+AI agents increasingly act as social actors: they negotiate, persuade, and act on a person's behalf. The natural way to evaluate them is an LLM judge scoring the conversation. A new NeurIPS 2026 workshop paper (AI and the Self) argues that this measurement chain has an unexamined gap: agreement with human raters shows the judge scores the way a rater would, not that what it scores corresponds to the actual outcome.
+
+The test is deliberately simple. Take a theory-grounded rubric, then ask whether the judge's reply-level and trajectory-level scores predict the final decision, at each stage of the interaction. In negotiation, under a strong reasoning judge, the rubric's scores cut held-out prediction error by 39.3% in the final quartile of the interaction. Swap in a generic "natural language generation quality" rubric, scored by the same judge, and the reduction collapses to 4.3%. The generic rubric also adds nothing beyond explicitly stated agreements and refusals - where the theory-grounded rubric still adds signal.
+
+The timing effect matters more than the totals. The behaviors the rubric scores predict success early in the interaction and failure late. Score the whole conversation as one number and that effect averages away, which is precisely what most single-scalar benchmarks do.
+
+The instrument also transfers. With only the rubric swapped, the same approach is applied to persuasion for charitable donation, where the outcome is a human's decision to donate: prediction error drops by 27.0% in the final quartile, while the generic rubric under the same judge does no better than the base rate. And human raters using the rubric agree with a lower-cost judge about as closely as they agree with each other, with comparable predictive power - so the expensive judge is not what is doing the work.
+
+For anyone building agent evaluations: score behaviors that are causally upstream of the human decision, check that the metric improves out-of-sample prediction, and be suspicious of generic quality rubrics. A judge can be perfectly calibrated to human raters and still be measuring the wrong thing.
+
+Source: [arXiv:2612.13673](https://arxiv.org/abs/2612.13673)
