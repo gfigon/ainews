@@ -7312,6 +7312,22 @@
       "slugs": [
         "2026-12-09-mismeasure-of-toxicity"
       ]
+    },
+    {
+      "term": "SPECTER3 Ai2 Scientific Search Embeddings SPECTER-Bench 270M 0.6B 4B Late Interaction Harrier Octen-Embedding pplx-embed-v2-late 32000 Token Full Papers Task Instructions InfoNCE Distillation Zerank-2 BM25 Hard Negatives ModernBERT False Negative Filter GPT-6.1 Evaluation Filtering 11 Training Tasks 28 Dev Sets 54 Test Sets 48 Retrieval Sets 0.828 nDCG@10 vs 0.721 SPECTER2 vs 0.792 Harrier 82.4% Recall@100 vs 67.1% vs 79.6% 83.8% Large 0.830 vs 0.833 Late 32x Binary Quantization Matryoshka 12 Million Downloads SPECTER2 Semantic Scholar OpenReview 2026-12-09",
+      "count": 1,
+      "last_published": "2026-12-09",
+      "slugs": [
+        "2026-12-09-specter3-scientific-retrieval-embeddings"
+      ]
+    },
+    {
+      "term": "Availability Bias in Recommender Systems Negative Sampling Demand-Depleted Marketplaces Crowdfunding Job Housing Best Items Close First Active-Set Estimator True Utility Recovery Unlimited Data Item-Specific Shift Open Duration Competition Crowdfunding Platform 14% Less Accurate 9% Fewer Donation Dollars Funding Progress Features Dropped Two Further Platforms State Features Depend on Active Set Wenjun Zhou Pan Li D.J. Wu arXiv 2612.13427 December 2026",
+      "count": 1,
+      "last_published": "2026-12-09",
+      "slugs": [
+        "2026-12-09-availability-bias-recommenders"
+      ]
     }
   ]
 }

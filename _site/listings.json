@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-09-availability-bias-recommenders/index.html",
+      "/posts/2026-12-09-specter3-scientific-retrieval-embeddings/index.html",
       "/posts/2026-12-09-mismeasure-of-toxicity/index.html",
       "/posts/2026-12-09-measuring-agent-persuasion-negotiation/index.html",
       "/posts/2026-12-09-extra-llm-calls-break-even/index.html",

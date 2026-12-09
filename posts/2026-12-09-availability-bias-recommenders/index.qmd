@@ -1,0 +1,24 @@
+---
+title: "When the Best Items Disappear First: How Negative Sampling Silently Penalizes a Recommender's Favorites"
+date: "2026-12-09 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Industry News
+summary: "On demand-depleted marketplaces, the items that close first are the ones users rejected least - but negative sampling reads their absence as rejection, biasing the trained model against its own best inventory by up to 14%."
+image: "/assets/post-images/2026-12-09-availability-bias-recommenders.svg"
+---
+
+Every recommender learns by contrasting what a user chose with items sampled from the catalog as negatives. On most platforms that assumption is safe. On marketplaces where demand decides when an item closes, it is quietly backwards - and a new paper shows the resulting bias is not a rounding error but a measurable revenue loss.
+
+The setting is crowdfunding, job boards, housing marketplaces: the most attractive items attract the most demand and close first. A user browsing later sees the good projects already funded, so they pick something else. The standard training pipeline then contrasts each chosen item against closed items, treating their absence from the user's picks as rejection. But those items were not rejected. They were gone.
+
+The authors call this availability bias, and they prove it cannot wash out with more data. Even with unlimited interaction logs, the naive estimator fails to recover true item utility; its limit is offset by an item-specific shift determined by how long the item stayed open and how much competition it faced. Because the shift varies per item, it distorts the learned ranking in exactly the wrong direction - the best inventory gets penalized most.
+
+The empirical result is what makes the argument operational. Training and evaluating recommenders with and without an "active set" on the full log of an education-crowdfunding platform, whole-catalog evaluation caused the platform to drop funding-progress features from its most accurate model. The deployed model ended up 14% less accurate and captured 9% fewer donation dollars. Two further platforms showed the same direction and roughly the same magnitude, tracking how much demand drives availability there.
+
+The fix is a different estimator: contrast each chosen item only against items that were actually open at the moment of the interaction. The authors prove this recovers true utilities. The remaining wrinkle is that state features (availability-aware inputs) raise accuracy substantially on their own, and models that use them depend most heavily on getting the active set right.
+
+The general lesson for anyone deploying ranking systems on a supply-constrained platform: first check whether demand decides when your items close. If it does, how you sample negatives is not an implementation detail - it is a decision about which part of your inventory you are training the model to ignore.
+
+Source: [arXiv:2612.13427](https://arxiv.org/abs/2612.13427)
