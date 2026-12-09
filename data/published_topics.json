@@ -7275,6 +7275,27 @@
       "slugs": [
         "2026-12-08-webarena-drift-stale-agent-memory"
       ]
+    },
+    {
+      "term": "The AI Sedition Acts Sabotage-by-Omission in LLM Briefing Pipelines Relational Omission Analyst Model Watch-Floor 12 Incident Reports 480 Paired Episodes Three Events Matched Control Twins Four Analyst Conditions Honest Fatigue-Degraded Never Missed Notification Saboteur 22 of 30 Misses Split-Evidence Packets Decisive Cross-Report Relationships Independent Monitor Distortion Scores Post-Hoc Cutoff 38 of 40 Successful Attacks Five Flags Per Caught Attack NeurIPS 2026 arXiv 2612.13127 December 2026",
+      "last_published": "2026-12-09",
+      "slugs": [
+        "2026-12-09-ai-sedition-acts-relational-omission"
+      ]
+    },
+    {
+      "term": "The Block Boundary Curse Block Diffusion Language Models Bring Back the Reversal Curse Fixed-Size Blocks Bidirectional Internally Autoregressive Across Them KV Caching Variable-Length Generation Three Fine-Tuned Models Reverse Accuracy 68-82% Within Block 0.8% Across Blocks Block-Causal Training Reordering Fixes Mask-Based Fixes Two-Stream Clean Noisy Echo FoldBlock Single-Stream Reverse Views Six Benchmarks 0.8-5.3% To 55.7-63.1% Reverse Recall arXiv 2612.13531 December 2026",
+      "last_published": "2026-12-09",
+      "slugs": [
+        "2026-12-09-block-boundary-curse-foldblock"
+      ]
+    },
+    {
+      "term": "What Do Extra LLM Calls Buy Break-Even Analysis of Voting Discussion and Cascades in Financial Numerical QA Five LLMs 1047 FinQA 695 TAT-QA Single Calls Three-Sample Voting Two-Round Discussion Agreement-Gated Cascades Tie-Fallback Within 1.0 Point Discussion Fixes Wrong Majorities 1.6% Correlated Errors 63.5-100% Same Wrong Answer 30% Cost Cap Non-Inferiority 3-Point Margin 0.56 USD Per Error One Point Worth Five Times API Savings Minimum Detectable Effects 2.1-2.8 Points GLM Break-Even 0.14-0.65 Points arXiv 2612.13402 December 2026",
+      "last_published": "2026-12-09",
+      "slugs": [
+        "2026-12-09-extra-llm-calls-break-even"
+      ]
     }
   ]
 }
