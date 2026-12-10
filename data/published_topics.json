@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "term": "Samsung \u20ac1B Mistral Stake \u20ac20B Valuation Investment France",
+      "term": "Samsung €1B Mistral Stake €20B Valuation Investment France",
       "count": 1,
       "last_published": "2026-07-22",
       "slugs": [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "term": "OpenAI Broadcom Jalape\u00f1o Custom Inference Chip",
+      "term": "OpenAI Broadcom Jalapeño Custom Inference Chip",
       "count": 1,
       "last_published": "2026-06-25",
       "slugs": [
@@ -5427,7 +5427,7 @@
       ]
     },
     {
-      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck T\u00fcbingen AI Center arXiv 2610.40831 October 2026",
+      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck Tübingen AI Center arXiv 2610.40831 October 2026",
       "count": 1,
       "last_published": "2026-11-03",
       "slugs": [
@@ -7367,6 +7367,22 @@
       "last_published": "2026-12-10",
       "slugs": [
         "2026-12-10-dp-rag-document-supply-chain-poisoning"
+      ]
+    },
+    {
+      "term": "Cooperation Bench Agent Collaboration Asking Waiting Telling Property Management Company 75 Tasks 25 Public 50 Private 11 Office Services 287 Tools Median 217 Tool Calls 2449 Passing 5557 Longest Run 22 Models 12 Providers Best 38.7% Reliable Claude Fable 5.2 Not Asking GPT-6.2 Astra Not Telling 69 of 75 arXiv 2612.15271 December 2026",
+      "count": 1,
+      "last_published": "2026-12-10",
+      "slugs": [
+        "2026-12-10-cooperation-bench-agent-collaboration"
+      ]
+    },
+    {
+      "term": "OTKnow Operational Technology Device Knowledge Protective Relays Meters PLC Nuclear Safety Instrumentation Control Drones 486 Questions Vendor Regulatory Documentation 11 Models Three Tiers Small Open-Weight Mid Frontier Closed-Book Oracle-RAG 44-57% 85% PLC 86-97% Air-Gapped Local Deployment Retrieval Ceiling arXiv 2612.15217 December 2026",
+      "count": 1,
+      "last_published": "2026-12-10",
+      "slugs": [
+        "2026-12-10-otknow-ot-device-knowledge"
       ]
     }
   ]

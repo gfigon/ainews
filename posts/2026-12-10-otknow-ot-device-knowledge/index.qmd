@@ -1,0 +1,22 @@
+---
+title: "OTKnow: What Models Know About Industrial Control Devices, Measured in Two Conditions"
+date: "2026-12-10 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Eleven models, 486 questions on protective relays, PLCs, nuclear safety instrumentation and drones: closed-book accuracy tops out at 44-57 percent, but handed the right passage, even small open-weight models reach 86-97 percent."
+image: "/assets/post-images/2026-12-10-otknow-ot-device-knowledge.svg"
+---
+
+Industrial control software does not tolerate guessing. Before an LLM agent can be allowed to configure a protective relay, a programmable logic controller or nuclear safety instrumentation, somebody has to establish what the model already knows from training data alone. That baseline is easy to skip and expensive to discover later, because OT plants are frequently air-gapped and hold sensitive process data behind a firewall.
+
+The OTKnow benchmark ([arXiv:2612.15217](https://arxiv.org/abs/2612.15217)) measures it properly. It contains 486 questions sourced from vendor and regulatory documentation, spanning four domains: protective relays and meters, PLCs, nuclear safety instrumentation and control, and drones. The questions target actionable facts - settings, commands, point maps - rather than general trivia about the equipment. Eleven models were run in three tiers (small open-weight, mid, frontier) under two conditions: closed-book, and oracle-RAG, where the correct supporting passage is handed to the model with the question.
+
+The gap between those two conditions is the whole point. Closed-book, the best models reach 44-57% accuracy in every domain except PLC, where they hit 85%. So on relay settings and nuclear instrumentation specifics, frontier models are close to guessing. The spread across domains is itself a clue: PLC knowledge survives in training data far better than vendor-specific configuration semantics for relays or safety instrumentation. Under oracle-RAG, every model reaches 86-97% overall, and small open-weight models become competitive with frontier ones - which, for air-gapped plants, makes a locally hosted small model a credible deployment target rather than a compromise.
+
+The caveat deserves as much attention as the headline. Oracle-RAG supplies the exact supporting passage, so the condition measures the ceiling that retrieval could reach, not the accuracy of any particular retrieval implementation. The 40-point spread between 57% and 97% is what a real retrieval stack has to close, and that number remains unmeasured. A benchmark that reports only the closed-book number mistakes a retrieval problem for a model-capability problem - and a benchmark that reports only the oracle number mistakes a ceiling for a result.
+
+The practical read is that model choice is not the lever here. The knowledge pipeline is. Retrieval quality against vendor documentation is the variable that decides whether an OT agent is a useful operator or a liability with credentials - and it is the variable no benchmark in this space currently reports.
+
+Source: [arXiv:2612.15217](https://arxiv.org/abs/2612.15217)

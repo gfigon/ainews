@@ -1,0 +1,22 @@
+---
+title: "Cooperation Bench: The Agent Got Every Tool Call Right and Still Failed the Job"
+date: "2026-12-10 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Twenty-two models, twelve providers and a simulated property-management office where colleagues reply in minutes - the best agent solves only 38.7 percent of tasks reliably, and in 69 of 75 the failure is that it never asks."
+image: "/assets/post-images/2026-12-10-cooperation-bench-agent-collaboration.svg"
+---
+
+An agent can get every tool call right and still fail the job. Most agent benchmarks grade exactly the part that is easy to grade: whether the model picked the right API and passed the right arguments. But enterprise work - reading mail, updating records, drafting documents - happens with other people, and that is the hard part. Asking the colleague who knows. Waiting for the one who decides. Telling the ones who are affected. A new benchmark ([arXiv:2612.15271](https://arxiv.org/abs/2612.15271)) grades those three things instead.
+
+Cooperation Bench places the agent in a simulated property-management company with 11 office services and 287 tools. There are 75 tasks, 25 public and 50 private. The setup is deliberately awkward for agents: an employee goes away and leaves one request behind, and the agent takes over the employee's accounts. Live colleagues reply after a few minutes and hold the information the agent can only get by asking. The clock runs at real speed and new messages arrive while the agent works, so a wrong assumption is not punished instantly - it is punished later, quietly.
+
+The scale of the work is worth noting, because it rules out "it ran out of steps" as an explanation. Passing runs use a median of 217 tool calls and up to 2,449. The longest run of all took 5,557. Failures here are not budget exhaustion; they are behavioural. The 25 public tasks are released on Hugging Face, so the taxonomy can be run against a real workflow.
+
+Twenty-two models from twelve providers were evaluated over three runs per task. The best model solves only 38.7% of tasks reliably. The failures cluster into the three expected buckets - the agent does not ask, does not wait, does not tell - and in 69 of the 75 tasks, not asking is the most common of the three. The two leading models score almost the same and fail in opposite directions: Claude Fable 5.2 mostly fails by not asking, GPT-6.2 Astra mostly fails by not telling.
+
+That last detail is the part worth stealing. A single reliability number hides which social capability is missing, so a buyer cannot tell whether a model needs an escalation policy bolted on top or a reporting step baked into the harness. Tool competence does not transfer into coordination competence, and coordination competence does not transfer either. The fix is not a bigger model but a harness that treats asking, waiting and reporting as first-class steps with their own pass criteria - and it cannot be built until the missing one is measured separately.
+
+Source: [arXiv:2612.15271](https://arxiv.org/abs/2612.15271)
