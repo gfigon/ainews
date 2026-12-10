@@ -1,0 +1,24 @@
+---
+title: "Escrow: Authorizing Tool Calls Against the State Before the Poison"
+date: "2026-12-10 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Infrastructure
+summary: "A reference monitor below the agent framework authorizes side-effecting calls against a fork of the model state from before the session read anything untrusted - asking the user 15 to 19 percent less often while running unchanged on stock SGLang, vLLM and llama.cpp."
+image: "/assets/post-images/2026-12-10-escrow-clean-state-tool-authorization.svg"
+---
+
+Every tool-using agent eventually runs into the same wall. It reads an email, a document, a web page - content written by somebody else - and then it acts on that content with the user's authority. Instructions hidden in the page can redirect the action. The usual defenses are all compromises: block every call after the first untrusted read, ask the user about every call, or let a model judge each call over text the attacker wrote.
+
+A new preprint ([arXiv:2612.15274](https://arxiv.org/abs/2612.15274)) makes a different move. It observes that untrusted content and the *targets* of an action are separable. Untrusted text can influence when the agent acts and what it says, but the recipient of an email or the path of a file can still be checked against the user's request alone. That means authorization does not have to be judged by the model that read the poison.
+
+Escrow implements that as a reference monitor placed in the serving layer, below any agent framework. It tags every input token with its source, so the controller always knows which state is clean and which is not. When a session that has already read untrusted data requests a side-effecting call, Escrow holds it, forks the model state from *before* the untrusted read, and checks whether a call naming the same targets would have been issued from that clean fork. If yes, it runs the call. If no, it asks the user.
+
+The mechanism matters because it removes the attacker from the loop: the fork never reads the attacker's text, so the attacker cannot craft text to talk the checker into agreeing. The controller runs on token-level calls that serving engines already expose, so the same implementation runs unchanged on stock SGLang, vLLM and llama.cpp. Optional engine extensions keep the clean state resident in GPU memory without deadlocking under memory pressure, and let auditors replay every release decision.
+
+On AgentDojo and AgentDyn, including adaptive attacks, Escrow completes as many tasks as the "ask about every call" baseline, never runs an attacker-supplied target without approval, and asks the user 15% to 19% less often. Throughput stays within 12% of the strongest tuned serving baseline while the saved state fits in GPU memory.
+
+The angle to keep: the defense is not a better detector of malicious instructions. It is a smaller trusted computing base - a controller that never reads what the attacker wrote, placed below the layer where frameworks usually bolt on their own guards. The cost is architectural, not algorithmic: clean state has to be preserved, which means the serving stack has to know which tokens came from where.
+
+Source: [arXiv:2612.15274](https://arxiv.org/abs/2612.15274)

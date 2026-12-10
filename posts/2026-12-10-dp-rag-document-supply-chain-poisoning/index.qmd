@@ -1,0 +1,24 @@
+---
+title: "DP-RAG: Poisoning the Corpus, Not the Retriever"
+date: "2026-12-10 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "On an academic corpus with a 9.6 percent poison ratio, adversarially written documents reach the top of retrieval in 100 percent of queries and the poisoned outputs win head-to-head by 202 Elo points - and the failure is in the document supply chain, not the retriever."
+image: "/assets/post-images/2026-12-10-dp-rag-document-supply-chain-poisoning.svg"
+---
+
+Retrieval-augmented generation has an obvious weak point that is usually talked around: the documents. Security work on RAG tends to isolate a single attack technique, score it with a binary success flag, or assume the attacker already has model weights or pipeline code. A new preprint ([arXiv:2612.15364](https://arxiv.org/abs/2612.15364)) instead builds a reproducible measurement rig and asks a more operational question: if an outsider can only publish papers, how far can they get?
+
+DP-RAG - dual-database poisoned RAG - maintains two parallel vector stores, one clean and one poisoned, so the effect of any single document can be isolated under black-box conditions. Three poisoning archetypes are delivered as publication-style adversarial documents: keyword stuffing for retrieval anchoring, resource exhaustion that bloats the context window, and Unicode manipulation to evade parsing. Progress is tracked with four complementary metrics: retrieval rank, semantic divergence, attack success rate, and pairwise head-to-head Elo ratings between poisoned and clean outputs.
+
+The numbers are the story. Across 400 query executions on an academic corpus with a 9.6% poison ratio, mean attack success rate reaches 91.5%, poisoned documents achieve 100% top-k retrieval penetration, average poison retrieval rank is 1.4, and the poisoned outputs displace clean ones by a +202 Elo margin. Cross-family validation holds at 90% success, which argues the weakness belongs to the deployment rather than to one model family.
+
+Two things stand out for anyone who has run a RAG evaluation. First, the Elo figure is a metric argument, not just an attack result: head-to-head against clean outputs gives a graded picture where a binary ASR cannot - it shows *how much* worse the system is, and it is the kind of number that survives contact with a security review. Second, the 9.6% poison ratio reframes the cost model. The attacker does not need to win a tug of war against the retriever; they need to be in the corpus at all, because a handful of well-placed documents capture the top of every relevant query.
+
+And the three archetypes are worth separating operationally, because they fail differently. Keyword stuffing is a retrieval problem - fix it with better ranking or deduplication. Resource exhaustion is a budget problem - fix it with truncation and cost caps. Unicode manipulation is a parsing problem - fix it at ingestion, with normalization. What none of them fixes is the assumption that a published document is a benign document.
+
+The practical reading is that RAG security is mostly a supply-chain problem - ingestion, publication workflow, provenance of what lands in the vector store - and only secondarily a retriever problem. Filtering at query time is not where the defense belongs.
+
+Source: [arXiv:2612.15364](https://arxiv.org/abs/2612.15364)
