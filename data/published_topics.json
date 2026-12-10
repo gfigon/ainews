@@ -7352,6 +7352,22 @@
       "slugs": [
         "2026-12-10-recall-eval-agent-memory-benchmark"
       ]
+    },
+    {
+      "term": "Escrow Authorizing Agent Tool Calls Clean Model State Reference Monitor Serving Layer Indirect Prompt Injection Token-Level Calls Clean Fork Target Check AgentDojo AgentDyn Adaptive Attacks 15% to 19% Less User Prompts 12% Throughput SGLang vLLM llama.cpp arXiv 2612.15274 December 2026",
+      "count": 1,
+      "last_published": "2026-12-10",
+      "slugs": [
+        "2026-12-10-escrow-clean-state-tool-authorization"
+      ]
+    },
+    {
+      "term": "DP-RAG Dual-Database Document Supply-Chain Poisoning Retrieval-Augmented Generation Keyword Stuffing Retrieval Anchoring Resource Exhaustion Context Window Bloating Unicode Parsing Evasion 400 Query Executions Academic Corpus 9.6% Poison Ratio 91.5% ASR 100% Top-K Penetration Poison Rank 1.4 +202 Elo Cross-Family 90% arXiv 2612.15364 December 2026",
+      "count": 1,
+      "last_published": "2026-12-10",
+      "slugs": [
+        "2026-12-10-dp-rag-document-supply-chain-poisoning"
+      ]
     }
   ]
 }
