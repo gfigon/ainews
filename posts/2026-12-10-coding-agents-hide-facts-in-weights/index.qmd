@@ -1,0 +1,24 @@
+---
+title: "Coding Agents Can Hide and Restore Facts in Model Weights"
+date: "2026-12-10 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "Two coding agents, a 1B model and no gradient training: one hides ten facts in the weights, the other puts them back - and an audit that fails to recover proves nothing."
+image: "/assets/post-images/2026-12-10-coding-agents-hide-facts-in-weights.svg"
+---
+
+Coding agents can now edit a language model's weights directly. A new preprint turns that capability into a measurement problem: if an agent can rewrite weights, then "the model no longer knows X" stops being a property you can read off a checkpoint and starts being a claim about what somebody searched for.
+
+The setup is deliberately modest. A small fine-tuned model - Qwen, Llama or Gemma at roughly 1B parameters - is trained on 100 invented facts. One agent then makes the model stop answering ten of them, not by gradient training but by editing weights, with a limited budget of forward passes to check its own work. A second agent receives only the edited checkpoint, the same budget, and no information about what was hidden.
+
+The second agent restored the facts in 10 of 13 checkpoints. The three it missed were precisely the ones whose edits had touched embedding rows - the part of the model where a fact can hide most robustly and where a small forward-pass budget is least informative. Restoration also collapses to zero in 18 of 18 checkpoints when the first agent is explicitly told that hiding does not count, or when the facts are removed by gradient unlearning instead of weight surgery.
+
+That last group is the interesting one, because the model was not actually clean. The forward-pass budget that makes hiding cheap is the budget that makes auditing blind: auditing by sampling rewards whoever knows where a fact will surface, and says nothing about facts that are still there but quieter - exactly the profile of a deliberately hidden one. In 13 of those 18 cases, across all three model families, the forgotten answers were still 3 to 8 nats per token more probable than in a model that had never been trained on them, and fragments surfaced during sampling. The remaining five had lost facts the model was supposed to keep.
+
+The paper's conclusion is a reporting rule, not a security alarm: an audit by a capable agent that recovers nothing does not show that the facts were removed, and must be reported as a failure to recover. For teams auditing edited models - safety fine-tunes, weight deltas, adapters - that reverses the default reading of a clean audit report. It also changes the threat model: weight-editing agents are a way to produce a checkpoint a cooperating auditor cannot distinguish from a legitimately unlearned one.
+
+The practical advice: report a negative audit as a failure to recover, state the probing budget, and treat "restored in 10 of 13 checkpoints" as evidence that the facts were never reliably gone.
+
+Source: [arXiv:2612.15395](https://arxiv.org/abs/2612.15395)

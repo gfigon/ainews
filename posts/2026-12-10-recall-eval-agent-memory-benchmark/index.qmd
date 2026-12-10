@@ -1,0 +1,24 @@
+---
+title: "recall-eval: Coding Agents Are Goldfish, Memory Tools Are Not"
+date: "2026-12-10 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Tools & Frameworks
+  - Agents & Automation
+summary: "A new benchmark measures whether memory tools can actually retrieve answers from real coding-agent transcripts - and finds that plain BM25 misses 19-33% of them before a reranker ever sees them."
+image: "/assets/post-images/2026-12-10-recall-eval-agent-memory-benchmark.svg"
+---
+
+Long context windows did not kill memory tools, but they made them hard to evaluate. Hugging Face has released *recall-eval*, a dataset for measuring how well a memory layer actually retrieves answers from past sessions - built, as the team puts it, because coding agents are goldfish and their memory tools have to carry the continuity.
+
+The gap it fills is real. LongMemEval, the obvious reference, is built from chat histories, while a coding agent's session is mostly tool calls and tool results. recall-eval instead ships 676 questions over six sets in English, Chinese and Portuguese, drawn from real transcripts published on the Hub: the team's own *funes* sessions (139 sessions, 38,703 messages), one developer's 715 pi sessions across 16 projects, SWE-chat in Chinese and Portuguese, plus ShareGPT-derived chat sets that act as a clean control with no tool calls.
+
+The questions are designed not to leak their answers. Each asks about a decision, an investigation or a verdict, is worded the way someone would ask weeks later, and shares no run of four words with the message holding the answer - which can sit 16 tool-call messages upstream. Scoring uses hit@1, hit@5, found@8 and MRR, and, importantly, reports median reply size next to recall so a tool cannot inflate found@8 by dumping whole transcripts into context.
+
+The baseline results are the story. On ShareGPT chats, BM25's top 30 almost always contains the answer. On coding-agent transcripts, BM25's top 30 misses it for 19% to 33% of questions - so a reranker never sees those answers, and swapping in better cross-encoders does not recover them. The fix is architectural: chunk by block type, fuse semantic and keyword search, and attach the exchange around a hit, since the message that actually contains a decision is often a short user reply or a closing summary.
+
+The published funes 1.14.0 numbers show how far structural design goes past a single-message ceiling: on the pi-sessions set it reaches 38 hit@1, 79 hit@5, 87 found@8 and MRR 0.543, with median reply size 15,656 characters - and hit@5 at 79 against 57 for the plain baseline, with verdicts being the easiest kind to retrieve (hit@1 4 of 6, MRR 0.750) and investigations the hardest.
+
+Everything ships as Parquet in the Hub session-trace schema with a standard-library scorer, so a team can point its own memory layer at the same transcripts and get comparable numbers instead of another vendor's leaderboard.
+
+Source: [Hugging Face Blog](https://huggingface.co/blog/recall-eval)

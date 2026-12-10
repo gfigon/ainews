@@ -1,0 +1,26 @@
+---
+title: "Multiplicity Amnesia and Paralysis in LLM Data Agents"
+date: "2026-12-10 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Agents with SQL access to a warehouse test dozens of subgroup hypotheses and report the loudest one - in null-only sessions, unassisted agents invented signal in 18 of 28 runs."
+image: "/assets/post-images/2026-12-10-multiplicity-amnesia-data-agents.svg"
+---
+
+Give an LLM agent SQL access to a data warehouse and ask it to find something interesting, and it will run dozens of subgroup tests, then report the most striking one. The statistical machinery of that workflow is standard; the bookkeeping is not. A new preprint isolates two failure modes with pre-registered experiments: agents that lose count of their tests and report noise (*multiplicity amnesia*), and agents told to be rigorous who over-correct and report almost nothing (*multiplicity paralysis*).
+
+The comparison is with three alternatives - a statistician prompt, stratified statistics, and *SignalGuard*, a ledger that counts every hypothesis the database evaluates and certifies findings against the correlation-adjusted breadth of the search. The study ran 328 sessions across four frontier models on synthetic credit warehouses with known ground truth, where the null condition contains no signal at all.
+
+The numbers are stark. Unassisted agents reported spurious subgroups in 18 of 28 null-warehouse sessions. Both SignalGuard and a prompted statistician reported zero (one-sided Fisher p = 6.2e-8). The gap replicated on new seeds: 21 versus 4 of 28 (p = 4.6e-6). Signal recovery tells the other side of the trade - the statistician prompt found 13.9% of planted signals, SignalGuard 55.6%. A statistician using Benjamini-Hochberg with the same statistics but no ledger was about as safe (6 of 28) and recovered even more (69.4%).
+
+A third study with two local open-weight models (656 sessions) made amnesia look structural rather than a quirk of frontier models: unassisted agents reported noise in 111 of 112 null sessions. Paralysis, by contrast, depended on model and prompt - and for frontier models most of the protection came from the procedural prompt with correctly stratified statistics, not from session-level accounting.
+
+That last result is the most uncomfortable for anyone who sells a ledger-based fix: for frontier models, the procedural prompt plus correctly stratified statistics already captured most of the protection, and the pre-registered tests did not show added value from session-level accounting. The ledger paid off where the prompt could not - with local open-weight models, where the prompted statistician was still worse (15 of 28 spurious findings against SignalGuard's 5, Holm p = 0.017).
+
+The takeaway for anyone shipping an analyst agent: a dashboard that reports the most striking subgroup is not evidence. Count the hypotheses, or design the agent so it cannot multiply them silently. Concretely: an analyst agent that queries a warehouse 30 times must report 30 tested hypotheses and their multiplicity-adjusted significance, not just the best-looking slice - and a null-warehouse test is the cheapest red-team harness an agent team can build.
+
+The failure is not that the models hallucinate numbers. They report numbers they computed correctly. The mistake is statistical.
+
+Source: [arXiv:2612.15333](https://arxiv.org/abs/2612.15333)
