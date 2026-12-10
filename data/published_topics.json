@@ -7328,6 +7328,30 @@
       "slugs": [
         "2026-12-09-availability-bias-recommenders"
       ]
+    },
+    {
+      "term": "Coding Agents Can Hide and Restore Facts in Model Weights Qwen Llama Gemma 1B Fine-Tuned 100 Invented Facts Ten Hidden Weight Edits No Gradient Training Forward-Pass Budget Second Agent Restored 10 of 13 Checkpoints Embedding Rows 18 of 18 Gradient Unlearning 3 to 8 Nats Per Token Audit Failure to Recover Compliance Weight Delta arXiv 2612.15395 December 2026",
+      "count": 1,
+      "last_published": "2026-12-10",
+      "slugs": [
+        "2026-12-10-coding-agents-hide-facts-in-weights"
+      ]
+    },
+    {
+      "term": "Multiplicity Amnesia and Paralysis in LLM Data Agents SQL Warehouse Subgroup Hypotheses SignalGuard Ledger Benjamini-Hochberg Stratified Statistics Statistician Prompt 328 Sessions Four Frontier Models Synthetic Credit Warehouses Null Condition 18 of 28 Spurious Subgroups Fisher p 6.2e-8 Signal Recovery 13.9% 55.6% 69.4% Local Open-Weight Models 111 of 112 Null Sessions Holm p 0.017 arXiv 2612.15333 December 2026",
+      "count": 1,
+      "last_published": "2026-12-10",
+      "slugs": [
+        "2026-12-10-multiplicity-amnesia-data-agents"
+      ]
+    },
+    {
+      "term": "recall-eval Coding Agent Memory Tool Benchmark funes LongMemEval 676 Questions Six Sets English Chinese Portuguese 139 Sessions 38703 Messages 715 pi Sessions 161068 Messages SWE-chat ShareGPT Control Hit@1 Hit@5 Found@8 MRR 0.543 Median Reply 15656 Chars BM25 Top 30 Misses 19% to 33% Reranker bge-reranker-v2-m3 gte-reranker-modernbert-base Exchange Framing Block-Type Pool Shares Hugging Face December 2026",
+      "count": 1,
+      "last_published": "2026-12-10",
+      "slugs": [
+        "2026-12-10-recall-eval-agent-memory-benchmark"
+      ]
     }
   ]
 }
