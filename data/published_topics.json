@@ -7384,6 +7384,30 @@
       "slugs": [
         "2026-12-10-otknow-ot-device-knowledge"
       ]
+    },
+    {
+      "term": "Mini-Frontier-Lab MFL Benchmark Recursive Self-Improvement AI Research Agents 29 Long-Horizon Open-Ended Tasks 8-GPU Node Realistic LLM Training Stacks Chain-of-Environments Full-Loop Pretraining Mid-Training SFT RL RLHF Expert Frontier Bar 8 Frontier Models 3.4% Pass@1 arXiv 2612.17333 December 2026",
+      "count": 1,
+      "last_published": "2026-12-11",
+      "slugs": [
+        "2026-12-11-mini-frontier-lab-ai-research-agents"
+      ]
+    },
+    {
+      "term": "Do LLMs Notice Implausible Tabular Values During Prediction Out-of-Distribution Clinical Decision Support Controlled Perturbation Framework Explicit Flagging Ignoring Silent Shift Prediction Changes Without Rationale Three Clinical Prediction Tasks Eight LLMs 1% Flagging Rate Abnormality-Aware Prompting Inconsistent Mitigation Hoon Cho Emily Black arXiv 2612.17152 December 2026",
+      "count": 1,
+      "last_published": "2026-12-11",
+      "slugs": [
+        "2026-12-11-silent-out-of-distribution-tabular-llms"
+      ]
+    },
+    {
+      "term": "EU AI Office Evaluating AI Models for Harmful Manipulation European Commission December 9 2026 CeSIA Apart Research Transluce Equistamp Prolific FAR.AI Princeton Every Eval Ever EEE Schema Evaluation Cards 19 Benchmarks 10 Scenarios GPT-6 Luna Claude Sonnet 5.5 Gemini 3.8 Flash Inspect AI AgentHarm 17 Base Tasks MASK Pressure Reveals Character API Content Filter One in Six Blocked Scenarios Ranking Flip run-level traces harmful-manipulation-report December 2026",
+      "count": 1,
+      "last_published": "2026-12-11",
+      "slugs": [
+        "2026-12-11-eu-ai-office-harmful-manipulation-eval-cards"
+      ]
     }
   ]
 }
