@@ -1,0 +1,24 @@
+---
+title: "Do LLMs Notice Implausible Tabular Values? Mostly Not"
+date: "2026-12-11 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Across three clinical prediction tasks and eight language models, out-of-distribution inputs were explicitly flagged as little as one percent of the time, and models more often shifted their predictions silently than they acknowledged the anomaly - while abnormality-aware prompting only partly helped."
+image: "/assets/post-images/2026-12-11-silent-out-of-distribution-tabular-llms.svg"
+---
+
+Language models are increasingly wired into high-stakes decisions, and the input they get is often a table: a row of clinical measurements, a set of lab values, a structured record. In that setting the dangerous input is not a hostile instruction but a wrong number - a value that could not possibly occur, entered by a typo, a unit error, or a broken pipeline.
+
+A new preprint ([arXiv:2612.17152](https://arxiv.org/abs/2612.17152)) measures what models actually do when out-of-distribution values show up in a tabular input. The authors build a controlled perturbation framework so that the effect of a single implausible value on the final prediction can be isolated, and they define three behaviours: explicit flagging, where the model points at the abnormal input; ignoring, where the prediction does not move; and silent shift, where the prediction changes but the rationale gives no hint that anything unusual was noticed.
+
+The controlled perturbation framework is the methodological contribution. Instead of feeding models a naturally messy record and asking what happened, the authors perturb one field at a time, hold the rest of the row fixed, and measure how far the prediction moves and whether the rationale mentions the anomaly. That separates a model that genuinely ignores the impossible value from one that lets it change the answer, and both from a model that correctly says the value is not plausible for this patient. The three-way split matters because "no impact" and "flagged" are very different outcomes to a reviewer reading a transcript, even when the prediction happens to be right in both.
+
+Across three clinical prediction tasks and eight LLMs, the results are grim. Models rarely flag out-of-distribution values - in some configurations as little as one percent of the time - and they frequently exhibit silent shifts instead. Abnormality-aware prompting partially mitigates the failures, but the improvements are inconsistent across models and tasks.
+
+The angle to keep: the silent shift is the dangerous case, and it is invisible to the most common audit method. A reviewer reading a rationale sees a clean, well-reasoned answer; the output has moved anyway. That makes rationale inspection a weak detector, and it argues for a different control - validating inputs against plausible ranges before the model ever sees them, rather than asking the model to notice.
+
+It also reframes what "robustness" should mean in deployment. A system can be perfectly accurate on clean test data and still be one unit error away from a confident misdiagnosis with a trustworthy-sounding explanation attached. The measurement that catches it is not another benchmark score but a runtime one: perturb the input, compare the outputs, count the divergence the rationale never mentioned.
+
+Source: [arXiv:2612.17152](https://arxiv.org/abs/2612.17152)

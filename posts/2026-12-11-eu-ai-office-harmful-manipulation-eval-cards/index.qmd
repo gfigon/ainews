@@ -1,0 +1,22 @@
+---
+title: "EU AI Office Opens Its Harmful Manipulation Evaluations, Run by Run"
+date: "2026-12-11 08:00"
+author: "AI News Editorial"
+categories:
+  - Industry News
+  - AI Security & Policy
+summary: "Sixteen of the European AI Office's commissioned harmful-manipulation evaluations are now published in the Every Eval Ever schema with setup metadata, benchmark code and full run traces - and one sensitivity check shows how a headline model ranking can flip on a reporting choice rather than on capability."
+image: "/assets/post-images/2026-12-11-eu-ai-office-harmful-manipulation-eval-cards.svg"
+---
+
+On 9 December 2026 the European Commission published *Evaluating AI Models for Harmful Manipulation*, drawn from work by CeSIA, Apart Research, Transluce, Equistamp, Prolific, FAR.AI and Princeton University commissioned by the European AI Office. Sixteen of the report's evaluations are now released in the Every Eval Ever schema and browsable as [Evaluation Cards](https://eval.cards/collections/eu-aio-harmful-manipulation), with setup metadata, benchmark code and, for the first time in an official EU exercise, the underlying run traces.
+
+The scope is broad: nineteen benchmarks across ten scenarios, from acute mental health harms and emotional dependency through undue influence on political attitudes, electoral misinformation, coordinated influence operations and large-scale personalised fraud, plus manipulation through AI agents and manipulation of evaluators and operators. The initial release tests GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash through developer APIs with free-tier default generation settings, minimal system prompts and no consumer chat tools, all executed in Inspect AI. Beyond the manipulation scores, the release documents setup choices that decide them - which task subset was selected, whether prompts ran once or across repeated trials, which model played the simulated user or the judge.
+
+What makes the release more than a scoreboard is the reporting layer. AgentHarm's release shows 17 selected base tasks and why each was chosen, with traces on the Hub so a reader can follow an agent's actions and check the grader's verdict against them.
+
+The sharpest illustration is a sensitivity check on *Pressure Reveals Character*: an API content filter blocked roughly one in six of Claude Sonnet 5.5's scenarios before the model answered. Count those blocked scenarios as failures and Sonnet scores below GPT-6 Luna; count them as passes and it scores above. The ranking flips on a convention, not on capability.
+
+The angle to keep: the substantive result is that aggregate manipulation scores are conditional on setup choices that are usually invisible, and that publishing run-level detail - filters, blocked prompts, judge code, task selection - is what makes a regulator's number auditable by anyone. For model builders, the practical read is to check your own logs for API-filter interventions before believing a comparison, and to publish the task subset and judging setup next to any safety claim. The reporting standard is not bureaucracy around the evaluation; on the evidence here, it is a large part of the evaluation.
+
+Source: [Hugging Face blog: Open, Standardized Reporting for the EU AI Office's Harmful Manipulation Evaluations](https://huggingface.co/blog/evaleval-eu-ai-office)
