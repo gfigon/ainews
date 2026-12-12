@@ -7480,6 +7480,22 @@
       "slugs": [
         "2026-12-12-fm-pochi-32b-open-imo-medal"
       ]
+    },
+    {
+      "term": "PixelProbe Diagnostic Suite Image Video Generators Reason in Words Not Pixels 1800 Problems Ten Benchmarks Text Math Visual Math Mazes ARC Queens Paired Views Denoiser Vision-Language Encoder Written Text One Model Solves Text and Visual Math Rewritten Instruction States Answer 28% Numeric Problems 98% Filled Answer Boxes Corridor Shortcut arXiv 2612.17285 December 2026",
+      "count": 1,
+      "last_published": "2026-12-12",
+      "slugs": [
+        "2026-12-12-generators-think-in-pixels-pixelprobe"
+      ]
+    },
+    {
+      "term": "Typed Plans Lightweight Judges Tool-Calling Agents Typed Intermediate Representation Explicit Data References Return Types Safe Danger Tag JEV Decision-Only Verifier Label Probabilities Fixed Threshold Qwen3-4B Planner 27B Editor Judge BFCL Non-Live 91.2 vs 91.8 Relevance 9.5x Fewer Reviewer Calls 19x Less Harm 0.6% vs 11.7% Help-Harm 9.1:1 vs 3.1:1 LoRA 94.9 TaskBench tau2-bench arXiv 2612.17231 December 2026",
+      "count": 1,
+      "last_published": "2026-12-12",
+      "slugs": [
+        "2026-12-12-typed-plans-lightweight-verifiers-tool-agents"
+      ]
     }
   ]
 }
