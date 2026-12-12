@@ -1,0 +1,28 @@
+---
+title: "COMPASS Shows the Robot What It Can Do Before You Steer It"
+date: "2026-12-11 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "Shared autonomy normally flows one way, from the operator's motion guidance to the robot, which can be ineffective or steer the policy out of distribution - a system that instead previews the distinct behaviors a frozen diffusion policy can produce in the current context doubles intent success, cuts operator inputs from 8-14 to 2-6 and drops out-of-distribution episodes from 8-34 percent to at most 2."
+image: "/assets/post-images/2026-12-11-compass-robot-capability-preview.svg"
+---
+
+Shared autonomy with diffusion policies has a one-way street. The operator sketches or points, that guidance biases the denoising process, and the robot does something with it. The trouble is that the operator is guessing: they cannot see which behaviors the policy can actually produce in the current state, so a steering signal can be ineffective, or can push the robot off the manifold of things the policy was trained on - and the mismatch only shows up after execution.
+
+A behavior in COMPASS is represented by its outcome rather than its path.
+
+A paper from Microsoft Research and CMU ([arXiv:2612.17166](https://arxiv.org/abs/2612.17166)) inverts that flow. COMPASS - Coverage of Outcome Modes for Preview And Selection in Shared Autonomy - first shows the operator the distinct outcomes the frozen policy can reach from the current context, then lets the operator pick one.
+
+A behavior is represented by its outcome rather than its path: the task-relevant configuration the gripper will be in at the next previewable decision point. Modes are uncovered by iteratively repelling successive denoising samples from outcomes already found, so the policy's weights are never touched and the motion is left to the denoiser. The operator sees a sparse set of previews - one sphere per mode, hovering to reveal the gripper path - and picks.
+
+On a Unitree G1 humanoid with two parallel-jaw grippers, across three long-horizon bimanual tasks, the intent to be communicated is not inferable from the scene. Left alone the frozen policy realizes it in at most 6 percent of episodes. COMPASS follows the operator's intent in more than 80 percent of episodes, doubles the success rate of the strongest steering baselines, cuts operator interactions from 8-14 inputs down to 2-6, and holds out-of-distribution terminations to at most 2 percent where steering baselines hit 8-34 percent.
+
+Two failure modes explain the gap. A constraint on a path does not dictate where it ends: a point meant for the left box can also lie on a trajectory toward the right box, and the policy passes through it and delivers to the wrong one. And when the sketched motion matches nothing the policy has learned, the guidance drags the action chunk off-distribution, where predicted actions collapse toward zero and the arm stalls in place. Preview avoids most of this because every offered behavior is a sample the policy actually produced.
+
+The mode sets differ in quality, not just count. At rich MealAssist decision points COMPASS offered 4.6 valid modes with 0.72 rare-mode recall and 0.4 spurious ones; i.i.d. sampling with clustering gave 1.9 valid and 0.06 rare recall, while particle guidance in output space reached 2.8 valid but fabricated 2.7 spurious modes. Counting interactions alone does not predict success - the preview baselines logged fewer inputs and still failed more, because their mode sets omitted the mode matching the intent.
+
+Two caveats. The main COMPASS failure is the case the design intends to expose: when none of the previewed outcomes matches what the operator wants, the operator finds out before execution instead of after. And the pipeline is inference-time work - sampling, repelling and clustering at every decision point - reported in outcomes rather than milliseconds.
+
+Source: [arXiv:2612.17166](https://arxiv.org/abs/2612.17166)

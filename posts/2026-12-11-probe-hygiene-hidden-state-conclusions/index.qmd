@@ -1,0 +1,28 @@
+---
+title: "Same Hidden States, Opposite Probe Conclusions"
+date: "2026-12-11 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Tools & Frameworks
+summary: "A three-stage audit of linear probing shows that a favorable held-out score can come from the evaluation pipeline rather than the activations: paired prompt interventions drop shortcut accuracy from up to 0.97 to at most 0.009, and probe selection conclusions flip sign under a different inner validation rule."
+image: "/assets/post-images/2026-12-11-probe-hygiene-hidden-state-conclusions.svg"
+---
+
+Linear probes are the cheapest way to argue that a language model's internal states encode something. Train a classifier on activations, hold out a split, and if it scores well, the property is in the representation. The inference smuggles in an assumption: that the score belongs to the hidden states, not the pipeline around them.
+
+A new preprint ([arXiv:2612.16903](https://arxiv.org/abs/2612.16903)) makes that assumption the object of study. It defines **probe conclusion multiplicity** as the ability of defensible pipelines to reach opposing conclusions from identical hidden states, and proposes Probe Hygiene, a three-stage audit built on paired prompt interventions, nested configuration selection, and strong text- and output-based baselines.
+
+Stage one is the striking one. On a reasoning benchmark where training binds each answer template to a label, probes on row-random splits look excellent - accuracy 0.945, 0.967 and 0.913 for Qwen2.5 1.5B, 3B and 7B, and 0.758 to 0.808 on TruthfulQA. Semantic grouping knocks these down only modestly, so it is not item leakage. But apply a paired, label-balanced shift that reverses the template-label association while preserving the semantic content, and accuracy collapses to at most 0.009 on the reasoning tasks and exactly 0.000 on TruthfulQA. The probe read the wrapper, not the semantics.
+
+FEVER gives the mirror-image failure, and it is the more uncomfortable one because nothing was planted. There is no template-label cue in the training manifest, yet a fixed stress-test probe predicts true for 97.5 percent of shifted Qwen2.5-7B rows and for all 1,277 evaluated Phi rows - balanced accuracy 0.499 on a near-balanced test set. A wording change shoved the operating point to a degenerate corner.
+
+Stage two attacks selection. On Llama-3.1-8B with FEVER, the historical single-inner-holdout selector says shift-aware probe selection helps the locked test environment by 7.4 points. Replace it with true inner four-fold averaging, holding the outer folds identical, and the effect becomes -1.74 versus +1.56 points - the sign depends on how inner evidence was aggregated.
+
+Stage three shows readout choice flipping the sign of a shift-selection effect, and finds that with fully nested stacking, activations add at most 0.9 AUROC points over output-based baselines on an unseen prompt.
+
+The upshot is a reporting standard, not a new technique. The paper proposes a graded claim ladder, so that "the activations contain X" and "the activations contain X and the pipeline establishes it" are not written in the same voice.
+
+That matters because probing is how much of the safety literature argues that a model "knows" something. If the conclusion can be flipped by a readout choice while the hidden states stay identical, then "the model encodes it" and "the model encodes it robustly" are very different claims - and the second should carry the weight.
+
+Source: [arXiv:2612.16903](https://arxiv.org/abs/2612.16903)

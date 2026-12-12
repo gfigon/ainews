@@ -1,0 +1,24 @@
+---
+title: "MI-MMSearch Shows Multimodal Search Agents Degrade as Images Accumulate"
+date: "2026-12-12 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A 339-question benchmark built around one, two and three-image settings finds that state-of-the-art multimodal search agents degrade sharply as image cardinality rises, exposing failures in cross-image grounding, planning and multimodal tool use that single-image benchmarks structurally cannot show."
+image: "/assets/post-images/2026-12-12-mi-mmsearch-multimodal-agentic-search.svg"
+---
+
+Multimodal deep research agents are usually evaluated with one image and a question. The agent retrieves text, reasons over the text, and the image serves as a retrieval cue rather than a component of the reasoning. That setup hides the case where evidence is genuinely distributed - when the answer only exists in the relationship between a first image and a second one, or when two images contain candidate objects that must be visually disambiguated against a description.
+
+MI-MMSearch ([arXiv:2612.17347](https://arxiv.org/abs/2612.17347)) makes that case measurable. The benchmark holds 339 questions spanning one-image, two-image and three-image settings, and each task requires joint reasoning over interconnected visual and textual evidence spread across multiple images and external knowledge sources. The design intent is stated bluntly: to prevent reliance on single-image or text-only shortcuts. Text-centric data generation pipelines fail here for a structural reason - they use images as cues, so they never teach an agent to aggregate evidence across them.
+
+The result is a monotonic drop. Evaluations of state-of-the-art multimodal search agents show significant performance degradation as image cardinality increases, and the failures the authors isolate are cross-image grounding, planning, and multimodal tool use. Each of those is a different capability failing for a different reason: grounding fails when the agent cannot hold two images in one representation, planning fails when it cannot decide which of several retrieved images deserves a follow-up query, and tool use fails when it issues image-search calls that pull back more images than it can actually integrate.
+
+The benchmark also reflects a broader shift in how multimodal research pipelines are built. Synthetic training data for these systems has mostly been generated in text first, with images attached afterwards - which quietly teaches the model that vision is optional. Building the questions around multi-image cardinality inverts that: the visual evidence is load-bearing, and a system that reasons only over the retrieved text is structurally unable to answer.
+
+That is also why the benchmark is built around cardinality rather than around harder single-image questions: the question count stays modest, but the structure of the evidence changes in a way that separates agents that genuinely integrate vision from agents that merely pass an image along.
+
+The angle to keep: the degradation curve is the finding, not the absolute scores. If a multimodal research agent loses accuracy with each additional image, then the single-image numbers in most reports are measuring an easier problem than the one these systems are being built for - and improvements that only help the one-image case will not close the gap that matters in a real research workflow, where evidence accumulates.
+
+Source: [arXiv:2612.17347](https://arxiv.org/abs/2612.17347)

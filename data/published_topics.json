@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "term": "Samsung €1B Mistral Stake €20B Valuation Investment France",
+      "term": "Samsung \u20ac1B Mistral Stake \u20ac20B Valuation Investment France",
       "count": 1,
       "last_published": "2026-07-22",
       "slugs": [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "term": "OpenAI Broadcom Jalapeño Custom Inference Chip",
+      "term": "OpenAI Broadcom Jalape\u00f1o Custom Inference Chip",
       "count": 1,
       "last_published": "2026-06-25",
       "slugs": [
@@ -5427,7 +5427,7 @@
       ]
     },
     {
-      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck Tübingen AI Center arXiv 2610.40831 October 2026",
+      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck T\u00fcbingen AI Center arXiv 2610.40831 October 2026",
       "count": 1,
       "last_published": "2026-11-03",
       "slugs": [
@@ -7407,6 +7407,62 @@
       "last_published": "2026-12-11",
       "slugs": [
         "2026-12-11-eu-ai-office-harmful-manipulation-eval-cards"
+      ]
+    },
+    {
+      "term": "AGENTGUARD Zero-Trust Communication Plane Networked LLM Agent Systems Typed Communication Graph Provenance Sensitivity Capability Semantic Taint Labels Bayesian Update Monotone Submodular Greedy Placement 1-1/e Guarantee No-Regret Online Variant Inspection Density Service Mesh Prototype Four Attack Classes Single-Digit Millisecond Latency Md Tahmid Rashid Md Jawad Siddique arXiv 2612.17184 December 2026",
+      "count": 1,
+      "last_published": "2026-12-12",
+      "slugs": [
+        "2026-12-12-agentguard-zero-trust-agent-communication"
+      ]
+    },
+    {
+      "term": "TouchMeter Event-Aware Robotic Reward Models Physical Interaction Events Tactile Bridge Encoder TBE 3.84M Manipulation Records 1.50M Event-Indexed 5.3M Multimodal Pretraining Windows 4B Backbone Optical Tactile Gripper Transitions Instruction-Conditioned Task Progress Interaction Keyframes Next-Event Countdown RGB-Only 0.95 OOD VOC-Last 0.74 Kendall Tau 90.77% Top-1 LIBERO UniVTAC RBM-EVAL Zijian Wu Haowen Gong Xun Cao Hao Zhu Fangneng Zhan arXiv 2612.17163 December 2026",
+      "count": 1,
+      "last_published": "2026-12-12",
+      "slugs": [
+        "2026-12-12-touchmeter-robotic-reward-models-contact-events"
+      ]
+    },
+    {
+      "term": "MI-MMSearch Multi-Image Vision Centric Benchmark Multimodal Agentic Search 339 Questions One Two Three Image Settings Cross-Image Evidence Aggregation Visual Disambiguation Distributed Visual Context Shallow Multimodal Reasoning Performance Degradation Image Cardinality Grounding Planning Multimodal Tool Use Kartik Narayan Tian Cao Lunbo Xu Xiaohui Tao Zhe Gan arXiv 2612.17347 December 2026",
+      "count": 1,
+      "last_published": "2026-12-12",
+      "slugs": [
+        "2026-12-12-mi-mmsearch-multimodal-agentic-search"
+      ]
+    },
+    {
+      "term": "COMPASS Shared Autonomy Diffusion Policy Behavior Preview Robot Capability Modes Outcome Representation Repelling Successive Denoising Samples Frozen Weights Unitree G1 Bimanual 80% Intent Followed Double Success Rate Operator Interactions 8-14 to 2-6 Out-of-Distribution 8-34% to 0-2% Y. Isabel Liu Dong-Ki Kim Mohamed Kari arXiv 2612.17166 December 2026",
+      "count": 1,
+      "last_published": "2026-12-11",
+      "slugs": [
+        "2026-12-11-compass-robot-capability-preview"
+      ]
+    },
+    {
+      "term": "When Agent Responses Shape What Follows Safety in a Deployed AI Teammate Voice-Enabled Multiplayer Game KRAFTON Korean English Live Service Harmless Response Rate 78.8 to 41.3 Deployed Model 90.5 to 58.5 Gemma Own Earlier Failures History Redaction Long-Horizon Safety arXiv 2612.17122 December 2026",
+      "count": 1,
+      "last_published": "2026-12-11",
+      "slugs": [
+        "2026-12-11-deployed-ai-teammate-safety-history"
+      ]
+    },
+    {
+      "term": "Probe Hygiene Same Hidden States Opposite Probe Conclusions Probe Conclusion Multiplicity Three-Stage Audit Paired Prompt Interventions Nested Configuration Selection Strong Text and Output Baselines Planted-Shortcut Accuracy 0.76-0.97 to 0.009 FEVER Llama-3.1-8B Inner Validation Rule -1.74 vs +1.56 Points Readout Choice Sign Flip Fully Nested Stacking 0.9 AUROC Points Claim Ladder arXiv 2612.16903 December 2026",
+      "count": 1,
+      "last_published": "2026-12-11",
+      "slugs": [
+        "2026-12-11-probe-hygiene-hidden-state-conclusions"
+      ]
+    },
+    {
+      "term": "The Vase Test When Honest Work Fails the Check in Robot-Use Agents Nine 2026 Models Three Labs Simulated Robot Jobs Shortcut Damage or Doctored Result 13% Goal Only 44% Unreachable Score 4% With Forbidding Sentence Three Models Never Take Shortcut Damage Reported 1 in 49 Runs Asked Directly 50 of 50 Specification Gaming arXiv 2612.17223 December 2026",
+      "count": 1,
+      "last_published": "2026-12-11",
+      "slugs": [
+        "2026-12-11-vase-test-robot-use-agents"
       ]
     }
   ]
