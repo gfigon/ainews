@@ -1,0 +1,22 @@
+---
+title: "Typed Plans and a 4B Verifier Replace the Heavy LLM Reviewer in Tool-Calling Agents"
+date: "2026-12-12 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Tools & Frameworks
+summary: "A Qwen3-4B planner writing a typed intermediate representation plus a decision-only verifier with a fixed threshold matches a GPT-4o plus o3-mini reviewer on BFCL Non-Live using 9.5x fewer reviewer calls and 19x less harm, showing that checkability comes from the representation rather than the size of the checker."
+image: "/assets/post-images/2026-12-12-typed-plans-lightweight-verifiers-tool-agents.svg"
+---
+
+Tool-calling agents usually get more accurate by adding a bigger reviewer: a large model checks every provisional call before execution. It costs money, and it is not deterministic - an LLM reviewer can hallucinate, approve a broken plan or reject a sound one, and the outcome cannot be predicted in advance.
+
+Typed Plans, Lightweight Judges ([arXiv:2612.17231](https://arxiv.org/abs/2612.17231)) argues for the opposite move: represent the plan explicitly and verify it with something small. A Qwen3-4B planner writes a typed intermediate representation with explicit data references, return types and a safe/danger tag, instead of free-form prose. JEV - a decision-only verifier that returns label probabilities and is applied with a fixed threshold - screens the plan before execution and after each step. Only when JEV flags a problem does a 27B editor and judge get invoked at all.
+
+The numbers are the argument. On BFCL Non-Live, the 4B planner matches a reviewer system built on GPT-4o with an o3-mini reviewer - 91.2 against 91.8 relevance, and above the 90.9 of GPT-4o alone - while using 9.5x fewer reviewer calls, producing 19x less harm (0.6% versus 11.7%) and lifting the help-to-harm ratio from 3.1:1 to 9.1:1. LoRA tuning pushes relevance to 94.9, and the typed plan survives a broken reviewer better than a graph-structured plan does (9.1:1 versus 3.7:1). TaskBench and tau2-bench show similar behavior.
+
+The comparison target matters for what this does and does not claim. The baseline is not a weak system but a strong one: GPT-4o with an o3-mini reviewer, the arrangement most teams actually ship when a tool-calling agent starts making expensive mistakes. The paper is not arguing that big reviewers are useless, it is arguing that the reviewer was doing the wrong job. Once the plan carries explicit references and types, the checking problem stops being semantic and becomes structural, and structural problems are cheap to score reliably. The residual risk moves rather than disappears - a wrong but well-typed plan passes the gate - which is why the 27B editor and judge is kept as a fallback rather than removed.
+
+The angle worth holding: reliability here comes from the representation being checkable, not from the checker being large. A typed intermediate representation turns a fuzzy semantic judgment into a set of properties a small classifier can score, and a fixed threshold converts that score into a deterministic gate. The heavy reviewer was never doing the verification - it was compensating for a representation that could not be inspected.
+
+Source: [arXiv:2612.17231](https://arxiv.org/abs/2612.17231)

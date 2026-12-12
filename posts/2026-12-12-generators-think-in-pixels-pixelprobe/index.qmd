@@ -1,0 +1,24 @@
+---
+title: "PixelProbe: Today's Image and Video Generators Reason in Words, Not Pixels"
+date: "2026-12-12 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "A diagnostic suite of 1,800 problems posed in paired views shows that image and video generators solve almost nothing visually, that apparent maze-solving is a corridor shortcut, and that the real bottleneck is carrying an answer from written text into the image."
+image: "/assets/post-images/2026-12-12-generators-think-in-pixels-pixelprobe.svg"
+---
+
+Image and video generators are increasingly sold as visual reasoners: hand the model a math problem drawn as a picture and it returns a picture of the answer. The trouble is that nobody can tell whether the reasoning happened in the pixels or in the words, and when the model fails, whether it lacked the answer or merely lacked the ability to draw it.
+
+PixelProbe ([arXiv:2612.17285](https://arxiv.org/abs/2612.17285)) separates those cases with a diagnostic suite of 1,800 problems drawn from ten existing benchmarks - text-only math, visual math, mazes, ARC and Queens - posed in three paired views: solve and draw the answer, draw an answer that is supplied, and answer in the model's own words. That third view is the control that matters, because it measures whether the model can state the answer at all, independently of whether it can render it.
+
+The result is blunt. Grouped by where reasoning can physically happen - in the denoiser, in a vision-language encoder, or in written text - only one model solves both text and visual math, and it does so by reasoning in text and rewriting the task into an instruction that states the answer outright. Every other model, including a unified model with thinking mode switched on, solves almost nothing. Yet those same models draw a given answer most of the time, which is exactly the confusion the probe was built to expose. One model's thinking trace states the correct answer for 28% of numeric problems while the image it produces shows none of them; the one successful model fills 98% of answer boxes with the value its rewritten instruction states.
+
+The maze set produces the most interesting failure. Models solve the mazes whose path follows the outer corridor, and few others - apparent reasoning in pixels that turns out to be a shortcut through layout rather than pathfinding. Handed a complete solution, they still cannot draw ARC grids or Queens boards.
+
+The design choice that makes the result readable is that no view stands alone: answering in words but failing to draw differs from drawing but failing to answer, and a single averaged score would hide the failures the suite exists to name.
+
+The angle worth holding: generators have not learned to reason visually, they have learned to write down an answer and then render it as text. The bottleneck is not perception or planning but the transfer step between words and image. Benchmarks that ask only for the final drawing therefore measure rendering fidelity while calling it reasoning, and report a capability the models do not have.
+
+Source: [arXiv:2612.17285](https://arxiv.org/abs/2612.17285)
