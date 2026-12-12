@@ -1,0 +1,26 @@
+---
+title: "FM-Pochi-32B: An IMO Medal With Every Training Step Published"
+date: "2026-12-12 08:45"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Research & Innovation
+summary: "A 32B model built on Olmo-3.1-32B-Think scores 21/42 on the IMO 2026 problems (28/42 on IMO 2025, silver equivalent) under expert human grading - and unlike most medal claims it was trained, released and graded with weights, data, intermediate checkpoints, reasoning traces and grading records all public, under a verifiable pre-competition cutoff."
+image: "/assets/post-images/2026-12-12-fm-pochi-32b-open-imo-medal.svg"
+---
+
+For most of the past year the loudest claim in AI mathematics has been the least verifiable one: model after model claimed IMO-level performance, and almost none of those claims could be checked by anyone outside the team that made them. FM-Pochi-32B ([arXiv:2612.17241](https://arxiv.org/abs/2612.17241)) is built around a different premise - that a competition result is only as interesting as the audit trail behind it.
+
+The model is a 32B-parameter build on Olmo-3.1-32B-Think, developed by the Fields Model Organization with Simon Frieder, the three winning teams of the AIMO Proof Pilot - the first competition dedicated to fully open-source models solving Olympiad-level problems - and researchers from Japan's National Institute of Informatics. Its stated goal is not a leaderboard entry but a research instrument: a system whose full development history is inspectable, so that the community can finally study how mathematical competence emerges rather than infer it from a score.
+
+The results are concrete. On the six IMO 2026 problems the system scored 21 of 42 points, taking full credit on Problems 1, 4 and 5 and clearing the 16-point bronze threshold, with higher-budget reruns reproducing those full-credit solutions. On IMO 2025 it reached 28 of 42 - a silver equivalent - verified by a human expert grader rather than a self-reported rubric.
+
+Two design choices make the claim auditable. First, a verifiable cutoff: training was completed and the evaluated weights were publicly released before the IMO 2026 examination began, which rules out having trained on the competition problems and solutions released afterwards. Second, full-stack openness: weights, intermediate checkpoints, training data, code, selected proofs, complete reasoning traces, grading records and a containerized inference harness are all published - the strongest checkpoint is step225, with a documented configuration for each budget level.
+
+The training recipe combines supervised fine-tuning, multi-agent on-policy full-vocabulary distillation and a proof-search procedure that generates, verifies, refines and selects candidate solutions. Against an internal transparency audit of reported IMO 2026 results, this work scores 17 of 20 assessment points, while model-developer, Deedy and AutoFyn evaluations of comparable systems score between 1.5 and 12.
+
+The team frames this as the moment claims reported for over a year became fully accessible, including experiment logs and hardware details that are rarely disclosed, and expects it to seed data-attribution and introspection work on reasoning models.
+
+The interesting claim is not that a 32B model can medal. It is that post-mortems are finally possible - on data attribution, on what intermediate checkpoints still know, and on how much of the performance lives in the harness rather than the weights.
+
+Source: [arXiv:2612.17241](https://arxiv.org/abs/2612.17241) - [model](https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26) - [project](https://fieldsmodel.org/fm-pochi-32b)

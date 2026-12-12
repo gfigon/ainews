@@ -1,0 +1,22 @@
+---
+title: "World Models May Be Solving the Arrow of Time With Codec Artifacts"
+date: "2026-12-12 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Tools & Frameworks
+summary: "Video codecs leave temporally asymmetric traces - 99.2% of encoded clips carry more I-frames in their first half - and those traces survive inside embeddings: probes on COCOCHAOS score 98% on forward-encoded videos against 2% on backward-encoded ones with identical content, while lossless Arrow-of-Time accuracy on V-JEPA 2 and Qwen3-VL falls to 58% and 57%."
+image: "/assets/post-images/2026-12-12-arrow-of-time-codec-artifacts.svg"
+---
+
+Telling whether a video plays forward or backward - the Arrow of Time (AoT) - has become the cheap sanity check for world models. If an encoder can tell which way time runs in a melting ice cube or a shattering cup, it presumably understands physical dynamics. The catch is that almost every test video is stored compressed, and video codecs treat time asymmetrically: I-frames hold complete images while P- and B-frames store only differences, so quality drifts systematically along the timeline.
+
+A team from Jagiellonian University, the University of Copenhagen and Ardigen SA has measured how much of that asymmetry leaks into model internals ([arXiv:2612.17284](https://arxiv.org/abs/2612.17284)). Encoding Xiph.org's lossless clips with H.264, H.265 and VP9, they found 99.2% of videos carry more I-frames in the first half than the second, 93.1% contain more encoded bytes there, and 72.6% show a stronger 4-pixel block-edge pattern at the start. The skew shows up as three separate artifacts - blockiness, blur and loss of fine detail - and it is visible in pixels, in common datasets (SSv2: 71.3%), and inside embeddings: ridge probes on V-JEPA 2.1, V-JEPA 2 and MAE features order same-frame versions by blur with 69.1%, 68.6% and 69.2% accuracy against a 50% baseline.
+
+Two benchmarks make the shortcut measurable. COCOCHAOS holds only semantically neutral motion, so any directional preference must come from the codec. AoT Codec-Free (AoT-CF) strips inter-frame compression while keeping genuinely irreversible dynamics. The numbers are stark: a pixel-space H.264 probe on COCOCHAOS gets 98% of forward-encoded clips right and 2% of backward-encoded ones, with content held fixed. On AoT-CF, lossless accuracy drops to 58% for V-JEPA 2 features and 57% for Qwen3-VL. The same pattern holds for a 13.7M-parameter attention probe on V-JEPA 2: 92% on AoT-PPB when re-encoded forward, 18% backward, and 54% lossless versus 97% with codec cues present.
+
+Violation of Expectation evaluations behave the same way: on V-JEPA 2 the surprise signal flips when an identical sequence is re-encoded backwards, and accuracy drifts toward chance once codec cues are removed.
+
+The durable point is that this is a measurement problem, not one model's bug. A 2018 study found a single model ignoring codec information and concluded the shortcut was harmless; the new work shows the cue survives across many encoders and protocols, including intermediate layers and attention probes. Video models are not the only possible victims - any benchmark whose encoding pipeline differs between train and test can leak a nuisance variable into the score.
+
+Source: [arXiv:2612.17284](https://arxiv.org/abs/2612.17284) - [code](https://github.com/gmum/aot-cheat)
