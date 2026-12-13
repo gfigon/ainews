@@ -1,0 +1,26 @@
+---
+title: "Robot Dynamics Models Learn From Logs That Are Mostly Wrong"
+date: "2026-12-13 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "A dynamics model fit to logs where most data is wrong does not fail loudly - it makes a sampling planner confidently unsafe, so FACT anchors curation to one short trusted trajectory from the actual robot, drops every log whose gradients disagree with it, and takes a quadrotor crash rate from 99% down to 3.1%."
+image: "/assets/post-images/2026-12-13-fact-faulty-log-curation-mppi.svg"
+---
+
+The standard recipe for model-based robot control is simple: record what the robot did, fit a dynamics model to those logs, then let a sampling planner such as MPPI query it thousands of times for a safe trajectory. Every step assumes the logs are mostly correct. FACT ([arXiv:2612.17272](https://arxiv.org/abs/2612.17272)) shows what happens when that assumption breaks.
+
+A dynamics model trained on consistently wrong logs does not produce a vague planner. It produces a confidently unsafe one. And once faulty logs form a majority, the logs alone cannot identify which group matches the deployed robot - the data is self-consistent and wrong at once. In a quadrotor simulation built from real NeuroBEM logs, with 67% of the descent data faulty, the planner crashed 99% of the time.
+
+The fix brings in one piece of information the logs cannot supply. FACT - Failure-Anchored Curation of Training logs - takes a short trusted trajectory from that same robot, usually a failure, as an attribution target. Each candidate log is scored by how well its mean gradient aligns with that reference; every log whose score opposes it is removed and the model is retrained. Nothing needs tuning: there is no removal count to pick.
+
+The numbers make the point sharply. One crash dive used as the anchor takes the crash rate from 99% to 3.1%. Adding that crash as extra data leaves 71% to 95% crashes, and robust loss functions leave 97% to 98% - classical remedies for noisy data fail here, because the problem is not noise but a coherent minority-plus-majority split. A gradient-free variant matches the crash rate, but the gradient-based version adds 9.3 points of safe completion on a look-alike fault.
+
+The adversarial follow-up is where the method earns its keep. Over 3,240 simulated dives with a thrust-gain fault, the planner's obstacle penalty was varied from half to sixteen times the default with corrected models frozen. Learning to reweight that penalty completes more dives safely, yet its crash rate stays at 7.2% to 11.1%. FACT stays at 1.4% to 1.9% - safety against completion, at lower correction cost.
+
+The limits are explicit. On real Crazyflie logs with a battery fault, curation alone fails and three crashes help mainly as data, not as an anchor. On a car whose model cannot represent ice, curation degenerates into a regime filter. All closed-loop tests are simulated.
+
+The transferable idea: data curation is a reference problem, not a filtering heuristic. You need one trustworthy signal from the target system, and everything else is judged against it - much cheaper than clean data. A deliberately crashed robot can be worth more than ten thousand healthy logs.
+
+Source: [arXiv:2612.17272](https://arxiv.org/abs/2612.17272)

@@ -1,0 +1,24 @@
+---
+title: "MoE Inference Gets a Third Layout"
+date: "2026-12-13 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Serving a mixture-of-experts model means choosing between tensor parallelism for small batches and expert parallelism for large ones - DualCol TP splits both the up- and down-projections along their output dimension, keeping the full contraction width for the GEMMs, making the layout load-balanced by construction, and running the MoE layer up to 2.0x faster than classic TP under FP4 decode."
+image: "/assets/post-images/2026-12-13-dualcol-tensor-parallelism-moe-inference.svg"
+---
+
+Mixture-of-experts layers account for a large share of inference latency in modern language models, and they are spread across several GPUs, so every serving stack must make a structural choice about how to shard them. The industry answer so far has been a single dial. Tensor parallelism shards the weight matrices and is efficient for small batches; expert parallelism sends each token to the GPU holding its expert and scales to larger batches. Each buys one thing and gives up another - GEMM efficiency, load balance, communication overlap - and batch size picks the winner.
+
+DualCol TP ([arXiv:2612.16928](https://arxiv.org/abs/2612.16928)) argues that the dial itself is the problem. Its layout partitions both the up-projection and the down-projection of the expert MLP along their output, column dimension. The consequence is that the full contraction dimension of both projections is preserved, so the matrix multiplications stay wide and efficient instead of being sliced into skinny GEMMs that waste the tensor cores. Communication lands where it can overlap with computation, and because the work is split by output columns rather than by which expert a token routed to, the layout is load-balanced by construction - no hot expert can become a straggler.
+
+The measured gains are substantial in the regime that matters. Under the HY4 inference configuration with FP4 weights and activations, DualCol TP runs the MoE layer up to 1.4x faster than a reference expert-parallel implementation and up to 2.0x faster than classic tensor parallelism during decode, and that turns into up to 1.11x higher end-to-end decode throughput against the expert-parallel baseline.
+
+The interesting part is not the multiplier but what it says about the design space. Once you stop treating "shard the experts" and "shard the GEMM" as the same decision, you can satisfy both constraints at once: expert-level load balance from the column split, matrix-level efficiency from keeping the contraction wide, and a communication schedule that has somewhere to hide. That reframes the usual expert-parallel-versus-tensor-parallel trade-off as a choice about which axis to shard along, rather than a bet on the batch size you happen to serve.
+
+Two caveats deserve stating. The numbers come from a single inference configuration with four-bit weights and activations, which is the regime where weight movement and GEMM shape dominate; at higher precision the balance can shift. And the gains are decode-focused, where MoE latency dominates; prefill behaves differently, since a large batch there tends to favor expert parallelism anyway.
+
+Either way, the deployment story is now a three-way choice, and the middle option needs no batch-size-specific tuning to stay in the fast lane.
+
+Source: [arXiv:2612.16928](https://arxiv.org/abs/2612.16928)
