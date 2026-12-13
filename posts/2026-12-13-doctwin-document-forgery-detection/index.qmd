@@ -1,0 +1,22 @@
+---
+title: "Document Forgery Detection Collapses When Forgers Edit Instead of Regenerate"
+date: "2026-12-13 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Because generative forgery now means rewriting a single field in a page's own font while every other pixel stays untouched, DocTwin releases 32k paired forged/genuine document samples so detectors and MLLMs can be compared on identical edits - and finds vision detectors near chance, with the best MLLM flagging one genuine page in three."
+image: "/assets/post-images/2026-12-13-doctwin-document-forgery-detection.svg"
+---
+
+Generative AI turned document forgery from a craft into a commodity. Rewriting an amount, a date or a name in the page's own font leaves every other pixel untouched - no regenerated texture, no warped background, no global restyling for a forensic model to notice. Measuring forensics in that regime, the paper argues, requires twins: a forged page that differs from a genuine page only by the edits.
+
+DocTwin ([arXiv:2612.17277](https://arxiv.org/abs/2612.17277)) is that dataset, and the evaluation harness built around it: 32,000 training, 3,700 validation and 7,600 test samples spanning six public corpora of receipts, invoices, multilingual forms and technical documents. Attack scope runs from a single spliced field through coupled, semantically consistent edits to a fully regenerated page. The harness asks one question - was this page altered, and if so which field - so vision detectors, general MLLMs and forensics-tuned MLLMs can be scored head to head on identical items rather than on different datasets.
+
+The results are close to a null finding. Across twelve zero-shot models, generative document forgery is unsolved: vision detectors sit near chance at the page level, and the strongest MLLM flags one genuine page in three - a false-alarm rate most deployments could not ship. Training on DocTwin changes the picture in both families. A compact vision detector reaches 0.87 AUC against 0.77 for the best zero-shot model, Claude Opus 5, at a fifth of its false-alarm rate (6% versus 33%). Fine-tuning on the same pages lifts Qwen3-VL-8B from 41% to 75% localization accuracy, above every zero-shot MLLM.
+
+The paired design also changes what "localization" means. Because each genuine-forged pair differs by exactly the edited fields, a detector cannot score well by noticing a global style mismatch - the only signal available is the edit itself. That is why the harness asks about the field as well as the page, and why localization accuracy, not just AUC, is the metric that separates a forensic tool from a vibe check.
+
+The transfer result is the one to remember. At equal dataset size, a detector trained on DocTwin transfers to AIForge-Doc, an outside dataset forged with two unseen generators, while a detector trained on AIForge-Doc's own split sits at chance on DocTwin. Paired, factorized data does not just add volume - it teaches the invariance that generalizes. The angle worth holding: detecting local edits needs supervision structured around locality, and the gap between what forgery now looks like and what detectors were trained on is a supply-chain problem, not a modelling one.
+
+Source: [arXiv:2612.17277](https://arxiv.org/abs/2612.17277)

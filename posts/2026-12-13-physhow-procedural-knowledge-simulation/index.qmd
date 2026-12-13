@@ -1,0 +1,24 @@
+---
+title: "PhysHow Turns How-To Guides Into Robot Training Grounds the Agent Must Prove"
+date: "2026-12-13 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Coding agents are strong because software tasks have fail-to-pass tests, but physical procedures have no equivalent - so PhysHow has agents compile written how-to guides into simulation environments, verify them with a physical fail-to-pass criterion, and emit a 500-environment studio where frontier agentic policies still top out at 28.9% success."
+image: "/assets/post-images/2026-12-13-physhow-procedural-knowledge-simulation.svg"
+---
+
+Coding agents improve fast because every software task comes with a referee: write the code, run the tests. Physical procedures have no referee. Over 200,000 online guides tell you to "rinse the test tube," yet none of them say that water only enters beneath the running spout, or that a filled tube spills when tilted. Those are exactly the details a robot can only learn by trying - and it cannot try without an environment someone had to build.
+
+PhysHow ([arXiv:2612.17324](https://arxiv.org/abs/2612.17324)) proposes that an agent build that environment itself. From a written guide, a coding agent writes the scene, the subgoals with their safety constraints, and the physical interaction rules, then revises them based on simulation diagnostics until the environment passes a physical fail-to-pass check. The result is PhysHow-Studio, a collection of 500 environments, at over 90% physical validity.
+
+The check is the clever part, because it removes the human from the loop. The goal must remain unmet when the robot stands still - that rules out environments where success is free - and a closed-loop expert policy must reach it in every sampled scene, which rules out environments that are impossible. Together those two conditions let a pipeline certify a simulation as physically coherent without anyone inspecting it by hand.
+
+The results are where the story gets uncomfortable. Frontier agentic policies score at most 28.9% success on the evaluation set, which says more about the diversity of physical tasks than about agent quality. Practice inside PhysHow-Studio lifts average success across two models on unseen tasks from 25.0% to 37.5%. Expert demonstrations push a pi-0.5 policy from 0% to 14.5% with no human teleoperation at all.
+
+The harness itself is agentic, which is what makes the loop close. The agent is not just writing a scene description - it is debugging it. Simulation diagnostics tell it which interaction rules failed to produce the expected state transition, and it revises the rules rather than the goal, so the goal itself stays honest. Subgoals carry safety constraints, so a guide that says "tilt the tube" does not become an environment where the agent is rewarded for smashing it.
+
+And it survives contact with hardware. On tube insertion, two agentic models each succeeded in all five real-world trials, against three of five for a human-guided baseline, while cutting mean trial duration by more than half. The angle worth holding: the bottleneck in robot learning has quietly moved from data collection to environment construction, and the same agents that write software are now good enough to write the simulators that teach robots.
+
+Source: [arXiv:2612.17324](https://arxiv.org/abs/2612.17324)

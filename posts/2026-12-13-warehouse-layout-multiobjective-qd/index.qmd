@@ -1,0 +1,24 @@
+---
+title: "Warehouse Robot Layouts Are a Two-Objective Problem, Not a Throughput Problem"
+date: "2026-12-13 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Agents & Automation
+summary: "State-of-the-art automated warehouse layout optimization fixes storage capacity and maximizes throughput, even though every extra shelf is also an obstacle to the robot fleet - MO-DSAGE turns single-objective quality diversity into a multi-objective Pareto search over throughput and capacity, and beats MO-CMA-MAE by 32.3 to 49.1% hypervolume while enforcing biconnectivity."
+image: "/assets/post-images/2026-12-13-warehouse-layout-multiobjective-qd.svg"
+---
+
+Automated warehouses now run on hundreds to thousands of robots, and a quiet assumption runs through most of the layout-optimization literature: fix the storage capacity, then maximize throughput by moving the shelves around. The assumption is wrong on the ground, because capacity is itself a cost driver - a smaller warehouse occupies more land - and because every additional shelf is an obstacle for the fleet.
+
+The trade-off cuts both ways. More shelving means more storage in less land, but a denser obstacle field complicates multi-robot coordination and can cut throughput through congestion. So this is genuinely a multi-objective problem: search for a Pareto front over throughput and capacity rather than a single best layout.
+
+MO-DSAGE ([arXiv:2612.17322](https://arxiv.org/abs/2612.17322)) generalizes the current single-objective state of the art, which is built on Quality Diversity algorithms, to the multi-objective case. The baseline methods it extends assume small storage capacity, using around 20% of warehouse space for shelves, while real Amazon- and Symbotic-inspired facilities run 45-50%. The optimized front significantly outperforms vanilla multi-objective optimization across task distributions, coordination algorithms and layout sizes.
+
+What makes this a quality-diversity problem rather than a plain multi-objective one is that layouts are not scalars - two with identical throughput and shelf count can be completely different places to drive a robot through. A diversity measure keeps the archive from collapsing onto one shelf arrangement; the paper uses layout entropy with 50 equal-width bins, keeping 50 candidates per cell. The method adds a surrogate model over the expensive multi-robot simulation, plus a global hypervolume-improvement step, and those pull the gap above the baselines.
+
+The setup is heavy. Layouts of 36 by 33 cells with shelf counts constrained to 200-672, throughput averaged over five simulations of 1,000 timesteps per layout, robot count set as a fixed ratio of traversable space, because the throughput sweet spot shifts with shelf density. Four baselines: MO-CMA-MAE without surrogate modeling, CMA-MOA without diversity measures, single-objective QD at seven fixed shelf counts, and greedily tiled layouts repaired by the same MILP solver. The headline is the hypervolume gap of 32.3 to 49.1% over the baselines across PIBT and RHCR coordination, and it holds when layouts are scaled to 69 by 69 and 101 by 102 without re-optimizing.
+
+One component deserves attention beyond the Pareto search: a MILP solver enforcing biconnectivity on the optimized layout, which measurably helps the downstream coordination algorithm move robots instead of trapping them in dead ends. Biconnectivity is trivial to state and expensive to discover by search, so encoding it as a constraint is likely the more transferable idea - and the fact that fixed-capacity assumptions still dominate the field says the gap between benchmarks and real facilities is wide.
+
+Source: [arXiv:2612.17322](https://arxiv.org/abs/2612.17322)

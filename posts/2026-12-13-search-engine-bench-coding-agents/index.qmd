@@ -1,0 +1,22 @@
+---
+title: "Coding Agents Can Build Search Pipelines, but They Cannot Tune Them for Latency"
+date: "2026-12-13 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Search-Engine Bench runs 47 containerized search-building tasks and finds 14 agent configurations stuck below 53% - agents write working retrievers but lose points on quality floors, latency budgets and validation discipline."
+image: "/assets/post-images/2026-12-13-search-engine-bench-coding-agents.svg"
+---
+
+Coding agents are good at writing retrieval code. Whether they can build a search engine a production team would keep is a different question, and the answer hinges less on software skill than on respecting constraints. Search-Engine Bench ([arXiv:2612.16984](https://arxiv.org/abs/2612.16984)) is the first benchmark aimed at exactly that: 47 containerized tasks spanning the modern search stack, from retrieval pipelines and backbone model training to retrieval-augmented generation, each split into interactive development on a small public validation set and isolated scoring on private held-out queries.
+
+The gap is wide. Across 14 configurations - six proprietary models paired with Claude Code or Codex, eight open-weight models - Claude Fable 5.2 with Claude Code leads at 52.7% Score@1 and is the only configuration above 50. Claude Opus 5.5 reaches 48.4, GPT-6.1 Sol 46.4, GPT-6 Astra 45.9. Every open-weight model stays below 30, led by DeepSeek V4.1 Flash 1017 at 27.6. The cost spread is wider still: the leader spends about 1,154 dollars across the suite, while GPT-6 Luna buys 13.1% for 14 dollars.
+
+The interesting part is the trajectory analysis, which sorts failures into four recurring bottlenecks. Agents default to fixed top-k output because that is what their training data suggested, not because the task wanted it: on layout-page-search, where a compact evidence set is scored by F1 and a single page suffices for 299 of 515 held-out questions, DeepSeek V4.1 Flash returned ten pages on almost every query and scored 10% precision - rescoring its own rankings with the top page alone would have lifted mean evidence-set F1 from 0.243 to 0.578. Agents also treat limits as decoration: Kimi K3 retrieved all ten ground-truth neighbors on every held-out query in filtered-ann-retrieval and scored zero on all 30, because every query blew the 15 ms latency limit.
+
+The validation failures are the most damning. Six submissions matched all eight public questions of biomedical-graph-retrieval exactly, then collapsed on 20 held-out queries with novel relation combinations: GPT-6.1 Sol scored 13 matches, Step 5 Preview zero, having built a parser around six fixed templates and returned empty sets on 17 queries. Where validation was used properly, it paid: Kimi K3.1 Pro noticed that further training improved median rank while losing the only top-1 hit, compared checkpoints on a separate split, reverted, and earned 16 points on held-out data.
+
+The angle worth holding: agents are not failing at coding search engines, they are failing at engineering them. Every lost point comes from ignoring a stated constraint - a latency budget, a quality floor, a metric that is not the one being optimized - and from treating a three-query validation split as proof of correctness.
+
+Source: [arXiv:2612.16984](https://arxiv.org/abs/2612.16984)

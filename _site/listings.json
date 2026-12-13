@@ -2,6 +2,11 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-13-search-engine-bench-coding-agents/index.html",
+      "/posts/2026-12-13-pipetempo-async-pipeline-parallel-training/index.html",
+      "/posts/2026-12-13-warehouse-layout-multiobjective-qd/index.html",
+      "/posts/2026-12-13-physhow-procedural-knowledge-simulation/index.html",
+      "/posts/2026-12-13-doctwin-document-forgery-detection/index.html",
       "/posts/2026-12-12-typed-plans-lightweight-verifiers-tool-agents/index.html",
       "/posts/2026-12-12-generators-think-in-pixels-pixelprobe/index.html",
       "/posts/2026-12-12-fm-pochi-32b-open-imo-medal/index.html",
