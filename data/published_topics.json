@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "term": "Samsung \u20ac1B Mistral Stake \u20ac20B Valuation Investment France",
+      "term": "Samsung €1B Mistral Stake €20B Valuation Investment France",
       "count": 1,
       "last_published": "2026-07-22",
       "slugs": [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "term": "OpenAI Broadcom Jalape\u00f1o Custom Inference Chip",
+      "term": "OpenAI Broadcom Jalapeño Custom Inference Chip",
       "count": 1,
       "last_published": "2026-06-25",
       "slugs": [
@@ -5427,7 +5427,7 @@
       ]
     },
     {
-      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck T\u00fcbingen AI Center arXiv 2610.40831 October 2026",
+      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck Tübingen AI Center arXiv 2610.40831 October 2026",
       "count": 1,
       "last_published": "2026-11-03",
       "slugs": [
@@ -7495,6 +7495,62 @@
       "last_published": "2026-12-12",
       "slugs": [
         "2026-12-12-typed-plans-lightweight-verifiers-tool-agents"
+      ]
+    },
+    {
+      "term": "Search-Engine Bench Coding Agents Build Search Engines 47 Containerized Tasks Retrieval Pipelines Backbone Training RAG Public Validation Private Held-Out Queries 14 Configurations Six Proprietary Eight Open-Weight Claude Fable 5.2 Claude Code 52.7 Score@1 Only Above 50 Claude Opus 5.5 48.4 GPT-6.1 Sol 46.4 GPT-6 Astra 45.9 DeepSeek V4.1 Flash 1017 27.6 Open-Weight All Below 30 Four Bottlenecks Top-K Defaults F1 0.243 0.578 15 ms Median Latency Zero Score Quality Floor nDCG@10 0.8876 0.89 Public 8 of 8 Held-Out 13 Matches Step 5 Preview 0 arXiv 2612.16984 December 2026",
+      "count": 1,
+      "last_published": "2026-12-13",
+      "slugs": [
+        "2026-12-13-search-engine-bench-coding-agents"
+      ]
+    },
+    {
+      "term": "PipeTempo Stagewise Accumulation Asynchronous Pipeline-Parallel Training Stale Gradients Local Delay Accumulation Interval Later Stages Smaller Batches More Updates PipeDream-2BW PipeDream Error Feedback Weight Prediction SmolLM2 135M 360M FineWeb-Edu Chinchilla Budget Muon Pipeline Depth 8 16 Staleness One Update Two Weight Versions Lower Validation Loss From 4x Optimal Synchronous Batch 18.7x Speedup Time Per Sequence 42% 26% Bubble Zero Bubble ZB1P Within 2% 1.06-1.49x Faster 1.02-1.32x Mu-Kurdyka-Lojasiewicz O(epsilon^-3) arXiv 2612.17260 December 2026",
+      "count": 1,
+      "last_published": "2026-12-13",
+      "slugs": [
+        "2026-12-13-pipetempo-async-pipeline-parallel-training"
+      ]
+    },
+    {
+      "term": "DocTwin Paired Factorized Dataset Generative Document Forgery Detection 32000 Training 3700 Validation 7600 Test Six Corpora Receipts Invoices Multilingual Forms Technical Documents Single Spliced Field Coupled Edits Fully Regenerated Page 32k Paired Vision Detectors Near Chance Best MLLM Claude Opus 5 33% False Alarms Compact Vision Detector 0.87 AUC vs 0.77 Zero-Shot Qwen3-VL-8B Fine-Tune 41% to 75% Localization AIForge-Doc Transfer arXiv 2612.17277 December 2026",
+      "count": 1,
+      "last_published": "2026-12-13",
+      "slugs": [
+        "2026-12-13-doctwin-document-forgery-detection"
+      ]
+    },
+    {
+      "term": "PhysHow Grounding Procedural Knowledge into Physical Experience Agent-Built Simulation PhysHow-Studio 500 Environments 90% Physical Validity Fail-To-Pass Physical Check Goal Unmet When Robot Stands Still Closed-Loop Expert Policy Reaches Goal Frontier Agentic Policies 28.9% Success Practice 25.0% to 37.5% Unseen Tasks Expert Demonstrations pi-0.5 0% to 14.5% No Teleoperation 200000 How-To Guides arXiv 2612.17324 December 2026",
+      "count": 1,
+      "last_published": "2026-12-13",
+      "slugs": [
+        "2026-12-13-physhow-procedural-knowledge-simulation"
+      ]
+    },
+    {
+      "term": "MO-DSAGE Multi-Objective Layout Optimization Multi-Robot Coordination Automated Warehouse Pareto Front Throughput and Storage Capacity Quality Diversity Extension Single-Objective SOTA Shelves 20% Baseline 45-50% Real Facilities Layout Entropy 50 Equal-Width Bins 50 Candidates Per Cell Surrogate Model Multi-Robot Simulation Global Hypervolume-Improvement Step arXiv 2612.17322 December 2026",
+      "count": 1,
+      "last_published": "2026-12-13",
+      "slugs": [
+        "2026-12-13-warehouse-layout-multiobjective-qd"
+      ]
+    },
+    {
+      "term": "FACT Failure-Anchored Curation of Training Logs Wrong Majority Model-Based Dynamics MPPI Gradient Alignment Anchor Single Crash Dive Crash Rate 99% to 3.1% Robust Fitting 97% 98% Look-Alike Fault 9.3 Points Safe Completion 3240 Simulated Dives Thrust-Gain Fault Obstacle Penalty 0.5x to 16x 7.2% 11.1% vs 1.4% 1.9% Crazyflie Battery Fault Regime Filter arXiv 2612.17272 December 2026",
+      "count": 1,
+      "last_published": "2026-12-13",
+      "slugs": [
+        "2026-12-13-fact-faulty-log-curation-mppi"
+      ]
+    },
+    {
+      "term": "DualCol TP Dual-Column Tensor Parallelism Mixture-of-Experts Inference Up and Down Projection Output Column Dimension Full Contraction GEMM Efficiency Communication Overlap Load Balanced HY4 FP4 Weights Activations MoE Layer 1.4x Faster Than Expert Parallel 2.0x Than Classic Tensor Parallel 1.11x End-to-End Decode Throughput arXiv 2612.16928 December 2026",
+      "count": 1,
+      "last_published": "2026-12-13",
+      "slugs": [
+        "2026-12-13-dualcol-tensor-parallelism-moe-inference"
       ]
     }
   ]
