@@ -1,0 +1,26 @@
+---
+title: "51.9% Netlist Jaccard Is Not Engineering"
+date: "2026-12-14 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "SCHetch turns PCB schematic reconstruction into a verifiable benchmark - 2,171 real hardware designs, 13 vision-language models, and a netlist Jaccard score - and the best model, GPT-6-Astra, reproduces only 51.9% of circuit connectivity, showing that VLM competence on engineering artifacts breaks down long before it looks like fluency."
+image: "/assets/post-images/2026-12-14-schetch-vlm-pcb-schematic-benchmark.svg"
+---
+
+Most vision-language benchmarks reward the model that produces a plausible-looking answer. SCHetch does not. It asks whether a model can rebuild a printed circuit board schematic from a photograph, and grades the result by whether the electrical design is actually correct.
+
+The benchmark, introduced in [arXiv:2612.19037](https://arxiv.org/abs/2612.19037), contains 2,171 samples drawn from real hardware designs. Each task is end-to-end: the model must recognize hundreds of visual elements - circuit symbols, net labels, wiring connections - reason about how those elements relate to one another, and then emit structured Python code that produces a native KiCad schematic file.
+
+Thirteen representative VLMs are evaluated along four axes: symbol retrieval, electrical rule compliance, layout overlap, and netlist accuracy. The headline is that the strongest model tested, GPT-6-Astra, reaches a mean netlist Jaccard of just 51.9% in retrieval-mode reconstruction. Slightly better than half of the connectivity is right. The failures are spread across the pipeline rather than concentrated in one step, meaning the bottleneck is composition - perception of symbols, relational reasoning about nets, and code generation have to all work together, and they do not.
+
+That is the genuinely useful finding. Fluency in this setting is not evidence of capability, and it is also not evidence of its absence - the numbers are what separate the two. The authors describe SCHetch as a challenging end-to-end test of VLM composition, and the 51.9% figure is a ceiling number rather than a typical one.
+
+The four-axis breakdown matters here. Symbol retrieval is the easy half - it is largely a lookup problem, and models do reasonably at it. Electrical rule compliance and layout overlap sit in the middle. Netlist accuracy is where the score collapses, because it is the axis that requires the retrieved symbols to be wired together consistently, and wiring is exactly what a language model smooths over rather than tracks. A model can produce a clean, readable schematic that connects the right parts incorrectly, which is why a single holistic score would have hidden the failure.
+
+Two caveats are worth stating. First, the domain is narrow: board schematics are structured artifacts with regular conventions, so results do not generalize to the messier visual engineering tasks where human drafts are ambiguous. Second, the benchmark measures reconstruction from images, not schematic-to-schematic translation, which is arguably the more common real workflow.
+
+Still, the framing is the durable contribution. A benchmark that can be verified programmatically - connectivity, not vibes - turns an open-ended demo into an engineering measurement, and it sets a baseline that any future model has to beat on structure rather than on style.
+
+Source: [arXiv:2612.19037](https://arxiv.org/abs/2612.19037)

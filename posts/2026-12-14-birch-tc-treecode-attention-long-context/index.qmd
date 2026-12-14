@@ -1,0 +1,26 @@
+---
+title: "Stop Evicting Tokens, Approximate Them"
+date: "2026-12-14 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "Long-context decoding is memory-bandwidth bound, and sparse KV methods pay for it with fidelity - BIRCH-TC keeps a Barnes-Hut style treecode of the KV cache on the GPU and approximates distant tokens with multipole expansions instead of discarding them, reaching 98% of GDDR7 bandwidth and 7.4x over cuDNN SDPA at 256k context."
+image: "/assets/post-images/2026-12-14-birch-tc-treecode-attention-long-context.svg"
+---
+
+Long-context inference has a ceiling, and it is not the compute. Every generated token has to stream the whole KV cache out of GPU memory, and because grouped-query attention shares a handful of query heads across many key-value heads, the arithmetic intensity of that streaming step sits at the GQA ratio - 4 or 7 - far below the ridge point where the math units saturate. Decoding is memory-bandwidth bound, full stop.
+
+The standard workaround is to throw keys away. Sparse KV methods select a subset of tokens to keep, which works when relevance is concentrated and degrades when it is not: below roughly 15-20% retention budgets, perplexity and fidelity fall off on diffuse or long-range contexts.
+
+Treecode Attention ([arXiv:2612.18616](https://arxiv.org/abs/2612.18616)) attacks the same problem from the opposite direction. Inspired by Barnes-Hut treecodes and N-body multipole expansions, BIRCH-TC never evicts. It keeps a treecode of the KV cache and replaces each distant key with an approximation of its field, using a query-adaptive four-tier evaluation: exact sinks and recent tokens, exact critical-leaf particle-to-particle interaction, a rank-r spectral quadrupole far-field correction derived through Stein's identity, and a plain monopole on clusters that contribute negligibly. It is training-free and entirely GPU-resident.
+
+The engineering is as much of the paper as the math. The authors co-designed a zero-padding CSR-packed structure-of-arrays layout with five CUDA-Graph-safe fused Triton kernels - 64-wide Tensor Core tiles, no host synchronization - plus a multiblock BIRCH builder and flusher that runs at 2.53 microseconds per token using matrix-free Cholesky-QR subspace iteration.
+
+The hardware numbers are what make it interesting. On an RTX 5090 the kernel reaches 1,760 GB/s, which is 98.2% of GDDR7 peak, and runs 7.37x faster than cuDNN SDPA at 256k context; on an untuned H100 NVL the speedup is 1.93x to 2.00x.
+
+Fidelity holds up better than the speedup does. Across Qwen2.5-7B and Llama-3.1-8B, BIRCH-TC delivers a 1.45x end-to-end speedup with 3/3 needle retrieval at 8.4-8.6% of KV bytes (11.6x-11.9x compression, with only 0.5% of tokens needing exact evaluation). Against hard pruning on RULER, KL divergence falls 14x-25.6x; against Quest it is 5.5x-33x lower; and on 128k prose the perplexity gap stays flat - 12.468 versus 12.491 exact - at 10.2% of bytes.
+
+Caveats: the headline bandwidth figure is a consumer card, the models are 7-8B, and building the treecode is a real per-token cost that the paper only partly amortizes. The claim that matters is narrower and durable: for long-context decoding, approximation can beat eviction.
+
+Source: [arXiv:2612.18616](https://arxiv.org/abs/2612.18616)
