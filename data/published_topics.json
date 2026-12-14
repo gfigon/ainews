@@ -7592,6 +7592,22 @@
       "slugs": [
         "2026-12-14-schetch-vlm-pcb-schematic-benchmark"
       ]
+    },
+    {
+      "term": "Qwen-Image-2.1 Unified Text-to-Image Generation and Image Editing Foundation Model RGB RGBA Latent-Aligned VAE Decoupled RGB-RGBA Post-Training Raster-Centric Reinforcement Learning Transparency-Aware Continual Training On-Policy Distillation Hybrid-Granularity Causal Attention Chunk-Level Image Token Mask Static Prefix KV Cache Reuse 7B Parameters 32 Single-Stream DiT Layers 6.70x End-to-End Speedup 1024x1024 Eight Reference Images Up to 10 Reference Images First Among Open-Source Models in LMArena qwen-research License Diffusers QwenImage21Pipeline arXiv 2612.18943 December 2026",
+      "count": 1,
+      "last_published": "2026-12-14",
+      "slugs": [
+        "2026-12-14-qwen-image-21-open-image-model"
+      ]
+    },
+    {
+      "term": "SCAR The Scar of RL Membership Inference Attack for Reasoning Models RL Prompt Exposure Signatures Self-Sharpening Collapse Answer Saturation Rollout-Sharpening Label-Free Multi-Axis Aggregation Eleven Unsupervised Aggregation Rules Mean ROC-AUC 0.764 versus 0.673 Strongest Individual Baseline Mahrooghi Abbe Bosselut arXiv 2612.18954 December 2026",
+      "count": 1,
+      "last_published": "2026-12-14",
+      "slugs": [
+        "2026-12-14-scar-rl-membership-inference"
+      ]
     }
   ]
 }
