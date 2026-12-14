@@ -1,0 +1,26 @@
+---
+title: "Vision-Language Models See the Image Once"
+date: "2026-12-14 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Research & Innovation
+summary: "Blinding a vision-language model's access to the image during generation changes 34% of its answers, but most of those changes are noise - pooled over ten models, 87% of the image's accuracy gain is already secured during prompt encoding, which means the image's keys and values can be evicted right after the prompt."
+image: "/assets/post-images/2026-12-14-vlm-grounding-frozen-at-prompt.svg"
+---
+
+Vision-language models keep attending to image tokens while they generate, and a whole subfield of efficiency work prunes, amplifies, or rewires that generation-time attention. But before optimizing it, it is worth asking what that attention actually contributes. A new analysis ([arXiv:2612.18988](https://arxiv.org/abs/2612.18988)) suggests the answer is: very little.
+
+The method is a controlled ablation. Take a model that has already read the prompt, then cut its access to the image keys and values during generation and see what happens to the answer. On option-based visual question answering, roughly 34% of answers change - and the changes that alter correctness are almost evenly split, 46% of them helping and 54% hurting. Blind the image at the prompt instead, and 73% of the changes become harmful. Pooled over ten VLMs from 2B to 32B, 87% of the accuracy a model gains from having an image at all is already banked by the time the prompt has been read.
+
+Generation is not idle, though. Feed the model a different image's keys and values during decoding and performance drops further than removing the image entirely, so the model does integrate what it read - the content is just largely redundant. Answers that genuinely require the image survive generation-time blinding about as often as they survive a strength-matched knockout of random prompt text.
+
+Where does the encoding live? State corruption and cross-image transplants place it in mid-depth question-token states, and chain-of-thought does not shift the depth at which the answer locks in. The redundancy also decays with specificity: multiple-choice answers keep about 100% of their gain at the prompt, option-free answers 83% in 7-8B models and up to 95% at 14B, and detailed descriptions retain only about a third. In captioning, blinding during generation raises object hallucination fourfold on average.
+
+The practical payoff is a serving change. Evicting the image's keys and values right after the prompt frees 69% of the decode-time KV cache for a measured cost of 2.1 points of accuracy. and survival under blinding doubles as a training-free confidence estimate.
+
+Two caveats. The redundancy holds for question answering and captioning, not necessarily for tasks that require counting or spatial reasoning across many objects. And the measurements come from ten models on option-based benchmarks, where a wrong option may be easier to reject than a wrong description would be.
+
+The bigger implication is for attention research itself. If most of the visual signal is compressed into the prompt representation, then the interesting questions about VLM attention are not what it attends to during generation, but what happens during encoding.
+
+Source: [arXiv:2612.18988](https://arxiv.org/abs/2612.18988)

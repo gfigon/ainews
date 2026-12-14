@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-14-polycosci-polymer-discovery-agent/index.html",
+      "/posts/2026-12-14-unison-cxl-weight-pool-rl-posttraining/index.html",
+      "/posts/2026-12-14-vlm-grounding-frozen-at-prompt/index.html",
       "/posts/2026-12-13-dualcol-tensor-parallelism-moe-inference/index.html",
       "/posts/2026-12-13-fact-faulty-log-curation-mppi/index.html",
       "/posts/2026-12-13-search-engine-bench-coding-agents/index.html",
