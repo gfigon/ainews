@@ -7576,6 +7576,22 @@
       "slugs": [
         "2026-12-14-polycosci-polymer-discovery-agent"
       ]
+    },
+    {
+      "term": "BIRCH-TC Treecode Attention Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs Barnes-Hut Treecode N-Body Multipole Expansions Training-Free GPU-Resident Four-Tier Evaluation Exact Sinks Recent Tokens Critical-Leaf Particle-to-Particle Rank-r Spectral Quadrupole Far-Field Correction Stein's Identity Monopole on Negligible Clusters Zero-Padding CSR-Packed SoA Layout Five CUDA-Graph-Safe Fused Triton Kernels 64-Wide Tensor Core Tiles 2.53 us/tok Cholesky-QR Subspace Iteration RTX 5090 1760 GB/s 98.2% GDDR7 Peak 7.37x cuDNN SDPA 256k Context H100 NVL 1.93x-2.00x Qwen2.5-7B Llama-3.1-8B 1.45x End-to-End Speedup Needle Retrieval 8.4%-8.6% KV Bytes 11.6x-11.9x Compression 0.5% P2P Tokens RULER KL Divergence 14x-25.6x Lower Than Hard Pruning Beats Quest 5.5x-33x KL Moby Dick Perplexity 12.468 vs 12.491 Exact at 10.2% Bytes arXiv 2612.18616 December 2026",
+      "count": 1,
+      "last_published": "2026-12-14",
+      "slugs": [
+        "2026-12-14-birch-tc-treecode-attention-long-context"
+      ]
+    },
+    {
+      "term": "SCHetch Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images 2171 Samples Real Hardware Designs KiCad Schematic Python Code Generation Symbol Retrieval Electrical Rule Compliance Layout Overlap Netlist Accuracy 13 VLMs GPT-6-Astra Mean Netlist Jaccard 51.9% Retrieval Mode Composition of Capabilities Programmatic Verifiability Engineering Artifacts arXiv 2612.19037 December 2026",
+      "count": 1,
+      "last_published": "2026-12-14",
+      "slugs": [
+        "2026-12-14-schetch-vlm-pcb-schematic-benchmark"
+      ]
     }
   ]
 }
