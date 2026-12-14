@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "term": "Samsung €1B Mistral Stake €20B Valuation Investment France",
+      "term": "Samsung \u20ac1B Mistral Stake \u20ac20B Valuation Investment France",
       "count": 1,
       "last_published": "2026-07-22",
       "slugs": [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "term": "OpenAI Broadcom Jalapeño Custom Inference Chip",
+      "term": "OpenAI Broadcom Jalape\u00f1o Custom Inference Chip",
       "count": 1,
       "last_published": "2026-06-25",
       "slugs": [
@@ -5427,7 +5427,7 @@
       ]
     },
     {
-      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck Tübingen AI Center arXiv 2610.40831 October 2026",
+      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck T\u00fcbingen AI Center arXiv 2610.40831 October 2026",
       "count": 1,
       "last_published": "2026-11-03",
       "slugs": [
@@ -7551,6 +7551,30 @@
       "last_published": "2026-12-13",
       "slugs": [
         "2026-12-13-dualcol-tensor-parallelism-moe-inference"
+      ]
+    },
+    {
+      "term": "Looking Without Seeing Visual Grounding Frozen at the Prompt in Vision-Language Models Option-Based VQA Blinding Image Access During Generation 34% Answers Changed 46% Help 54% Hurt Blinding at Prompt 73% Harmful Ten VLMs 2B to 32B 87% Accuracy Gain Secured at Prompt State Corruption Cross-Image Transplant Mid-Depth Question-Token States Chain-of-Thought No Depth Shift Multiple-Choice 100% Option-Free 83% 7-8B 95% 14B Detailed Descriptions One Third Captioning Object Hallucination Fourfold Evict Image KV After Prompt 69% Decode-Time KV Cache Freed 2.1 Points Cost Training-Free Confidence Signal AAAI 2027 arXiv 2612.18988 December 2026",
+      "count": 1,
+      "last_published": "2026-12-14",
+      "slugs": [
+        "2026-12-14-vlm-grounding-frozen-at-prompt"
+      ]
+    },
+    {
+      "term": "Unison Unified Weight Pool Weight Synchronization and Weight Offloading LLM RL Post-Training via CXL Memory Pool Trainer Rollout Workers Weight Transfer Wasteful Bytes Reader Does Not Need Unchanged Weights Offloaded Bytes Single Copy In-Place Updates Shard Reads Changed Elements Only No Communication Group Multi-Node GPU Cluster Real CXL Pool 4.0x Faster 400 Gbps RDMA 5.2x 200 Gbps Full Sync 7.8x 109x Sparse Sync arXiv 2612.18092 December 2026",
+      "count": 1,
+      "last_published": "2026-12-14",
+      "slugs": [
+        "2026-12-14-unison-cxl-weight-pool-rl-posttraining"
+      ]
+    },
+    {
+      "term": "PolyCoSci Recurrent Agent Harness Polymer Discovery with Molecular Dynamics LLM Agent Search Rounds Substructure Query Polymer Family Graph Neural Network Ranking Trained on MD Data Categorical MD Outcomes Above Near Below Target Two Campaigns Four Targets 0.45 to 0.60 W/(m K) Budget 80 MD Evaluations Cleared All Targets 27 and 30 Evaluations Aramids Three Rounds 12 of 27 Candidates at or above 0.45 None of 30 Random Para-Aramids Switch to Rigid-Rod Polyimides One Round Control 26 Further Candidates Failed 0.55 Pre-MD Query Batch Rationale Record arXiv 2612.19022 December 2026",
+      "count": 1,
+      "last_published": "2026-12-14",
+      "slugs": [
+        "2026-12-14-polycosci-polymer-discovery-agent"
       ]
     }
   ]
