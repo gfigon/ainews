@@ -1,0 +1,26 @@
+---
+title: "RL Leaves a Scar"
+date: "2026-12-14 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Membership inference attacks built for pretraining assume training computes loss on fixed ground truth, which breaks for RL-trained reasoning models - SCAR instead reads 15 signatures of prompt exposure out of the model's own generated rollouts and reaches a mean ROC-AUC of 0.764, against 0.673 for the best single signature."
+image: "/assets/post-images/2026-12-14-scar-rl-membership-inference.svg"
+---
+
+Every benchmark built on a post-trained reasoning model carries a quiet caveat: was the test question in the RL training set? If it was, the score is measuring recall, not capability. The standard tool for answering that question is membership inference, and for years it worked because pretraining and supervised fine-tuning both compute loss on a fixed ground-truth sequence - seen examples simply score lower loss.
+
+RL breaks that premise. The objective optimizes rewards over model-generated trajectories, so there is no held-out target sequence whose loss could drop. SCAR, from Ilia Mahrooghi, Emmanuel Abbe and Antoine Bosselut ([arXiv:2612.18954](https://arxiv.org/abs/2612.18954)), asks where else the trace of a training prompt could survive.
+
+The answer: in the shape of the outputs themselves. RL prompt exposure leaves complementary signals in generated text - higher confidence in sampled continuations, more consistent solution paths and final answers, more saturated verifier outcomes, and reduced variance across independent rollouts. A model that has seen a prompt tends to produce the same answer the same way every time; a model that has not, tends to wobble.
+
+The authors define 15 measurable signatures grouped along four axes: self-sharpening, collapse, answer saturation and rollout-sharpening. The catch, which the paper is honest about, is that no single signal reliably separates seen from unseen prompts - the magnitude of each signature varies substantially across models and tasks. SCAR therefore combines the axes through label-free multi-axis aggregation rather than betting on one of them.
+
+The multi-axis aggregation is where the gain shows up. Across eleven unsupervised aggregation rules, combining the axes consistently beat every individual signature on macro-average performance. On the task of prompt membership inference across diverse model-dataset pairs, the strongest aggregation reaches a mean ROC-AUC of 0.764, against 0.673 for the strongest individual baseline.
+
+Caveats: 0.764 is not a solved problem, it is a usable signal, and false positives on a benchmark are expensive. The evaluation covers model-dataset pairs of the authors' choosing. And a defense that simply adds rollout noise or diversification would blunt the rollout-variance signature - the strongest axis may also be the cheapest to attack.
+
+But the framing is what matters. The audit trail for RL training data does not have to be perfect; it has to be good enough to flag a benchmark that was memorized rather than solved. Reading exposure out of generated behavior - rather than out of a loss curve that RL never produced - is a workable substitute, and 0.764 against 0.673 is the difference between a diagnostic and a coin flip.
+
+Source: [arXiv:2612.18954](https://arxiv.org/abs/2612.18954)

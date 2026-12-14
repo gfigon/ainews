@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-14-scar-rl-membership-inference/index.html",
+      "/posts/2026-12-14-qwen-image-21-open-image-model/index.html",
       "/posts/2026-12-14-schetch-vlm-pcb-schematic-benchmark/index.html",
       "/posts/2026-12-14-birch-tc-treecode-attention-long-context/index.html",
       "/posts/2026-12-14-polycosci-polymer-discovery-agent/index.html",
