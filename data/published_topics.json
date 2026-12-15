@@ -7608,6 +7608,30 @@
       "slugs": [
         "2026-12-14-scar-rl-membership-inference"
       ]
+    },
+    {
+      "term": "WaOps LLM Operations Agents at WhatsApp Production Incident Investigation Alerts Root Cause Version-Controlled Skills Agent Identity Human Approval Exact Root Cause 41% Directional 65% Misled 4% Cleared 32% Sooner Median Five Minutes 3 Billion Users 100 Distributed Services ICSE 2027 Ilango Pena Chuiko Zheng McCall Banerjee Bandla arXiv 2612.21445 December 2026",
+      "count": 1,
+      "last_published": "2026-12-15",
+      "slugs": [
+        "2026-12-15-waops-whatsapp-operations-agents"
+      ]
+    },
+    {
+      "term": "Who Guards the Guard Agent Enforcement Integrity Framework AEIF Coding-Agent Guard Hooks Fail-Open 422 of 2639 Scripts 16.0% Hook-Time Injection 10 Cases 9 Repositories Strict Decision-Effect Inconsistency 6/6 Classified DEFENDED aeif_tracer Linux Oracle SAFEHOOK V2 Wrapper Canary 24 of 27 Bare Sessions 0 of 27 Wrapped Target Creation 17 of 21 to 0 of 21 Claude Code Qwen Code Codex CLI Overhead 0.77 0.92 ms Xiao arXiv 2612.22175 December 2026",
+      "count": 1,
+      "last_published": "2026-12-15",
+      "slugs": [
+        "2026-12-15-aeif-guard-enforcement-integrity"
+      ]
+    },
+    {
+      "term": "What It Costs to Remember Energy of Cached Context in LLM Agents 10% Assumption Untested at 126k Tokens 2x H100 Qwen3-30B-A3B vLLM Cached Histories 16k to 240k Tokens Cached Read 0-3% of Fresh Read 6 J per 1000 Cached Tokens 128k Matches Assumption FP8 Cache GPU Sharing Per-Token Accounting Sreenivasa arXiv 2612.20495 December 2026",
+      "count": 1,
+      "last_published": "2026-12-15",
+      "slugs": [
+        "2026-12-15-cached-context-energy-agent-cost"
+      ]
     }
   ]
 }
