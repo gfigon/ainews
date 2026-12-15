@@ -1,0 +1,26 @@
+---
+title: "Correct Is Not Fast: Agents Fail the Gold Kernel Test"
+date: "2026-12-15 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - AI Tools & Frameworks
+summary: "SWE-Kernel-Bench turns merged performance pull requests into a live GPU optimization benchmark: the best of eight coding agents produced correct kernels for 92% of 160 CUDA and Triton tasks, but matched or beat the maintainer-shipped gold implementation on only 58%."
+image: "/assets/post-images/2026-12-15-swe-kernel-bench-gpu-kernel-benchmark.svg"
+---
+
+Coding-agent benchmarks usually measure the wrong thing for GPU work. A kernel that compiles and returns correct numbers is a solved problem in the benchmark's eyes, while the kernel that is 30% slower than the one already sitting in the repository is a failure in production. SWE-Kernel-Bench, released by IBM researchers, separates the two ([arXiv:2612.21630](https://arxiv.org/abs/2612.21630)).
+
+The construction is the interesting part. Rather than hand-writing optimization puzzles, an automated pipeline watches performance-improving pull requests as they get merged into open-source repositories, and converts each merge into a task. Every task pairs an unoptimized implementation with the gold implementation that a maintainer reviewed and shipped. The target is not an abstract number invented by benchmark authors - it is the performance a human expert was willing to merge.
+
+The first release holds 160 tasks drawn from 10 production repositories and spans both CUDA and Triton. Evaluation ran on an NVIDIA H100 with eight contemporary agentic systems. The headline gap: the best-performing system produced correct kernels for 92% of tasks, yet matched or exceeded gold performance on only 58%. A third of the solvable work was answered correctly but too slowly to count as a win.
+
+That gap is the useful signal. Correctness in the high nineties looks like a solved problem; the 58% number says the agents can read and rewrite low-level parallel code, but cannot reliably find the restructuring - tiling, fusion, occupancy tuning - that a performance engineer found by profiling. The benchmark is live rather than frozen, so it keeps accruing tasks as real merges land, and the gold implementations stay honest by construction.
+
+Worth noting what the benchmark refuses to do: it does not accept a fast-but-wrong kernel. Correctness and performance have to be cleared together, because a kernel that beats the gold implementation by skipping work is the classic failure mode of automated optimization. That coupling is what makes the 58% number meaningful rather than flattering - the failures are not "the agent gave up", they are "the agent produced a working kernel and left speed on the table".
+
+The live design has a second consequence. Static GPU benchmark suites drift; the code they measure stops being the code in production within a release cycle. Because tasks come from merges as they happen, the distribution tracks what maintainers are actually optimizing now.
+
+The practical reading for anyone shipping coding agents into infrastructure tooling: a green correctness suite on kernel work is nearly worthless as a performance signal. You need the merged PR's speedup as the bar, or your agent will happily return a slow kernel that passes every test you wrote.
+
+Source: [arXiv:2612.21630](https://arxiv.org/abs/2612.21630)

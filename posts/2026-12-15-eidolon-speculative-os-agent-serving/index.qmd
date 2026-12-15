@@ -1,0 +1,24 @@
+---
+title: "Speculating the Click: Eidolon Hides Desktop Latency"
+date: "2026-12-15 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Infrastructure
+summary: "Eidolon serves computer-use agents by overlapping speculative GUI action execution with the policy's thinking phase: on OSWorld it speeds up step execution by up to 1.44x, and its new dfork desktop primitive clones desktops in 62 ms, 8.8-48.2x faster than existing sandbox cloning."
+image: "/assets/post-images/2026-12-15-eidolon-speculative-os-agent-serving.svg"
+---
+
+Computer-use agents have a structural tax. Each step of the loop waits for the desktop to actually execute the action - click, type, scroll - and that wall-clock time is spent staring at a screen while the model has nothing to do. Speeding up inference does not help, because the bottleneck is the other half of the loop. Eidolon, a serving system for OS agents, attacks that half directly ([arXiv:2612.21689](https://arxiv.org/abs/2612.21689)).
+
+The observation is that thinking tokens dominate policy generation, yet the next GUI action is often already determined by the current screenshot and history before the thinking phase finishes. So why wait? Eidolon overlaps speculative action execution with the ongoing policy reasoning, so the desktop is busy while the model is still thinking, and the policy verifies the speculative action when it converges.
+
+Two components make that work. DraftCore piggybacks activated-LoRA drafters onto the policy's frozen weights and its prefix KV cache, producing candidate actions early with minimal decoding overhead - the same trick speculative decoding applies to tokens, applied here to actions. MirrorDesk supplies the missing OS primitive: `dfork`, a desktop fork that isolates speculative execution until the policy verifies it, by reusing the shared guest kernel and duplicating only desktop processes and their state via copy-on-write.
+
+The numbers on OSWorld: step execution speeds up by up to 1.44x, reaching 89-93% of the theoretical zero-overhead overlap bound without compromising task success. MirrorDesk forks desktops within 62 ms, which is 8.8-48.2x faster than existing sandbox cloning approaches.
+
+The copy-on-write detail in `dfork` is what makes the approach cheap. A conventional sandbox clone would duplicate the whole guest - kernel state, processes, memory - before the speculative action runs, which is precisely the overhead Eidolon needs to erase. By sharing the kernel and copying only the desktop processes and their state, the fork costs milliseconds instead of tens of seconds. It also gives the system a clean rollback story: if the policy rejects the speculative action, the fork is discarded and the original desktop continues untouched, which is what makes speculative execution acceptable for actions that are not trivially reversible.
+
+The honest caveat is that this measures latency, not capability. Nothing here makes an agent better at a task; it makes a given agent feel faster by overlapping two phases that were previously strictly serialized. For anyone running fleets of desktop agents, though, that distinction is exactly the one that determines whether the fleet is worth its GPU bill - and desktop fork as an OS primitive is a more interesting artifact than the serving layer built on top of it.
+
+Source: [arXiv:2612.21689](https://arxiv.org/abs/2612.21689)
