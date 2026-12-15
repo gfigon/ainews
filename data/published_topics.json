@@ -7632,6 +7632,22 @@
       "slugs": [
         "2026-12-15-cached-context-energy-agent-cost"
       ]
+    },
+    {
+      "term": "SWE-Kernel-Bench Live GPU Kernel Optimization Benchmark Merged Performance Pull Requests 160 Tasks 10 Production Repositories CUDA Triton NVIDIA H100 Eight Agentic Systems 92% Correct Kernels 58% Match Or Exceed Gold Performance IBM arXiv 2612.21630 December 2026",
+      "count": 1,
+      "last_published": "2026-12-15",
+      "slugs": [
+        "2026-12-15-swe-kernel-bench-gpu-kernel-benchmark"
+      ]
+    },
+    {
+      "term": "Eidolon OS Agent Serving Speculative Action Execution DraftCore Activated LoRA Drafters Prefix KV Cache MirrorDesk dfork Desktop Fork Copy On Write 1.44x Step Execution Speedup 89-93% Overlap Bound 62 ms Fork 8.8-48.2x Faster OSWorld arXiv 2612.21689 December 2026",
+      "count": 1,
+      "last_published": "2026-12-15",
+      "slugs": [
+        "2026-12-15-eidolon-speculative-os-agent-serving"
+      ]
     }
   ]
 }
