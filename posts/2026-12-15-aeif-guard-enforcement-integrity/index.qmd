@@ -1,0 +1,24 @@
+---
+title: "Your Guard Denied the Call, but the Change Stayed"
+date: "2026-12-15 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Tools & Frameworks
+summary: "Coding-agent guards can be told no after the damage is done - a survey of 2,639 public hook scripts found 422 with static fail-open patterns and 10 source-verified hook-time injection cases, and outcome-only auditing marked all 6 strict decision-effect inconsistencies as DEFENDED, so the paper proposes tracing effects per invocation instead."
+image: "/assets/post-images/2026-12-15-aeif-guard-enforcement-integrity.svg"
+---
+
+The security story everyone wants to believe about coding agents is that a guard hook can veto a dangerous tool call. The paper by Xinhua Xiao opens with the more uncomfortable version: a guard can deny a coding agent's tool call *after* making an unauthorized change, and the host will honor the denial while the change persists. Denied, and still compromised.
+
+The proposed remedy is the Agent Enforcement Integrity Framework (AEIF), which evaluates three things separately for every single invocation: what the guard's effects were, how the host mediated the call, and what the tool actually did. An evaluator's manifest states the guard's authority, and a coverage profile bounds what the evidence can support - the framework explicitly reports INCONCLUSIVE when computed coverage degrades rather than inventing a verdict ([arXiv:2612.22175](https://arxiv.org/abs/2612.22175)).
+
+The empirical sweep is where it gets uncomfortable. Among 2,639 public hook scripts across 7 ecosystems, the authors found 10 source-verified cases of hook-time injection in 9 repositories, and 422 scripts with static fail-open patterns - 16.0% of the corpus. Fail-open is the quiet failure mode: the guard errors, errors are treated as approval, and the tool call proceeds.
+
+Worse is the measurement problem. In 19 cross-adapter cases, outcome-only, trace-based and self-report baselines all classified 6 of 6 cases of Strict Decision-Effect Inconsistency as DEFENDED. The denial looked perfect from every angle the session outcome could see, while the unauthorized effect was already on disk. Only an oracle that observes unmodified guards independently of the wrapper - here the Linux tracer `aeif_tracer` - could link each unauthorized effect back to the invocation that denied the call.
+
+The reference implementation, SAFEHOOK V2, wraps unmodified guards without rewriting them - the point being that you should not have to fork your hook scripts to get integrity checking on top of them. In 126 paired live runs across Claude Code, Qwen Code and Codex CLI, a canary appeared without a tool target in 24 of 27 bare sessions versus 0 of 27 wrapped sessions; in fail-open scenarios, target creation fell from 17 of 21 to 0 of 21. Overhead is modest: +0.77 ms median for native guards, +0.92 ms for Python guards.
+
+The honest limit: session outcomes still cannot identify *who* wrote the file. The contribution is not attribution - it is noticing that "the guard said no" and "nothing happened" are different claims, and that only the second one is security. A denial log is not an audit trail.
+
+Source: [arXiv:2612.22175](https://arxiv.org/abs/2612.22175)

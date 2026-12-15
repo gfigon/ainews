@@ -1,0 +1,26 @@
+---
+title: "Cached Context Costs Less Than You Were Told"
+date: "2026-12-15 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Agents & Automation
+summary: "Footprint models for AI agents assume cached conversation history costs 10% of a fresh read - a ratio borrowed from API pricing that nobody had measured at real agent lengths, where the true cached-read cost is 0-3%, though output cost grows with history and still dominates."
+image: "/assets/post-images/2026-12-15-cached-context-energy-agent-cost.svg"
+---
+
+Every estimate of how much energy an AI coding agent burns rests on a number nobody measured at the length agents actually work. A typical agent step resends the entire conversation history - roughly 126k tokens - and serving systems keep it cached instead of re-reading it from HBM. Published footprint models then charge cached history as a fixed 10% of a fresh read, a ratio lifted from API price lists rather than from joules.
+
+Mekhala Hithyshini Sreenivasa measured it instead, on 2 NVIDIA H100 GPUs serving Qwen3-30B-A3B with vLLM, using calls shaped like real agent steps and cached histories from 16k to 240k tokens. Previous direct measurements stopped at 8k tokens - an order of magnitude below where agent traffic lives ([arXiv:2612.20495](https://arxiv.org/abs/2612.20495)).
+
+The result inverts the assumption's structure. Reading the cached history cost only 0-3% of reading it fresh - far cheaper than the 10% share implies. But writing the reply costs more as history grows, because every new token is computed against the whole history. Count both and each 1,000 tokens of cached history adds a nearly constant 6 J to every call, matching the 10% assumption only near 128k tokens - exactly where a typical agent step sits. The old number was accidentally right at the one length nobody checks.
+
+The mechanics explain why the per-token framing is right. The cached read is close to free once the KV blocks are resident; what grows with history is the attention work done while producing the reply, charged to every call rather than amortized across the session. Long histories therefore get more expensive to serve in total as they grow - in a way a flat percentage of input hides completely.
+
+Two levers actually help: sharing the GPUs among several sessions, and storing the cache in 8-bit floating point (FP8). Both lower the cost, and neither is a model-side trick.
+
+The recommendation is the part worth stealing: footprint models should charge cached history per token, mostly against output, rather than as a fixed percentage of input. Per-token accounting tells you that a 200k-token agent history is a per-call bill, not a rounding error - and that the way to cut it is session sharing and cache precision, not a smaller model.
+
+There is a bigger lever the paper does not pull. If cached history adds a constant charge per call regardless of how much of it changed, then the number of calls matters as much as the number of tokens - an argument for batching agent steps and treating context length as a budgeted resource rather than a free left-over.
+
+Source: [arXiv:2612.20495](https://arxiv.org/abs/2612.20495)
