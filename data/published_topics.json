@@ -7648,6 +7648,22 @@
       "slugs": [
         "2026-12-15-eidolon-speculative-os-agent-serving"
       ]
+    },
+    {
+      "term": "BigRabbit Concurrent Local MoE Serving Dynamic Right-Sized Batching Expert Cache Offloading Consumer GPUs Interior Optimal Batch Size 1.39x Average 1.75x Peak Decode Throughput vs Strata 1.4% Gap to Offline Clairvoyant Schedule CUDA Virtual Memory Pool Qwen3.8-Flash-Next GLM-5.3-Flash arXiv 2612.22935 December 2026",
+      "count": 1,
+      "last_published": "2026-12-15",
+      "slugs": [
+        "2026-12-15-bigrabbit-local-moe-right-sized-batching"
+      ]
+    },
+    {
+      "term": "Operator Language Model OLM World Model of PDEs JEPA Operator Latent Space 30 Equation Families 1D 2D 3D Predictor-Corrector Classical Solver Refinement Error Percent to 1e-11 Written Description Sparse Measurements Cylinder Wake Mouse Cerebrospinal Fluid 825M Parameters GPT-6.2 Astra Claude Fable 5.2 Ergo Nemotron 3 Ultra Kimi K3.1 Pro Coding Agents Brown University arXiv 2612.22806 December 2026",
+      "count": 1,
+      "last_published": "2026-12-15",
+      "slugs": [
+        "2026-12-15-operator-language-model-pde-world-model"
+      ]
     }
   ]
 }
