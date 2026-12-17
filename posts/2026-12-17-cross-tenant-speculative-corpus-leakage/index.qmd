@@ -1,0 +1,24 @@
+---
+title: "Your Draft Cache Is Eavesdropping on the Neighbouring Tenant"
+date: "2026-12-17 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Infrastructure
+summary: "History-based speculative decoding shares a live corpus of request tokens across tenants, and the resulting cross-tenant influence is directly readable through the acceptance counters returned in an attacker's own responses - a 30-for-30 secret recovery with a single victim request."
+image: "/assets/post-images/2026-12-17-cross-tenant-speculative-corpus-leakage.svg"
+---
+
+Multi-tenant inference stacks are usually sold on isolation: your KV cache is yours, your prefixes are yours, your tokens are yours. The paper "Beyond KV Isolation" ([arXiv:2612.26615](https://arxiv.org/abs/2612.26615)) finds a leak that survives all of that, because it does not live in the KV cache at all.
+
+The culprit is history-based speculative decoding. Instead of running the draft model from scratch, these variants keep a corpus of token sequences observed in live requests and retrieve matching continuations to propose drafts for the next request. That corpus is shared infrastructure. One tenant's requests go into it, another tenant's requests are drafted from it, and the two tenants end up coupled through data neither of them controls.
+
+What makes this worse than a typical timing side channel is observability. Timing attacks have to read noisy latency measurements and infer hidden state indirectly. Here the attacker is handed the signal: speculative acceptance counters come back in their own responses. Lyu, Chen and Chen identify a statistical distinguishing oracle in the NGRAM variant of the corpus scheme, and it turns acceptance statistics into a readout of what another tenant wrote.
+
+The results are stark. With a single victim request, no administrative resets and no replay, the attacker recovers the victim's secret from a known candidate set in 30 consecutive trials out of 30. Without any candidate list at all, a separate campaign exactly reconstructs 7 of 18 synthetic secrets (38.9%), with an average longest common substring coverage of 84.6%. The effect also survives the engine swap: cross-tenant influence shows up in a vLLM suffix variant, so this is not a SGLang implementation artefact.
+
+The uncomfortable part is that none of this requires breaking anything. KV isolation holds. The attack works on the system's legitimate optimisation path, and its output channel is the same counter operators use for monitoring draft hit rates. Which means the defensive checklist most teams carry - partition the cache, scope the prefixes, rate-limit per tenant - does not cover it.
+
+The fix implied by the work is isolation of the corpus itself: per-tenant corpora, or at minimum partitioning and access control on the shared one. But the broader lesson is that "we separated the tenant's state" is a weaker guarantee than it sounds. Any shared component that adapts to live traffic and influences future outputs is a channel, and if its influence is measurable from the outside, it is a covert channel whether anyone intended one or not. Serving stacks that grew faster than their threat models should look at their speculative decoding paths first.
+
+Source: [arXiv:2612.26615](https://arxiv.org/abs/2612.26615)
