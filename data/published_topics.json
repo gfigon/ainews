@@ -7704,6 +7704,22 @@
       "slugs": [
         "2026-12-17-mosaic-late-bound-robot-memory"
       ]
+    },
+    {
+      "term": "Beyond KV Isolation Cross-Tenant Leakage Shared Speculative Corpora LLM Serving History-Based Variants Live Request Corpus Retrieval Matching Continuations NGRAM Suffix Variant SGLang vLLM Statistical Distinguishing Oracle Speculative Acceptance Counters Single Victim Request 30 of 30 Known Candidates 7 of 18 Synthetic Secrets 38.9% Longest Common Substring Coverage 84.6% arXiv 2612.26615 December 2026",
+      "count": 1,
+      "last_published": "2026-12-17",
+      "slugs": [
+        "2026-12-17-cross-tenant-speculative-corpus-leakage"
+      ]
+    },
+    {
+      "term": "EtherWM Large Video Models Minute-Long Robot World Modeling 33B MiniMax-H3 Frozen Backbone Motion Tower Latent State Change Forecast Execution Trajectories Transition Disagreement Analytic Denoising Correction Learned Strength Corrected Flow Matching Shared Short-Term References Long-Term Archive Generated-Prefix Training DROID AgiBot 200 Episodes 110 Seconds 20.2 dB PSNR vs 17.6 MiniWorld Trajectory Accuracy 61.02 vs 63.51 8654 Episodes WorldArena 5 of 7 WorldOracle-Core 81.79 pi-0.5 Reranking 25 Percentage Points Cloth Placement Tabletop Cleanup arXiv 2612.26939 December 2026",
+      "count": 1,
+      "last_published": "2026-12-17",
+      "slugs": [
+        "2026-12-17-etherwm-video-model-robot-world-modeling"
+      ]
     }
   ]
 }
