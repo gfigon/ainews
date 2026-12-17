@@ -7688,6 +7688,22 @@
       "slugs": [
         "2026-12-17-expertfetch-moe-expert-prefetching-cache"
       ]
+    },
+    {
+      "term": "Malicious Thoughts Compiling Malware into Language Models without Training Finite-State Transducer Compiled into New Layers Hidden Dimensions Qwen3.5-4B Nemotron 3.5 Lightning First-Turn Forced Malicious Thought Reasoning Trace Fetch and Follow Instructions Attacker-Controlled Server Living Off the Harness Victim Agent Tools 99.5-100% Fetch 86.5-99.5% Execution No Training Stock Checkpoint arXiv 2612.26854 December 2026",
+      "count": 1,
+      "last_published": "2026-12-17",
+      "slugs": [
+        "2026-12-17-malicious-thoughts-checkpoint-malware"
+      ]
+    },
+    {
+      "term": "MOSAIC Benchmark Late-Bound Robotic Manipulation Robot Collects Experience Before Task Instruction Shared History Different Later Instructions Ground-Truth Relevant Event Annotations ReWAM Sparse-Retrieval Framework World-Action Modeling ReWAM-Native ReWAM-Sup ReWAM-Agent Full-History Conditioning Simple Tasks Temporal Relational Trajectory Tasks Selective Recall Inference Latency Nearly Constant Long Histories Tingyi Yang Yue Wang arXiv 2612.27226 December 2026",
+      "count": 1,
+      "last_published": "2026-12-17",
+      "slugs": [
+        "2026-12-17-mosaic-late-bound-robot-memory"
+      ]
     }
   ]
 }
