@@ -1,0 +1,22 @@
+---
+title: "Robots That Experience First and Find Out What They Needed Later"
+date: "2026-12-17 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "MOSAIC formalizes late-bound manipulation - a robot collecting experience before it receives its task instruction - and the ReWAM sparse-retrieval baselines beat full-history conditioning on temporal, relational and trajectory tasks while keeping inference latency nearly flat."
+image: "/assets/post-images/2026-12-17-mosaic-late-bound-robot-memory.svg"
+---
+
+Humans routinely live through an event without knowing which details a later request will need. Nobody re-runs Tuesday because you end up asking about the receipt. Machines do not have that luxury: a robot that streams its entire history into context pays for every irrelevant moment in memory and latency, and if it compresses that history up front, it commits to what matters before the question exists.
+
+The MOSAIC paper ([arXiv:2612.27226](https://arxiv.org/abs/2612.27226)) names this setting late-bound manipulation: the robot collects experience first and only later receives its task instruction. The current observation alone is not enough to act on, and only a task-dependent slice of the past is actually useful. The authors make the point sharply - more history is not better, irrelevant events distract execution while inflating GPU memory use and latency, and the standard fix of compressing the whole history is lossy because it drops fine details before the task is known.
+
+MOSAIC itself is a benchmark built for that regime: it pairs a shared history and starting state with different later instructions, and it ships ground-truth annotations of which events are relevant to which instruction. That annotation is what makes it diagnostic rather than just another scoreboard - a robot can fail by never finding the right evidence, or by finding it and failing to use it, and those are different bugs with different fixes.
+
+On top of the benchmark come ReWAM, a sparse-retrieval framework for world-action modeling, and three baselines (ReWAM-Native, ReWAM-Sup, ReWAM-Agent). Each keeps detailed visual history in memory and reads only a few task-relevant chunks at inference. The split in the results is the interesting part: full-history conditioning still works for simple tasks, while temporal, relational and trajectory tasks are the ones that benefit from selective recall. Controlled interventions separate the failure modes cleanly, and sparse access keeps inference latency nearly constant as histories grow - the flat-latency curve matters more than the accuracy delta for anyone running these policies in the field.
+
+The paper is early-stage - sixteen pages, nine figures, a benchmark plus three baselines rather than a settled system - but the failure mode it isolates is one that shows up in every long-horizon agent. The transferable lesson reaches past robotics: context management has spent two years on compression, because compression is what you do when you know the query in advance. For agents that must stay useful for questions nobody has asked yet, memory is a retrieval problem, not a summarization problem. Keep the details, index them, and let the task decide what gets read.
+
+Source: [arXiv:2612.27226](https://arxiv.org/abs/2612.27226)
