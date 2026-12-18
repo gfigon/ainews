@@ -7760,6 +7760,22 @@
       "slugs": [
         "2026-12-18-loghub-3-quiet-cve-observability"
       ]
+    },
+    {
+      "term": "SieveTok Stateless Exact GPU Tokenization Batch and Online Workloads Bit-for-Bit Identical IDs Six BPE Families 90 Percent Single Token Lookup Skip Merges Three Times Faster Than PCIe Feed Two-Thirds SMs Idle Bit-Parallel Regex Masks One Offline-Verified L2 Lookup Per-Batch Miss Deduplication Length-Grouped Warp Merges Isolated Request Lanes Feed-Idle SM Harvest 100 GB/s 13.5x-19.5x Faster Than Prior Exact GPU Kernel Seven GPU Models Sub-Millisecond Median Latency 1 MiB Prompts Eight-GPU Server 195-326 GB/s 42-71 Billion Tokens per Second Host-to-Host 8.1x-13.5x 128-Core CPU Node 40000 4 KiB Requests per Second Sub-Millisecond p99 arXiv 2612.28884 December 2026",
+      "count": 1,
+      "last_published": "2026-12-18",
+      "slugs": [
+        "2026-12-18-sietok-exact-gpu-tokenization"
+      ]
+    },
+    {
+      "term": "Training Recipes Leak Through Behavioral Fingerprints in Text-to-Image Diffusion Models Black-Box Query Access 297 LoRA Models Six Varied Hyperparameters Five Recovered Above Chance LoRA Rank 85.4 Percent Exact Accuracy 100 Percent Within One Grid Step 48x Joint Chance 9.8 Percent Complete Recipe Versus 0.21 Percent Uniform Chance 96 Images Rank Recovered Under Architecture Base-Weight and Fine-Tuning-Data Changes Adapter Drift Control Does Not Remove Signal LoRA Dropout Weak Classifier-Dependent Evidence Shadow Models Known Recipes ICLR 2027 arXiv 2612.29242 December 2026",
+      "count": 1,
+      "last_published": "2026-12-18",
+      "slugs": [
+        "2026-12-18-diffusion-recipe-fingerprint-leak"
+      ]
     }
   ]
 }
