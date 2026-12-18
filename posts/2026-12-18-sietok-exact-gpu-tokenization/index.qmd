@@ -1,0 +1,24 @@
+---
+title: "SieveTok: A Bit-for-Bit Exact GPU Tokenizer That Outruns PCIe"
+date: "2026-12-18 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - AI Tools & Frameworks
+summary: "Most GPU tokenizers either change the token IDs or run slower than CPUs. SieveTok does neither - over 100 GB/s per GPU, bit-identical output across six BPE families, and 42-71 billion tokens per second across an eight-GPU server."
+image: "/assets/post-images/2026-12-18-sietok-exact-gpu-tokenization.svg"
+---
+
+Tokenization looks like solved work until you put it on the critical path. Routers hash token IDs, KV caches are indexed by them, prefix-aware dispatch compares them, and any implementation that quietly changes a split changes the model's output. SieveTok's authors start from that constraint: the tokenizer must be bit-for-bit exact, must sustain corpus-scale throughput, and must encode megabyte-scale prompts without stalling.
+
+The paper's diagnosis is that existing options fail on one of three axes. Fast CPU engines saturate host memory channels and keep unbounded per-worker caches. Earlier GPU tokenizers either alter regex splitting - which changes the emitted IDs - or run slower than CPUs, because hits and looping misses share lockstep warps and the whole warp waits.
+
+Zhenyu Zhang and colleagues build SieveTok on two observations. First, over 90% of regex-split pieces are already single vocabulary tokens found in a single lookup. Second, skipping merges entirely makes a GPU tokenize text three times faster than PCIe can feed it, leaving roughly two-thirds of the SMs idle. Those idle SMs become the request path.
+
+The implementation follows from that accounting. Text is split with bit-parallel regex masks; hits resolve in one offline-verified L2 lookup; misses are deduplicated per batch so length-grouped warp merges run once per unique string rather than once per occurrence. Feed-idle SMs are then harvested into request lanes isolated across SMs, work queues and copy engines, so a burst of short interactive requests does not contend with the bulk stream.
+
+The results are unusually concrete. Across six BPE families the output matches a plain-text reference implementation bit-for-bit. Kernels exceed 100 GB/s on modern GPUs - 13.5x to 19.5x faster than the previous exact GPU kernel, measured across seven GPU models - with sub-millisecond median latency for prompts up to 1 MiB. An eight-GPU server pushes 195 to 326 GB/s, or 42 to 71 billion tokens per second host-to-host, against 8.1x to 13.5x a 128-core CPU node. On a single GPU, isolated request lanes serve roughly 40,000 4 KiB requests per second at sub-millisecond p99 while a full-rate batch stream runs alongside.
+
+The practical takeaway for anyone running inference infrastructure: the tokenizer is no longer necessarily the CPU-bound step it is assumed to be, but only if exactness is treated as a hard requirement rather than a rounding convenience. Every router and cache key downstream depends on the IDs being identical to what the reference implementation would produce - a system that is 20x faster and produces different IDs is a slower system in disguise.
+
+Source: [arXiv:2612.28884](https://arxiv.org/abs/2612.28884)

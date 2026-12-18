@@ -1,0 +1,26 @@
+---
+title: "Your Diffusion Model Is Leaking Its Fine-Tuning Recipe"
+date: "2026-12-18 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Black-box users of text-to-image models can now recover the hidden fine-tuning hyperparameters from generated images alone - LoRA rank with 85.4% exact accuracy and the full six-parameter recipe in 9.8% of cases, 48 times chance."
+image: "/assets/post-images/2026-12-18-diffusion-recipe-fingerprint-leak.svg"
+---
+
+Fine-tuning recipes are supposed to be private. A deployed text-to-image model exposes generated images and nothing else; the LoRA rank, learning rate, batch size, scaling and step count behind it are internal choices the provider never publishes. Shovon Paul and colleagues ask a simple question: can the outputs themselves give the recipe away?
+
+Their answer is yes, and unevenly so. Given only black-box query access to a target model, the team probes it with a fixed prompt set and summarizes the generations into a behavioral fingerprint built from semantic, perceptual and low-level image statistics. Predictors trained on shadow models with known recipes are then asked to infer the target's hidden hyperparameters.
+
+Across 297 LoRA models, five of the six varied hyperparameters are recovered at rates significantly above chance. LoRA rank leaves the strongest trace: 85.4% exact accuracy and 100% accuracy within one grid step. The signal survives changes in architecture, base-model weights and fine-tuning data - and controlling for adapter drift does not remove it. With only 96 generated images, rank is still recoverable, and it remains detectable under substantial output perturbations.
+
+The most striking number is the joint one: with all six predictions taken together, the complete recipe is recovered exactly in 9.8% of cases, against a 0.21% uniform-chance baseline - a 48x increase. And the failure mode is informative rather than uniform: LoRA dropout shows only weak, classifier-dependent evidence of recovery.
+
+There is also a control that matters for how much weight to put on the result: the predictors are trained on shadow models whose recipes are known, which means the method needs a population of comparable fine-tunes to learn from. Against a target whose training stack no one else uses, the fingerprint may not transfer. That makes the threat model narrower than "anyone can read anyone's recipe" and more like "a competitor with access to similar open fine-tunes can profile your adapter."
+
+The paper frames this as an information-leakage result rather than an attack, and it is accepted at ICLR 2027. But for teams shipping fine-tuned image models, the implication is practical: the images you publish are an unintentional side channel, and an adversary with enough queries does not need weights, gradients or a membership test - only a stack of generated pictures and a training set of their own.
+
+The mitigation question the paper leaves open is the interesting one. If the fingerprint comes from how the model renders rather than from its parameters, then closing it likely means changing what "same recipe" produces - not just hiding metadata or restricting prompts.
+
+Source: [arXiv:2612.29242](https://arxiv.org/abs/2612.29242)

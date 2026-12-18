@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-18-sietok-exact-gpu-tokenization/index.html",
+      "/posts/2026-12-18-diffusion-recipe-fingerprint-leak/index.html",
       "/posts/2026-12-18-loghub-3-quiet-cve-observability/index.html",
       "/posts/2026-12-18-wisp-weight-space-programming-dexterous-hand/index.html",
       "/posts/2026-12-18-prefix-cache-thrashing-agent-serving/index.html",
