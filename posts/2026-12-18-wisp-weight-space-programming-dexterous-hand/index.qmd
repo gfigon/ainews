@@ -1,0 +1,22 @@
+---
+title: "WISP: A VLM Writes the Weights of a Robot Hand Policy From Scratch"
+date: "2026-12-18 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Instead of prompting a frozen policy or training with gradients, a vision-language model designs a small network, computes its weights in a sandbox, and refines them from camera images alone - reaching PPO-level success in 32 rollouts instead of 275,594."
+image: "/assets/post-images/2026-12-18-wisp-weight-space-programming-dexterous-hand.svg"
+---
+
+Most robot policies start as weights trained by gradient descent, and the language model's only lever is a prompt typed at runtime. WISP flips that arrangement. The vision-language model does not write a prompt and it does not write a program of if-then rules. It designs the architecture of a small neural network and computes the actual numbers in its weights, using a numerical sandbox it runs between attempts.
+
+Ziqian Wang, Haoyang Wu, Fan Yang and Dmitry Berenson of the University of Michigan and Samsung Research America ([arXiv:2612.29333](https://arxiv.org/abs/2612.29333)) call this weight-space iterative synthesis of policies. The loop is deliberately thin: the synthesized network controls the dexterous hand at high frequency from joint and tactile feedback, and the model is only consulted between rollouts, when it reviews camera images and sensor traces and revises the numbers. There are no gradients, no demonstrations, no reward signal and no success labels. The only feedback is what the hand physically did.
+
+In simulation the gap to reinforcement learning is thin. On three in-hand manipulation tasks, WISP needed at most 32 rollouts per task and landed within 2.5 percentage points of proximal policy optimization on success rate - a gap that on the tennis ball task was 67.50% against 68.75%. PPO reached those numbers with 20,480 to 275,594 rollouts. On the perturbed variant of the tennis ball task, where the object is displaced during both policy development and evaluation, WISP held 71.88% against the scripted-program baseline's 30.00%. Median time between rollouts was between 6.15 and 10.10 seconds, which is the agent doing the weight computation, not waiting on a physics simulator.
+
+On real hardware the numbers are starker. Six tasks on a dexterous hand - aligning a screwdriver, turning it, threading a nut, removing a bottle cap, rotating a tennis ball, spinning a tube - needed between 2 and 13 rollouts, or 3.3 to 20 minutes per task. Three policies then succeeded in all 30 evaluation runs. The failures cluster where the task is closest to the limit: aligning the screwdriver tip with the screw head, the task that took the most rollouts, succeeded in 11 of 30 runs, and spinning the tube in 17 of 30.
+
+The honest caveat is that WISP is not a general-purpose manipulation stack. The policies it writes are short-horizon and single-subtask, the authors note it as future work to extend the method to longer sequences. But it does isolate something the prompt-to-frozen-policy design cannot: the model gets to change the controller's parameters, not just its instructions, and for contact-rich tasks that apparently matters more than the number of rollouts.
+
+Source: [arXiv:2612.29333](https://arxiv.org/abs/2612.29333)

@@ -7744,6 +7744,22 @@
       "slugs": [
         "2026-12-18-metagrail-meta-reasoning-guardrail"
       ]
+    },
+    {
+      "term": "WISP Weight-space Iterative Synthesis of Policies VLM Designs Neural Network Writes Weights From Scratch Dexterous Hand Joint Tactile Feedback No Gradients Demonstrations Rewards Success Labels University of Michigan Samsung Research America Simulation 32 Rollouts Tennis Ball 67.50 vs PPO 68.75 Nut 97.50 vs 100 Screwdriver 88.13 vs 87.50 Perturbation 71.88 vs ASPIRE 30.00 Median Update Time 6.15-10.10 Seconds PPO 20480 275594 Rollouts Real Hardware Six Tasks 2-13 Rollouts 3.3-20 Minutes Align Screwdriver 36.7% Turn Screwdriver 86.7% Thread Nut 100% Remove Bottle Cap 100% Rotate Tennis Ball 100% Spin Tube 56.7% Three Policies 30 of 30 arXiv 2612.29333 December 2026",
+      "count": 1,
+      "last_published": "2026-12-18",
+      "slugs": [
+        "2026-12-18-wisp-weight-space-programming-dexterous-hand"
+      ]
+    },
+    {
+      "term": "Loghub-3.0 Observability Benchmark Agentic Cloud Systems Atrium 27 Unmodified Open Source Products 40 Real Vulnerabilities 24 CWE Classes 410 Vulnerability Runs 288 Fault Controls Blocked Attack Control Successful Versus Blocked 6.7% Versus 60.8% Attacks Benign 19 AIOps Security Detectors Fused Logs Metrics Packets Traces 9 of 40 CVEs 1 of 16 Quiet CVEs 12 Root Cause Analysis Methods Zero Lift 30 of 40 CVEs Lack Check To Log 860 LOC External Decision-Plane Monitor 12 of 30 Quiet CVEs Zero False Positives 3 Wire-Visible CVEs 7 Unseen AI Products n8n 2.29.7 GraphQL Credential Egress 48 MiB 1.3 KB 0.2% NJU NTU CUHK PolyU arXiv 2612.27806 December 2026",
+      "count": 1,
+      "last_published": "2026-12-18",
+      "slugs": [
+        "2026-12-18-loghub-3-quiet-cve-observability"
+      ]
     }
   ]
 }
