@@ -1,0 +1,26 @@
+---
+title: "Self-Induced Livelock: Context Compaction Traps Coding Agents in Endless Loops"
+date: "2026-12-18 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Tools & Frameworks
+summary: "Replacing the model with a dumb script that just reads missing files still traps in a compaction loop, reproduced across six released agent harnesses - one burned 132 million input tokens without producing a result."
+image: "/assets/post-images/2026-12-18-self-induced-livelock-agent-harnesses.svg"
+---
+
+A coding agent can read exactly the right files and still never see them at the same time. The harness calls the model, runs the tools, and to keep the conversation short it replaces older messages with a summary. That summary can drop the file the model needs. Reading it again triggers another compaction, which drops a different file. The agent loops, and the loop is caused by the very mechanism meant to save tokens.
+
+Xin Xu, Yuxiang Liu, Yang Liu and Jiayu Lu ([arXiv:2612.29384](https://arxiv.org/abs/2612.29384)) isolate this failure by removing the intelligence from the loop. They replaced the model with a script that reads whatever files are missing and acts as soon as they are present. A cycle that traps even that script is, by their definition, a self-induced livelock.
+
+Their analysis identifies the mechanism: when a summary's list of completed steps leaves too little room for the next step, compaction becomes self-defeating. From harness code and request sizes measured in a calibration run, they predicted which settings would let the script finish. Those predictions, registered before testing on new file counts or sizes, matched 60 of 62 outcomes.
+
+The result matters because the phenomenon reproduces in shipped software. They triggered loops in six released harnesses at selected settings. Four kept looping until the experiment's timers expired - 180 seconds in the pi harness - and the other two hit limits on agent steps or retries after oversized requests. In one run the Hermes harness sent 132 million input tokens of word fragments without ever producing a result.
+
+The proposed fix is a monitor rather than a bigger context window. It looks for new text from unseen tool calls, or writes that introduce a new combination of tool and arguments. On held-out settings it stopped all 48 scripted loops, let all 48 control runs finish, and forwarded between 86.8% and 99.8% fewer tokens on looping runs than unguarded ones.
+
+Compaction thresholds are also directly tunable against the failure. Using pi's own size estimate after the script's last read as the reference point, GPT-5-mini looped until stopped in 11 of 40 runs below that reference and in none of the 40 runs above it.
+
+For anyone running coding agents in production, the practical takeaway is that the compaction trigger is a stability parameter, not a housekeeping detail. Set it conservatively, and watch for novelty in tool-call patterns - repeated identical calls under a changing context are the fingerprint of the trap.
+
+Source: [arXiv:2612.29384](https://arxiv.org/abs/2612.29384)

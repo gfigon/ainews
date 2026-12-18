@@ -1,0 +1,26 @@
+---
+title: "Prefix-Cache Thrashing: How a Rush of Agents Kills the Cache They Depend On"
+date: "2026-12-18 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Agents & Automation
+summary: "Multi-turn agents resend growing contexts and lean on GPU prefix caches to skip redundant prefill, but a short burst of concurrent sessions can push FCFS schedulers past the all-miss throughput threshold, where cache hits cease entirely and latency explodes 20-35x."
+image: "/assets/post-images/2026-12-18-prefix-cache-thrashing-agent-serving.svg"
+---
+
+Multi-turn LLM agents have an awkward infrastructure dependency. Every turn resends the growing conversation, so serving them without a prefix cache means paying for the same prefill over and over. Production engines cache prefixes on the GPU and hope hits stay high enough that steady-state throughput beats the all-miss rate - the throughput a server shows with caching switched off.
+
+Akshat Valse, Mahdi Samani and Ali Jannesari ([arXiv:2612.29390](https://arxiv.org/abs/2612.29390)) show that this hope fails in a very specific way, and that the failure has a clean analytical threshold rather than being a vague capacity problem.
+
+On SGLang and vLLM under FCFS scheduling, a one-minute surge of 200 sessions triggered persistent KV-cache thrashing: almost no hits survived to the end of the run, in 30 of 30 initial 7B/8B trials and 8 of 8 on a 48 GB A40. Median session latency rose by 20.8x to 35.4x, and uncached prefill tokens by 9.5x to 25.9x. Spreading the same 200 sessions over ten or thirty minutes did not rescue throughput on A100 or A40 hardware, and on a 4-GPU TP4 32B setup all eight surge runs lost their hits while the baselines kept them.
+
+The theory explains why. In an FCFS/LRU queueing model the stability threshold equals the all-miss capacity regardless of what a hit costs: below that rate, follow-up turns hit; above it, hits cease and queues grow linearly. Fine-grained post-surge cuts on SGLang put the received-load recovery boundary at 1.0055x the all-miss rate, with a confidence interval of [0.9709, 1.0371] - remarkably tight, and consistent with 1.019 measured independently from deep-queue speed.
+
+The fixes are all about admission control rather than more hardware. Bounding concurrent sessions through lossless queuing prevented thrashing in 30 of 30 runs, shedding worked, and a mid-overload pausing cap restored hits on A100, A40 and 4 of 4 TP4 32B runs. Under a processor-sharing model, a pool-sized non-pausing cap eliminates collapse at all rates and keeps queues stable below a closed-form rate.
+
+Multi-replica deployments add a trap. Load-aware escape routing cascaded a 400-session surge to all four A100 replicas, inflating median latency 13.7x and uncached prefill 7.8x versus per-replica caps that kept hits cluster-wide. Pooling per-replica gating at the right cap size eliminates collapse at all rates.
+
+The operational lesson is concrete: measure your engine's all-miss throughput, treat it as a hard admission ceiling, and cap concurrent agent sessions well below it. Multi-turn agent serving is a queueing-stability problem wearing a GPU costume.
+
+Source: [arXiv:2612.29390](https://arxiv.org/abs/2612.29390)

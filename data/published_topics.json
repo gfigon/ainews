@@ -7720,6 +7720,30 @@
       "slugs": [
         "2026-12-17-etherwm-video-model-robot-world-modeling"
       ]
+    },
+    {
+      "term": "Prefix-Cache Thrashing Stability Limits Admission Control LLM Agent Serving SGLang vLLM FCFS 200 Sessions One-Minute Surge KV Cache Hits Collapse 30/30 7B 8B 8/8 A40 Median Session Latency 20.8x 35.4x Uncached Prefill 9.5x 25.9x A100 TP4 32B All-Miss Throughput Stability Threshold Queues Grow Linearly Recovery Boundary 1.0055x Confidence Interval 0.9709 1.0371 Lossless Queuing Shedding Pausing Cap Processor Sharing Pool-Sized Non-Pausing Cap n* Load-Aware Escape Routing 400 Sessions 4 Replicas 13.7x 7.8x arXiv 2612.29390 December 2026",
+      "count": 1,
+      "last_published": "2026-12-18",
+      "slugs": [
+        "2026-12-18-prefix-cache-thrashing-agent-serving"
+      ]
+    },
+    {
+      "term": "Self-Induced Livelock LLM Agent Harnesses Context Compaction Summary Discards File Coding Agent Script Replaced Model No Result Harness Six Released Harnesses pi Harness 180 Seconds Hermes 132 Million Input Tokens Monitor Unseen Tool Calls New Tool Argument Combinations 48 Scripted Loops Stopped 48 Control Runs 86.8% 99.8% Fewer Tokens pi Compaction Size Reference GPT-5-mini 11 of 40 Below Reference None of 40 Above 60 of 62 Predictions arXiv 2612.29384 December 2026",
+      "count": 1,
+      "last_published": "2026-12-18",
+      "slugs": [
+        "2026-12-18-self-induced-livelock-agent-harnesses"
+      ]
+    },
+    {
+      "term": "MetaGrail Meta Agent Guardrail Meta-Reasoning Meta-Knowledge Training-Free Safety Conditions Evidence Dependencies Security Knowledge Base Foreground Auditing Subagents Background Self-Supervision Task Completion Execution Safety AgentDojo AgentDyn DecodingTrust-Agent Platform DTAP Sample-Weighted Attack Success Rate 2.01% Utility 87.87% 1.67 Seconds Audit Tool Call Test-Time Adaptation arXiv 2612.28644 December 2026",
+      "count": 1,
+      "last_published": "2026-12-18",
+      "slugs": [
+        "2026-12-18-metagrail-meta-reasoning-guardrail"
+      ]
     }
   ]
 }
