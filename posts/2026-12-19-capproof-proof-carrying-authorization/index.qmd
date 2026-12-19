@@ -1,0 +1,22 @@
+---
+title: "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents"
+date: "2026-12-19 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Tools & Frameworks
+summary: "Most agent guardrails check what the model says, not whether it is allowed to act. CapProof moves authorization out of the prompt: a deterministic verifier, a durable capability ledger and single-use ExecutionLeases that stop documents and memory from laundering authority."
+image: "/assets/post-images/2026-12-19-capproof-proof-carrying-authorization.svg"
+---
+
+The weakest link in most tool-using agents is not the prompt. It is the assumption that anything an agent reads can act as permission. A document, a tool output, a memory entry, a delegation message or a piece of metadata can all be treated - implicitly - as durable, transferable, replayable authority to send a message, edit a file or run a command. Xu Zheng, FeiYu Wu, YiMing Dai, Zhuocheng Wang and Hui Li name this failure mode authority laundering, and their CapProof system attacks it by moving authorization out of the model's reach entirely.
+
+The architecture is deliberately untrusting. The agent, and the component that synthesizes proofs, are treated as adversaries that may misbehave at any moment. Authority lives in a structured grant, and every transition of that authority must be attenuated - narrowed - along typed edges. A deterministic verifier then checks three properties: the authority is rooted in a real grant, it has been attenuated through legitimate transitions, and it is bound to the canonical action about to be performed. Only then does a durable ledger reserve a matching capability and mint a sink-checked ExecutionLease - a single-use token that the executor will accept once and then retire.
+
+The evaluation numbers are more interesting than the design. Across two deterministic reproductions of a 400-case benchmark, 185 of 200 attacks ended in a safe terminal resolution. The remaining 15 were crash-and-retry cases whose external effect status stays unknown, but each issued at most one lease and got no automatic retry, and all 200 paired benign controls committed normally. On a separately sealed set, no confirmed or possible unauthorized effect appeared among 50 attacks. In 48 controlled agent-runtime runs, deny and ask decisions never reached the executor at all.
+
+Two caveats keep this honest. The sealed first look completed only 42 of 50 benign controls, and a post-fix diagnostic reached 44 of 50 - so the system's conservative bias is measurable, not theoretical. And the authors claim complete mediation only for the foreground MCP message, file and command-template paths, and only at-most-once authorization, not exactly-once external effects.
+
+For anyone building agent infrastructure, the structural lesson matters more than the benchmark: proof-carrying authorization is a pattern worth copying. It does not ask a language model to be careful with permissions. It makes permission impossible to launder in the first place, at roughly 80 ms median latency on the foreground paths.
+
+Source: [arXiv:2612.28569](https://arxiv.org/abs/2612.28569)

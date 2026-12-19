@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-19-capproof-proof-carrying-authorization/index.html",
+      "/posts/2026-12-19-mapping-ai-evaluation-ecosystem/index.html",
+      "/posts/2026-12-19-negotiation-based-attacks-llm-agents/index.html",
       "/posts/2026-12-18-sietok-exact-gpu-tokenization/index.html",
       "/posts/2026-12-18-diffusion-recipe-fingerprint-leak/index.html",
       "/posts/2026-12-18-loghub-3-quiet-cve-observability/index.html",

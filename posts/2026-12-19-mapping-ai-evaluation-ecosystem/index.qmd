@@ -1,0 +1,24 @@
+---
+title: "Mapping the AI Evaluation Ecosystem: Who Gets Access to Frontier Models"
+date: "2026-12-19 08:00"
+author: "AI News Editorial"
+categories:
+  - Industry News
+  - AI Security & Policy
+summary: "Hugging Face and the EvalEval Coalition mapped 72 third-party AI evaluators and found where the access really goes: 31 organizations saw unreleased models, six of them embedded inside Anthropic or OpenAI, and 25 of the 31 sit in the US and UK."
+image: "/assets/post-images/2026-12-19-mapping-ai-evaluation-ecosystem.svg"
+---
+
+Who actually gets to test frontier models before anyone else does? Hugging Face, working with the EvalEval Coalition, has answered that with a directory: the Third-Party AI Evaluator Rolodex, an interactive map of 72 organizations that conduct, commission or support evaluations of open- and closed-weight frontier models, built from model cards, papers and public announcements.
+
+The access picture is uneven. Forty of the 72 organizations have a publicly documented arrangement with at least one developer. Twenty-eight tested a model before release and six took part in embedded evaluations, where researchers get developer systems, documentation and personnel; three did both, so 31 organizations had some form of model access. Nine more hold research partnerships or advisory roles without direct access. All six embedded evaluators worked with Anthropic, OpenAI or both, and 25 of the 31 access-holders are headquartered in the US or UK.
+
+Geography also predicts whose risks get examined. Safeguards and monitoring specialists received access far more often than groups focused on consumer safety, societal harms, fairness, or regional and linguistic contexts. The mapping between 16 developers and 42 evaluators shows a sharp asymmetry between ecosystems: none of the eight US developers publicly named a China-headquartered evaluation partner, while Chinese developers reported working with both domestic and international evaluators - Tencent credits Fangcun AI, ALICE and Neo Research, and Belgium's Aikido Security ran a pre-release assessment of Z.ai's GLM-5.3.
+
+Disclosure practices are the other half of the story. An October 2026 analysis of nine leading Chinese developers found model-specific safety results for only 3.6 percent of their releases. Open weights are quietly offsetting this: the US and UK institutes' joint cyber assessment of Kimi K3, Vals AI's evaluation of MiniMax M4 and SaferAI's assessment of GLM-5.2 were all possible precisely because outsiders could evaluate without a developer handshake.
+
+The post also tracks the timeline from November 2024 to December 2026, marking evaluation arrangements, security incidents, emerging standards and policy proposals, and it comes with guidance on openness and disclosure that evaluators are asked to follow. The EvalEval Coalition intends to keep expanding the directory as new models and evaluation partnerships are announced.
+
+The Rolodex is published as an interactive Space and is explicitly designed to be updated as new evaluations and partnerships appear. The uncomfortable baseline it documents is that independent scrutiny is a network effect - and the organizations best placed to do it about harms in their own communities are the ones least likely to get the keys.
+
+Source: [Hugging Face Blog](https://huggingface.co/blog/mapping-evaluation-ecosystem)
