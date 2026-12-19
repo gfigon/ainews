@@ -7816,6 +7816,22 @@
       "slugs": [
         "2026-12-19-asr-vocabulary-refresh-emerging-names"
       ]
+    },
+    {
+      "term": "DARC Defect-Adaptive Reanchoring Controller Video World Model Caching Latent-State Geometry Exposure Counter Reanchor Spearman 0.95 Jetson AGX Thor 2.4-3.0x Speedup 59-70% Energy Reduction ICLR 2027 arXiv 2612.29444",
+      "count": 1,
+      "last_published": "2026-12-19",
+      "slugs": [
+        "2026-12-19-darc-edge-video-world-model-caching"
+      ]
+    },
+    {
+      "term": "To Fool a Judge Fool Yourself RL LLM Quality Judge Reward Motivated Reasoning CoT Monitors White-Box Interpretability Oracle Lens Activation Oracles Natural Language Autoencoders Detect Bias arXiv 2612.29341 December 2026",
+      "count": 1,
+      "last_published": "2026-12-19",
+      "slugs": [
+        "2026-12-19-rl-judge-hides-bias-from-white-box-monitors"
+      ]
     }
   ]
 }

@@ -1,0 +1,28 @@
+---
+title: "DARC: Caching Video World Models Without Caching the Error"
+date: "2026-12-19 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "A training-free controller reuses every fresh neural evaluation twice, letting video world models run 2.4-3.0x faster on Jetson AGX Thor with 59-70% less energy by measuring reuse error instead of assuming it away."
+image: "/assets/post-images/2026-12-19-darc-edge-video-world-model-caching.svg"
+---
+
+Video world models - the generative models behind robotics simulation, game engines and autonomous driving - are expensive for one reason: sampling a trajectory means running the network over and over, step after step. The obvious fix is caching: evaluate fully every so often, reuse the previous output in between.
+
+That fix has a flaw that is easy to miss. Caching changes the trajectory: every skipped evaluation introduces approximation error that propagates forward. Worse, the error is unobservable precisely when it is introduced - you cannot measure the gap between a cached and the true output without paying for the true one.
+
+Umair Nawaz, Ufaq Khan, Abdelrahman M. Shaker, Muhammad Haris Khan, Salman Khan and Fahad Shahbaz Khan ([arXiv:2612.29444](https://arxiv.org/abs/2612.29444), accepted at ICLR 2027) propose the Defect-Adaptive Reanchoring Controller, or DARC: a training-free method that treats every fresh evaluation as doing double duty.
+
+The first job is ordinary. A fresh evaluation becomes an anchor - a reference point the predictor uses to forecast what the model would output on the steps it is about to skip. DARC builds that forecast from latent-state geometry and timestep position rather than output similarity alone, so it can tell "this step is nearly identical to the last one" from "this step looks similar but sits elsewhere in the state manifold."
+
+The second job is the interesting one. The same fresh evaluation also serves as feedback on the forecast it replaces. Because you only get that feedback when you pay for a real evaluation, DARC calibrates its predictor from pre-call forecast errors and counts its exposure: how much of the trajectory rests on predictions rather than ground truth. When that crosses a threshold, the controller reanchors - it pays for another real evaluation and starts over.
+
+The routing signal is what makes this more than a heuristic. DARC's estimate of reuse error correlates with actual error at Spearman rho of 0.95, versus at most 0.50 for prior caches. The controller knows when it is wrong - exactly the property standard caches lack.
+
+Results hold across four world-model families and seven benchmarks. On edge-class hardware - Jetson AGX Thor - DARC delivers 2.4-3.0x end-to-end speedup with 59-70% lower energy, and up to 3.8x across five GPU platforms, with quality close to the unaccelerated reference. Critically, when every cache is tuned to the same target speed, DARC stays closest to the unaccelerated model on all seven benchmarks - it wins by skipping the right steps, not more of them.
+
+Caching without an error signal is a bet that drift stays small. DARC turns that bet into a measurement.
+
+Source: [arXiv:2612.29444](https://arxiv.org/abs/2612.29444)

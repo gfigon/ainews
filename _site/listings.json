@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-19-darc-edge-video-world-model-caching/index.html",
+      "/posts/2026-12-19-rl-judge-hides-bias-from-white-box-monitors/index.html",
       "/posts/2026-12-19-asr-vocabulary-refresh-emerging-names/index.html",
       "/posts/2026-12-19-focus-observability-robot-data-curation/index.html",
       "/posts/2026-12-19-capproof-proof-carrying-authorization/index.html",
