@@ -1,0 +1,24 @@
+---
+title: "FOCUS: Robot Data Curation by Estimating What the Policy Cannot See"
+date: "2026-12-19 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "A conditional-mutual-information test scores each robot demonstration by how much action-relevant information the policy observations actually contain, and filtering out the unobservable 40% raises closed-loop manipulation success by 20.5 percentage points."
+image: "/assets/post-images/2026-12-19-focus-observability-robot-data-curation.svg"
+---
+
+The standard way to improve a robot policy is to collect more demonstrations. That assumption quietly assumes every successful demo is worth keeping. A teleoperation session can succeed by luck: the arm reached the mug, but the trajectory never revealed whether the mug's position or the gripper's orientation was actually the deciding variable. Train on that data and you are teaching the policy a correlation it cannot see.
+
+Tian Gao, Zhengxu Yan, Anubha Mahajan, Rohan Tan Bhowmik, Joey Hejna, Dorsa Sadigh and Chelsea Finn ([arXiv:2612.29411](https://arxiv.org/abs/2612.29411)) attack that problem with an information-theoretic definition of observability: the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. The framing shifts the question from "is this demonstration good?" to "is this demonstration legible to the policy that will learn from it?"
+
+The mechanism is a test for hidden action information. Instead of inspecting trajectories directly, FOCUS asks whether an auxiliary observation - extra camera views, robot state, sensor readings the policy will not get - tells you something about the demonstrated action beyond what the policy's own observation already reveals. That is exactly a conditional mutual information between the auxiliary observation and the action, given the policy observation. High conditional mutual information means the demo hinges on something the policy cannot see; low values mean the demonstration is self-contained from the policy's point of view.
+
+Those scores are then used the way a curator would use them. Demonstrations are ranked, the least observable ones are filtered out, and imitation learning proceeds on what remains. The scores turn out to track human judgments of observability across two simulated and four real-robot manipulation tasks, which matters because it means the metric is not an opaque proxy - it agrees with what a person watching the rollouts would say.
+
+The payoff is large enough to be counterintuitive: across six manipulation tasks, training on the filtered set improves closed-loop policy success by an average of 20.5 percentage points over training on the full dataset, while retaining only 60% of the demonstrations. Less data, better policy.
+
+The practical lesson for anyone building robot datasets is that curation has to be relative to the learner, not absolute. A demonstration that is perfectly adequate in the lab can be uninformative for a particular policy configuration, sensor placement or camera angle. The right question is never "is this trajectory correct?" but "does this trajectory contain what my policy needs to see?" That is a measurement you can automate, and for once it pays for itself - discarding four demonstrations in ten bought a fifth of the performance back.
+
+Source: [arXiv:2612.29411](https://arxiv.org/abs/2612.29411)

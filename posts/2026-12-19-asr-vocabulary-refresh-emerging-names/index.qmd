@@ -1,0 +1,24 @@
+---
+title: "How Often Should ASR Systems Refresh Their Vocabulary? Daily Beats Hotwords and LoRA"
+date: "2026-12-19 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Eight frozen speech recognizers across five architectures collapse to a 45-51% ceiling on fresh coinages, and a daily catalog refresh plus phonetic retrieval lifts recall to 91.7% - outperforming oracle hotwords by more than 74 points."
+image: "/assets/post-images/2026-12-19-asr-vocabulary-refresh-emerging-names.svg"
+---
+
+A speech recognizer is a frozen model plus whatever vocabulary you hand it. The question that matters operationally is how often that vocabulary needs refreshing, and the industry default - add hotwords, fine-tune when accuracy drops - turns out to be the weakest available answer.
+
+Guanzheng Wei and Ziyi Zhao ([arXiv:2612.29323](https://arxiv.org/abs/2612.29323)) measure the gap directly. They evaluate eight frozen ASR models spanning five architectures and four eras (2023 to 2026): Whisper-large-v3, Whisper-v3-turbo, SeACo-Paraformer, SenseVoiceSmall, FireRedASR2-AED, GLM-ASR-Nano-2512, and Qwen3-ASR-0.6B and 1.7B. The test sets are adversarial by design - dated review clips from Horizon 49, a 159-clip breadth set covering 52 name families, and PureCoinage-24, built from late-2024 to 2026 coinages and non-serial product compounds.
+
+The baselines are where it gets interesting. All six autoregressive models converge into a narrow 45-51% unaided ceiling on one public split, and 28-35% on the harder OpenClaw split, with non-autoregressive models trailing at 24-32%. Strip out serial versions, acronyms, homophones and standalone mature brands, and unaided recall across all eight models falls to 9.7-37.8%, with integer-to-text normalization contributing exactly 0.0 points. The models have not learned a name; they have memorized the shape of names they saw.
+
+External lexicons are where the wins come from. With three title-free prompt slots, a daily catalog refresh lifts Qwen3-ASR-1.7B recall on Horizon 49 from 79.2% to 90.0% across a 30-day cycle, an improvement of 10.8 points concentrated precisely in the launch window. Without titles to lean on, pinyin-Metaphone Top-3 retrieval takes the same model from 45.9% to 85.9% on the breadth set, a 45.3-point family-weighted gain with zero false positives out of 28 families, and it still holds at 71.6% when the retrieval pool is inflated to 10,000 distractors. On PureCoinage-24, the 1.7B model reaches 91.7% and the 0.6B model 86.5%, with 0 of 20 false positives.
+
+The comparison that should end the debate is with hotwords. SeACo-Paraformer, given oracle hotwords, reaches 17.0% on the same coinage set - more than 74 points behind phonetic retrieval with no curated list at all. Across 5,559 audiobook utterances and held-out LoRA runs, reliable external lexicons consistently beat both self-predicted histories and lightweight parameter updates.
+
+The operational recipe is almost boring: refresh the candidate catalog daily, retrieve phonetically rather than semantically, and do not fine-tune. If your recognizer is mishearing the name of a product that shipped last week, the fix is not a training run, it is a lookup table that you refresh as often as you refresh your DNS.
+
+Source: [arXiv:2612.29323](https://arxiv.org/abs/2612.29323)
