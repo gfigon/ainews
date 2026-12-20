@@ -7853,6 +7853,22 @@
       "slugs": [
         "2026-12-20-metamorphysics-gpu-physics-real2sim"
       ]
+    },
+    {
+      "term": "AutoCV-Bench Autonomous Computer Vision Engineering 46 Application-Level Problems Six Domains Human Expert Reference Solution Fixed GPU Time Budget Four Frontier Models Independent CV Agent CV Expert Fixed Coding Agent Claude Fable 5.2 Leads Independent Gemini 4 Neon Best Expert Delegation 68.9 69.5 59% Lower Token Cost 75% Suitable Specialist Family Selected Problem Formulation Representation Granularity Spatial Decomposition Hidden Shift Noisy Labels Multi-Model Pipelines MBZUAI December 2026",
+      "count": 1,
+      "last_published": "December 2026",
+      "slugs": [
+        "2026-12-20-autocv-bench-frontier-models-build-vision-systems"
+      ]
+    },
+    {
+      "term": "AMoMo World Motion Model Future as Query Predict Contact and Metric 3D Motion Single RGB Image Language Instruction Video Diffusion Transformer Future-Token Attention to Observed Tokens Image Grid No Future Frame Generation Decoder Heatmap Depth Map Per Waypoint Camera Geometry Lift 3D LoRA Trajectory Supervision Only 13.8 cm vs 24.7 cm AFUN 27.4 cm 3D-HAMSTER 0.352 s vs 3.91 s 661 s Dream2Flow Westlake University HKU arXiv 2612.29449 December 2026",
+      "count": 1,
+      "last_published": "December 2026",
+      "slugs": [
+        "2026-12-20-amomo-future-as-query-world-motion-model"
+      ]
     }
   ]
 }
