@@ -1,0 +1,22 @@
+---
+title: "AMoMo: Using a Video Model's Future Tokens as a Query for Robot Motion"
+date: "2026-12-20 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Infrastructure
+summary: "A world motion model from Westlake University reads the attention that future video tokens pay to the current frame, predicting contact points and metric 3D trajectories from a single RGB image in 0.35 seconds without rendering a single future frame."
+image: "/assets/post-images/2026-12-20-amomo-future-as-query-world-motion-model.svg"
+---
+
+To open a drawer you have to know two things: where to grab it, and how the drawer will move once you do. Predicting both from a single image plus a sentence like "pull the drawer" is what a world motion model is for - and until now it has usually meant generating a future video, tracking the moving part through it, and lifting that motion into 3D. The rendering step is what kills it: every prediction waits for a full video to exist.
+
+AMoMo, from Westlake University and the University of Hong Kong, removes the wait. In a video diffusion transformer the future tokens start as noise and attend to the observed frame to decide how to denoise themselves. That interaction is already there in the first forward pass, before any future frame has been rendered. So AMoMo aggregates the attention flowing from future tokens back to the observed tokens, laid out on the image grid, and fuses it with instruction-conditioned features from the observed frame. The query happens inside the pretrained video transformer, with no external points or masks to specify by hand - the model decides which region of the scene the instruction is about.
+
+A decoder turns that readout into geometry: observed depth supplies scale, and for each waypoint the model predicts a contact heatmap plus its own depth map, because a moving point need not stay on the surface seen in the first frame. Camera intrinsics then lift the waypoints into a metric 3D trajectory, with the contact point represented as the first waypoint. Training uses trajectory supervision only - heatmap, depth and 3D losses - with LoRA adapters inside the DiT and no video-generation objective at all.
+
+The accuracy and speed numbers are where the design pays off. Across seven test sets - scanned scenes, real robot observations and simulated interactions - average displacement error falls to 13.8 cm, against 24.7 cm for AFUN and 27.4 cm for 3D-HAMSTER, while training on a fraction of the trajectory data 3D-HAMSTER needs. A single prediction takes 0.352 seconds, against 3.91 seconds for 3D-HAMSTER and 661 seconds for Dream2Flow. One forward pass of an existing video model replaces a minute of rendering and tracking.
+
+For robots, the practical value is a planner that can ask a question about the future and get a contact location and a motion path back in a fraction of a second - fast enough to sit inside a control loop rather than beside it.
+
+Source: [arXiv:2612.29449](https://arxiv.org/abs/2612.29449)
