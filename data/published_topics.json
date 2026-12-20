@@ -7869,6 +7869,22 @@
       "slugs": [
         "2026-12-20-amomo-future-as-query-world-motion-model"
       ]
+    },
+    {
+      "term": "Flint Benchmark Embodied Fluid Intelligence 283 Physical Puzzles 23 Mechanism Families First-Person Egocentric Vision No Privileged Information Coding Agents Compose Lights Mirrors Circuits Springs Gears Adversarial Shortcut Removal Human Validation Claude Opus 4.8 25.6% Claude Opus 5 53.1% Claude Opus 5.5 85.7% GPT-6 Astra 92.5% Gemini 4 Argon 96.0% Gemini 4 Neon 98.1% Human Playtesters 92.9% 39x Failure Rate Reduction Six Months 500 Dollar Budget 20 Dollar Budget SCE 0.51 Cost Per State 10.2x Apple Stanford arXiv 2612.29393 December 2026",
+      "count": 1,
+      "last_published": "2026-12-20",
+      "slugs": [
+        "2026-12-20-flint-embodied-fluid-intelligence-benchmark"
+      ]
+    },
+    {
+      "term": "CryptoBench-SC Verifiable Evaluation Agents Symmetric Cryptanalysis 170 Research-Level Tasks Xidian University Trajectory-to-Evidence T2E Evidence Extraction Verifier Proof Obligations 24 Combinations Six Models Four Frameworks Claude Opus 5.5 Claude Code 37.1% 63 Tasks GPT-5.6-sol Codex CLI 36.5% Proof Tasks 29.3% 266 of 1522 Correct Answers Without Evidence Differential Trail Lower Bound 10.4% Active S-Box 61.1% Qwen 3.8 Max 24.7% 18.2% Framework Effect arXiv 2612.29063 December 2026",
+      "count": 1,
+      "last_published": "2026-12-20",
+      "slugs": [
+        "2026-12-20-cryptobench-sc-verifiable-cryptanalysis-agents"
+      ]
     }
   ]
 }

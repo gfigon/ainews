@@ -1,0 +1,24 @@
+---
+title: "CryptoBench-SC: Correct Answers Are Not the Same as Supported Ones"
+date: "2026-12-20 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "A benchmark of 170 research-level symmetric cryptanalysis tasks shows the best agent pair finishes only 37% of them - and that 266 correct answers collapse once you demand the evidence behind them."
+image: "/assets/post-images/2026-12-20-cryptobench-sc-verifiable-cryptanalysis-agents.svg"
+---
+
+Automatizing symmetric cryptanalysis means automating three things at once: modelling the cipher, solving it, and proving the solution. Benchmarks have mostly measured the second while ignoring the third, which is exactly where an agent can look right and be wrong.
+
+CryptoBench-SC, from Xidian University, fixes the scoring side. Its 170 tasks are extracted from published papers, supplementary material and authors' own source code, then re-instantiated with explicit boundaries - primitive, rounds, attack conditions - so a task preserves its original difficulty. Reference conclusions come from recomputation, independent tool replay and expert cross-review. Each task then gets a bespoke verifier.
+
+The scoring method, Trajectory-to-Evidence, is the real contribution. T2E pulls traceable evidence out of messages, commands, tool results, solver logs and file artifacts, then checks whether those items and their dependencies satisfy the conditions a conclusion actually requires. The agent does not have to reproduce a reference solution route - equivalent routes count - but the reasoning has to hold up.
+
+The results are sobering. Across 24 combinations of six models and four agent frameworks, the best pairing (Claude Opus 5.5 with Claude Code) reaches a verifiable completion rate of 37.1%, 63 of 170 tasks. GPT-5.6-sol with Codex CLI manages 36.5%. Proof tasks - bound derivation, optimality arguments - land at 29.3%, and differential-trail lower bounds at 10.4%. Of 1,522 fully correct answers, 266 fail the evidence check, which is enough to flip the ranking between DeepSeek V4 Pro and Grok 4.7.
+
+Two more findings cut against benchmark orthodoxy. The same Qwen 3.8 Max scores 24.7% with Claude Code and 18.2% with Qwen Code, so the harness is not a neutral container. And across three runs on 40 tasks, Claude succeeded at least once on 19 tasks but on only 11 every time - similar completion counts hiding a churning set of successes.
+
+The task mix explains much of it. Active-S-box problems, where the agent can mostly enumerate and compute, reach 61.1% verifiable completion. Differential-trail lower bounds - proving that no better trail exists - reach 10.4%, with every model below 15%. Roughly half of incomplete runs still retain verified intermediate results overall, but that drops to 15.4% on proof tasks while search and optimization holds 71.6%. The agents are good at running the machinery and bad at arguing that the answer is optimal, which is precisely the part a cryptanalytic result rests on.
+
+Source: [arXiv:2612.29063](https://arxiv.org/abs/2612.29063)
