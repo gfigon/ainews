@@ -1,0 +1,26 @@
+---
+title: "Mistral 5 Nano and Flash: Open Weights That Fit on One Hopper"
+date: "2026-12-20 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - AI Infrastructure
+summary: "Mistral's previewed NemoChonks put a 95B/7B-active model on a single NVIDIA Hopper GPU and a 422B/24B-active model at 40.4 on the Artificial Analysis Intelligence Index, with a modified-MIT license that stays free below large-scale commercial use."
+image: "/assets/post-images/2026-12-20-mistral-5-nemochonks-open-weights.svg"
+---
+
+Mistral opened its fifth-generation previews on 17 December with a deliberately unglamorous pitch: worth the weight. The NemoChonks - Mistral 5 Nano and Mistral 5 Flash - are MoE models aimed squarely at the segment where most enterprise and robotics workloads actually live, which is a single datacenter or VPC rather than a hyperscale cluster.
+
+Mistral 5 Nano carries 95B total parameters with 7B active and runs on a single NVIDIA Hopper GPU. Mistral 5 Flash carries 422B total with 24B active, scores 40.4 on the Artificial Analysis Intelligence Index, and takes two of the top five open-weight slots on that composite across knowledge work, coding, science and general intelligence. Both were pre-trained with NVIDIA on the DSX AI Factory Platform as part of the Nemotron Coalition, then post-trained by Mistral.
+
+The company's own uncontaminated coding evaluation is the more interesting number. Mistral held out 200 merged pull requests from its own monorepo, turned them into verifiable tasks, and watched its own models improve on them: 6% for Devstral 2, 60% for Mistral Large 4 in October, 77% for Mistral 5 Flash. Flash matches DeepSeek V4.1 Flash and approaches Claude Opus 5.5 while staying at less than half the size of Large 4. Nano outperforms Large 4 while running more than 15 times faster.
+
+Pricing undercuts the closed frontier. Flash is $0.21 per million input tokens, $0.025 cached and $0.60 output; Nano is $0.105, $0.0125 and $0.30. On the Artificial Analysis Cyber Index, Flash max scores 65 and Nano 64, and both sit on the Pareto frontier for cyber capability against cost per task - roughly a fifth and an eighth of Kimi K3.1 Pro's $2.81.
+
+Security posture is a deliberate selling point rather than a footnote: the models are reported to perform well in agentic cyber-defense and vulnerability-patching tests while showing the industry's highest refusal rates on malicious tasks.
+
+Licensing keeps the door open for most users. Weights ship on Hugging Face under the Mistral Ecosystem Open-Weight 5 license, a modified MIT arrangement that is free to use and modify unless you are a large company or a model host.
+
+These are previews, with further improvement promised, so today's numbers are a floor rather than a ceiling. Self-hosting a model that matches frontier open-weight quality, runs on one GPU at the small end, and refuses malicious work at the top of the field is a meaningfully different building block than a rented API.
+
+Source: [Mistral AI — Introducing the NemoChonks](https://mistral.ai/news/mistral-5/)

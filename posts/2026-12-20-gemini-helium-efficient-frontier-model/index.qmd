@@ -1,0 +1,24 @@
+---
+title: "Gemini Helium: Frontier Scores at 40% Fewer Output Tokens"
+date: "2026-12-20 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Industry News
+summary: "Google's new Gemini Helium matches its previous mid-tier flagship on intelligence while burning 40% fewer output tokens, scoring 52.0% on AutomationBench v1.5 and cutting live coding costs 20-30%, which makes fleets of parallel subagents finally affordable."
+image: "/assets/post-images/2026-12-20-gemini-helium-efficient-frontier-model.svg"
+---
+
+Google's model line keeps its tiers, but the new one is priced and tuned for a job the tier used to dodge: running constantly. Released on 18 December, Gemini Helium is the successor to Gemini Hydrogen, and Google's own framing is speed, efficiency and high-volume workloads - scoped edits, repository investigation, parallel subagent execution - rather than hero tasks.
+
+The headline number is efficiency. At its default thinking setting, Helium matches Hydrogen's top intelligence score while using over 40% fewer output tokens, and it climbs to 55 on the updated Artificial Analysis Intelligence Index v5.1 at xhigh, up from Hydrogen's 50. On Zapier's refreshed AutomationBench v1.5 it scores 52.0%, ahead of some larger frontier models, while pricing sits at $1.50 per million input tokens and $7.50 per million output tokens with a 1M-token context window.
+
+Agent discipline is where Google claims the real change. In its internal coding evaluations Helium cuts unrequested actions by more than half and fabricated claims nearly in half, reduces repeat file reads by 54%, and prompts developers to cancel or revert its edits 40% less often than Hydrogen. On SWE-sweep it improves from 5.3% to 9.1% under the mini-SWE harness and from 13.5% to 18.9% with the Antigravity CLI harness running parallel subagents. On the internal TrustyWebBench v1.8 it scores 7.5% against Hydrogen's 1.5%.
+
+The robotics-adjacent demos are more telling than the benchmark table. Google reports Helium designing SolidCraft CAD, planning Raspberry Pi wiring, and training a MuJoCo walking policy in Antigravity that deployed to a physical walking Chrome Dino robot in a single weekend. Separately, Gemini Neon dispatched 25 parallel Helium instances into a live 3D WebGL2 game to hunt bugs, then triaged their reports and replayed browser checks to verify fixes.
+
+That last scenario is the point. Twenty-five workers on one task is only sensible when each worker is cheap, fast and disciplined enough not to invent work. Google estimates coding costs fall 20-30% at medium thinking, with turns completing up to twice as fast at xhigh. Helium is rolling out in the Gemini API, AI Studio, Antigravity, the Gemini app, Gemini for business and AI Mode in Google Search.
+
+None of this makes Helium a reasoning champion. It is a mid-tier slot by design, and its advantage shows up only when a model is called many times a minute, which is exactly what a subagent fleet does. Frontier intelligence stopped being scarce in 2026. Cheap, obedient subagents becoming the scarce thing is how that actually changes what gets built.
+
+Source: [Google — Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)

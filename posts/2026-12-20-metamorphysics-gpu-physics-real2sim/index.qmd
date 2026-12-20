@@ -1,0 +1,24 @@
+---
+title: "Metamorphysics: A GPU Physics Engine That Sim-to-Reals on One Card"
+date: "2026-12-20 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "A new open physics engine pairs Bullet 4 with differentiable articulated dynamics, runs a live digital twin beside a real robot, and reaches 15-20x the training throughput of MuJoCo Warp and Isaac Lab on a single RTX 5090."
+image: "/assets/post-images/2026-12-20-metamorphysics-gpu-physics-real2sim.svg"
+---
+
+Robot learning has a physics problem. Policies are trained in simulation because real trials are slow and destructive, then deployed to machines whose reality drifts slightly from the model. Closing that gap usually means hand-tuning parameters for hours, or accepting a sim-to-real cliff.
+
+Metamorphysics, a new paper by Erwin Coumans, Eric Heiden and Stan Birchfield - the authors behind Bullet and NVIDIA's Isaac Lab - attacks the gap directly with a GPU physics engine built for real-to-sim modeling, in-simulation policy training and sim-to-real transfer. It combines Bullet 4 with articulated dynamics from the Tiny Differentiable Simulator and supports both analytical and neural solvers.
+
+The distinctive piece is a calibrated digital twin that runs alongside the real robot, tracking the robot and objects online and continuously comparing observed against predicted motion. That comparison is a diagnostic: it exposes where simulation and reality disagree instead of leaving the mismatch to be discovered after deployment. The robot can also preview policies and choose camera viewpoints to recover the pose of an occluded part, cutting median translation error under simulated occlusion from 21.9 mm to 1.08 mm. In a demo with an AgileX Piper arm and NIST Task Board 1, a single snapshot seeded 4,096 parallel rollouts of a gear-lifting policy, and a half-speed open-loop replay reproduced a regrasp the preview had predicted.
+
+The speed numbers come from replacing PyTorch PPO with custom CUDA PPO, capturing physics, environment and policy updates in one CUDA graph. On a single RTX 5090, training throughput rose by at least an order of magnitude on three tasks: 15.0x over MuJoCo Warp with PyTorch PPO on Unitree Go2 locomotion, 20.3x over Isaac Lab with PyTorch PPO on NVIDIA Dex lifting, and 10.2x on Wuji Hand 2 cube reorientation.
+
+Fidelity itself is treated as a dial rather than a constant. Simulations morph along a continuum of cost and accuracy - varying level of detail, tuning solver iteration counts, swapping solvers, or blending analytical and neural models. A physics curriculum that ramps fidelity during training cut training-loop time by 35.4% on MicroDuck and 11.1% on Wuji Hand 2 compared with using final-quality physics throughout.
+
+A prototype bridge already connects the Piper simulation to RoboSimStudio, and the paper ships as 24 pages with 14 figures so the pipeline can be inspected rather than trusted. Sim-to-real was never a modelling problem alone. It was a throughput problem - you cannot close the loop on reality if each trial takes a day. The engine that makes the loop cheap wins the argument.
+
+Source: [arXiv:2612.29337](https://arxiv.org/abs/2612.29337)
