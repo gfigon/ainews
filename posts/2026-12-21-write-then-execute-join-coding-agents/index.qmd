@@ -1,0 +1,20 @@
+---
+title: "Written Under Policy, Executed Later: The Gap Coding-Agent Sandboxes Miss"
+date: "2026-12-21 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Security & Policy
+summary: "A Meta-led study of 30 real agent tasks shows the tool-server sandbox is the wrong boundary: the payload survives in files the developer later runs, and no release policy tested held both security and utility."
+image: "/assets/post-images/2026-12-21-write-then-execute-join-coding-agents.svg"
+---
+
+Coding-agent sandboxes are path checks. They decide where the tool server may write, not what it writes. A server allowed to write inside a project can leave behind a build script, a Git pre-commit hook, or a sitecustomize.py that Python imports on every start. Nothing happens when the file appears. Later the developer runs the build or makes a commit, and that file executes with the developer's authority - long after the sandboxed server exited. Both steps are inside policy. A Meta-led team calls the seam between them the write-then-execute join.
+
+The paper's first contribution is measurement, and the number is sobering: the team derived 30 small Python and Node.js exercises from documentation, and in 28 of them a later user-side process executed, mapped, or interpreter-opened as code a file the agent had written. Files the agent authored through its own writing tools account for 22 tasks. Files written by commands the agent ran account for 15 - and still 9 once bytecode and test-runner caches are set aside. The join is not an exotic edge case; it is how the work routinely flows.Then came the part nobody had measured: what happens when you try to block it. The team built a workload containing both malicious payloads and the legitimate handoffs an agent exists to produce - a scaffolded Git hook counts only if it leaves its marker - and ran deployed, research, and developer-tool defenses against it: an allowlisting daemon, Cilium Tetragon eBPF enforcement, noexec mounts, the Anthropic sandbox runtime, the Codex CLI sandbox, direnv, and pre-commit. No configuration lacking a release step both contained the entire eight-payload suite and completed every handoff. Adding a release step did not rescue it either. Promoting a file on its first developer use releases every payload. Trusting what the server declares it wrote holds the suite, but only because their server did not declare its payloads. A payload hidden inside a file the handoffs need is released by every list naming that file - including the oracle list built from benign runs alone.
+
+One approach did work, and it is a reframing: confine the consumer rather than the writer. Running the developer's consuming commands in a sandbox without the developer's home directory kept a developer-only secret and endpoint away from the payloads without costing handoffs that need no ambient authority. The payloads still ran, but limited to writing where the handoffs write, they could alter files only there.
+
+The caveat: the held-out projects are eight from one ecosystem, the enforced configurations ran on reconstructed workspaces rather than fresh agent runs, and the team wrote the attacks and payloads themselves. Even so, this is the clearest statement yet that agent sandboxing solves the wrong half of the problem.
+
+Source: [arXiv:2612.30297](https://arxiv.org/abs/2612.30297)
