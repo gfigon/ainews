@@ -7885,6 +7885,22 @@
       "slugs": [
         "2026-12-20-cryptobench-sc-verifiable-cryptanalysis-agents"
       ]
+    },
+    {
+      "term": "AuroRUA Open-Source Robot-Use Agent Reflective Fine-Tuning ReF2T LIBERO-PRO 80.9% Success Rate ManiSkill3 Generalization AgileX Piper Franka Sim-to-Real 5-50x Faster Execution Audit Agent Mistake-Recovery Trajectories Westlake University HKU arXiv 2612.31345 December 2026",
+      "count": 1,
+      "last_published": "December 2026",
+      "slugs": [
+        "2026-12-21-aurorua-reflective-robot-use-agent"
+      ]
+    },
+    {
+      "term": "PrimePCB Benchmark Autonomous Agents Physical Design Closure Circuit Boards Place and Route Unrouted Scrambled Boards Manufacturing Builds Dynamic SPICE Works 3-D Enclosure Fit Fits Layout Craft 16 Frontier Systems 17.2% Trial Success Rate 52.7% Avg@3 76.0% Task Coverage Post-DRC Cliff 44.1% Physical Failures 66.7% SOTA Ground Return Paths 30.7% Connector Envelopes 11.0% False-Green Illusion 74.7% Failed Trials Protected Footprint Geometry arXiv 2612.31262 December 2026",
+      "count": 1,
+      "last_published": "December 2026",
+      "slugs": [
+        "2026-12-21-primepcb-agent-circuit-board-closure"
+      ]
     }
   ]
 }
