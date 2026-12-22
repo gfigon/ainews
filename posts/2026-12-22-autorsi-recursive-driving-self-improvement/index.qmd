@@ -1,0 +1,22 @@
+---
+title: "AutoRSI: End-to-End Driving That Improves on Its Own Trajectories"
+date: "2026-12-22 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A Tsinghua University team shows end-to-end driving planners can recursively self-improve without new driving logs: reusing simulation-verified trajectories from their own rejected proposals and training a new score corrector each round lifts three planners to a mean PDMS above 96 on NAVTEST after four rounds."
+image: "/assets/post-images/2026-12-22-autorsi-recursive-driving-self-improvement.svg"
+---
+
+End-to-end driving models are trained on enormous datasets and then stop learning. The planner's own decisions - and the mistakes they expose - are discarded once training ends, and as the planner improves it becomes harder to find examples that reveal its remaining weaknesses. AutoRSI, from the School of Vehicle and Mobility at Tsinghua University, asks whether a driving planner can keep improving by reusing what it already generated.
+
+The starting observation is quantitative. In 85,109 NAVSIM training scenes, the DriveSTA planner proposed 64 trajectories each; in 26,127 of them, or 30.7%, a rejected trajectory actually scored higher in simulation than the one the planner selected. Each such error carries two learning signals: the overlooked trajectory suggests a maneuver worth trying somewhere similar, and the gap between predicted and simulated score identifies which candidates the planner over- or underestimated.
+
+Three components turn that into recursion. A Future Motion Encoder, built on a pretrained video encoder, learns to map two scenes to nearby representations when the drivers followed similar trajectories, so the planner can retrieve a relevant past scene and guide its search with trajectories already verified there. A Driving Experience Memory accumulates verified alternatives and keeps the better one when a new trajectory outscores it. A Recursive Score Corrector learns to adjust candidate scores, each new corrector weighted toward the scenes where the previous planner's selection went wrong. The base planners and scorers stay frozen; what changes each round is the memory, the correctors, and the experience they generate for the next iteration.
+
+After four recursive updates on NAVSIM's NAVTEST split: DrivoR-Scale reaches 96.28 mean PDMS, up 1.69; ChainFlow-VLA reaches 96.32, up 1.47; DriveSTA-Scale S2 reaches 96.17, up 0.62. All three end above 96 mean PDMS, the best at 92.4 EPDMS. At test time the memory and correctors are fixed, and the system needs neither future observations nor simulation feedback - the simulator appears only during training.
+
+The caveat is that the gains are not uniform across planners and rounds. At matched budgets and corrector counts, the effect of recursion varies by planner and round, which is what one would expect if some improvement comes from retrieving useful precedents and some from simply training longer on the same scenes. Retrieval is doing real work rather than decoration: the paper notes that a trajectory stored in one round can guide a search in a different training log in the next. That is the actual claim of recursive self-improvement - not that the model saw more data, but that its own rejected attempts became the training set for its successor.
+
+Source: [arXiv:2612.34776](https://arxiv.org/abs/2612.34776)
