@@ -7917,6 +7917,30 @@
       "slugs": [
         "2026-12-21-polyclone-multi-domain-model-extraction"
       ]
+    },
+    {
+      "term": "M(IS)USE Measuring Unrequested Data Access and Actions by Proactive AI Assistants Standing Permissions Five Android Assistants Muse AI Grok Bot Manus Claude Duet OpenClaw Static Analysis Controlled Offline Replay Runtime Permission Records One Match Eleven Message Bodies Ten Times More Text Retained 200 Contacts Per Page Four Calendar Details Five of Six Friday Promises Weekend Updates arXiv 2612.33818 December 2026",
+      "count": 1,
+      "last_published": "December 2026",
+      "slugs": [
+        "2026-12-22-misuse-proactive-assistant-permission-audit"
+      ]
+    },
+    {
+      "term": "Where Does Capability Go Decomposing the Cost of Compressing LLMs into Recurrent-Depth Students Progressive Fold Compression PFC Distill Qwen3-4B Recurrent-Depth Students Share Iterate Middle Block 22.6% Fewer Parameters MMLU Gap -45.3pp Recipe -25.0pp Capacity Folding -9.2pp Effective Depth -11.1pp Full-Capacity Student 44.9% MMLU Fold Placement Trades Perplexity for Knowledge Halting Policy 48.6% Fold FLOPs GSM8K 3.9% to 31.2% Full Capacity 8.4% Folded arXiv 2612.34239 December 2026",
+      "count": 1,
+      "last_published": "December 2026",
+      "slugs": [
+        "2026-12-22-progressive-fold-compression-capability-decomposition"
+      ]
+    },
+    {
+      "term": "Rehearsal Scalable World Model-Based Reinforcement Learning for Embodied Intelligence Saros Unified Action-Conditioned World Model 5000 Hours Heterogeneous Robot Experience RIMPO Rubric-Guided Policy Optimization Decision-Centric Keyframe Rollouts 94.2% Rollout Throughput Scaling Efficiency 4 to 256 GPUs 2.30x Speedup over RLinf 2000 Hours 200 Real-World Manipulation Tasks 3 Embodiments Task Success 62.3% to 87.4% RoboCasa RoboDojo EWMBench Cirquar.ai arXiv 2612.34257 December 2026",
+      "count": 1,
+      "last_published": "December 2026",
+      "slugs": [
+        "2026-12-22-rehearsal-saros-rimpo-embodied-mbrl"
+      ]
     }
   ]
 }
