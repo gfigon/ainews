@@ -1,0 +1,22 @@
+---
+title: "Where Does Capability Go? Decomposing What LLM Compression Actually Costs"
+date: "2026-12-22 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Research & Innovation
+summary: "Distilling Qwen3-4B into recurrent-depth students, two UCLA researchers separate three different reasons a compressed model gets worse: the distillation recipe costs 25 points of MMLU, weight sharing 9.2, lost depth 11.1 - and post-training recovery collapses under folding."
+image: "/assets/post-images/2026-12-22-progressive-fold-compression-capability-decomposition.svg"
+---
+
+Compression results are usually reported as a single number: the student lost N points of MMLU. That number hides at least three different failures, and a paper from Da-Yi Wu and Xuyang Wu at UCLA separates them for the first time. Their method, Progressive Fold Compression, distills Qwen3-4B into recurrent-depth students that share a contiguous block of middle layers and iterate it, storing 22.6% fewer parameters. The point is not that folding is cheap. The point is that the loss is not one loss.
+
+A controlled ladder of four models trained under a single recipe lets the authors attribute the MMLU gap step by step. The total is -45.3 points. The distillation recipe accounts for -25.0 points of it, capacity compression from folding for -9.2, and the reduced effective depth for -11.1. That split matters immediately, because it kills a common assumption: near-chance natural language understanding is not intrinsic to distillation. A full-capacity student still retains 44.9% MMLU. Most of what folding papers report as "distillation damage" is actually recipe damage.
+
+Folding is also not uniformly harmful. At equal stored parameters, folding beats an identically trained non-shared student on perplexity, and on NLU it beats a single non-shared run that collapses outright. But fold placement trades perplexity for knowledge, and the collapse is placement- and budget-sensitive: one placement failed across all three seeds until the per-GPU batch, and with it the token budget, was doubled. Training longer does not rescue a badly placed fold.
+
+The second finding is about recovery. Post-hoc fine-tuning on teacher reasoning traces followed by RL lifts GSM8K from 3.9% to 31.2% at full capacity - but only to at most 8.4% once the model is folded. MMLU moves by at most 3.4 points either way. Compression does not merely shrink the model; it removes the headroom that reasoning post-training would have used. On the compute side, a jointly trained halting policy lets the fold loop exit early and cuts expected fold FLOPs by up to 48.6% under soft-mix evaluation, trading a little perplexity for adaptive depth.
+
+The practical implication is a reporting rule: a compression recipe should be scored on all three axes separately. Fold placement that preserves perplexity can still destroy NLU, and a model that looks healthy on MMLU may have lost the capacity that post-training would have exploited.
+
+Source: [arXiv:2612.34239](https://arxiv.org/abs/2612.34239)

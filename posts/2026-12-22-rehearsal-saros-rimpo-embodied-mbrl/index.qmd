@@ -1,0 +1,22 @@
+---
+title: "Rehearsal: Post-Training Robot Policies on 2,000 Hours of Imagined Experience"
+date: "2026-12-22 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Cirquar.ai's Rehearsal trains vision-language-action policies inside a world model instead of on a real robot: 2,000 hours of offline experience lifted average success from 62.3% to 87.4% across 200 real manipulation tasks and three embodiments, with rollout throughput scaling at 94.2% efficiency to 256 GPUs."
+image: "/assets/post-images/2026-12-22-rehearsal-saros-rimpo-embodied-mbrl.svg"
+---
+
+Robot policies trained by imitation inherit the ceiling of the demonstrations they imitate, and on-policy reinforcement learning fixes that only by spending real robot time, which is the most expensive resource in the field. Offline model-based RL sits in between: let a learned world model imagine the interactions, then optimise the policy against those imaginations. Rehearsal, a technical report from Cirquar.ai led by Haoxin Lin, treats that middle path as an engineering problem rather than an algorithm trick - and its numbers are the kind that make it look plausible at scale.
+
+Two components carry the work. Saros is a unified action-conditioned world model trained on 5,000 hours of heterogeneous robot experience; it jointly predicts future multi-view observations and robot states with a shared diffusion transformer, so one model can serve different embodiments, camera configurations and prediction horizons. RIMPO is the optimiser. Instead of a scalar reward model, it branches short imagined rollouts from decision-centric keyframes - the moments where the trajectory actually turns - and scores each with task-specific rubrics that judge progress and execution quality.
+
+The systems work is what makes the rest possible. Rollout generation in world-model RL is heavy: unlike the compact token sequences of language-model RL, each imagined step carries large visual data, and that has to move between rollout and optimisation workers. Rehearsal's distributed design keeps the volume of intermediate visual data in check and retains 94.2% rollout throughput scaling efficiency from 4 to 256 GPUs, with a 2.30x end-to-end training speedup over RLinf. Most of that gain comes from the rollout stage, which is where the previous framework spent its time.
+
+The headline result is a large-scale policy study on 2,000 hours of in-house robot experience spanning 200 real-world manipulation tasks across three embodiments. RIMPO improved average task success from 62.3% to 87.4%, with the benefit growing as more offline experience was added. Saros also beat the other evaluated world models on all four metrics in simulation and reality, and RIMPO beat the compared methods on the RoboCasa and RoboDojo benchmarks.
+
+The caveat is the one inherent to the approach: policies optimised inside an imagined world inherit its errors, and a world model good enough to generate plausible rollouts is still an approximation of real friction, contact and failure. The value of the framework is that it makes that approximation cheap enough to iterate on.
+
+Source: [arXiv:2612.34257](https://arxiv.org/abs/2612.34257)
