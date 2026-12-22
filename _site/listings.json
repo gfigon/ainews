@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-22-time-asymmetry-optimal-llm-scheduling/index.html",
+      "/posts/2026-12-22-motionleak-mllm-motion-side-channel/index.html",
       "/posts/2026-12-22-locks-leave-footprints-sandbagging-unlock/index.html",
       "/posts/2026-12-22-autorsi-recursive-driving-self-improvement/index.html",
       "/posts/2026-12-22-misuse-proactive-assistant-permission-audit/index.html",

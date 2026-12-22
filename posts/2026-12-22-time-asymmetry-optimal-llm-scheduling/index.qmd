@@ -1,0 +1,26 @@
+---
+title: "Time-Asymmetry: The Ceiling on LLM Request Scheduling"
+date: "2026-12-22 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "A scheduling theory paper proves that no non-clairvoyant LLM scheduler can approach optimal mean end-to-end latency, and introduces Time-Asymmetry, the first polynomial-time clairvoyant scheduler with a provable asymptotic guarantee."
+image: "/assets/post-images/2026-12-22-time-asymmetry-optimal-llm-scheduling.svg"
+---
+
+Serving LLMs is mostly a queueing problem, and the queueing problem has a hard limit that serving engineers rarely get to see. A paper by Jerry Bao asks the basic question directly: how close can any scheduler get to optimal mean end-to-end latency? And it proves that for the schedulers anyone can actually deploy, the answer is no.
+
+The framing starts from clairvoyant schedulers, which know each request's output length in advance. Even the strongest of them, Smallest Volume First, only guarantees latency within roughly three times the optimal scheduler's - a loose bound for a state-of-the-art result.
+
+The first result is negative and sharp: no non-clairvoyant scheduler can approach the optimal latency scheduler's performance. If you do not know how long each answer will be, the gap is structural rather than an implementation detail, and no amount of engineering closes it - the information simply is not there at request time.
+
+The second result is constructive. Since solving for the exact optimal scheduler is known to be strongly NP-hard, the paper introduces Time-Asymmetry, a clairvoyant polynomial-time scheduler - the first to provably approach the optimal latency scheduler on nontrivial request workloads.
+
+Simulations show it outperforming contemporary algorithms with some of the strongest proven guarantees at the time, and the comparison is fair in the strictest sense: the competing schedulers were themselves clairvoyant, so Time-Asymmetry gets no informational advantage, only a better policy.
+
+The practical reading is a ceiling on what serving stacks can promise. Batching, chunked prefill and speculative decoding all attack different parts of the latency budget, but the ordering decision - which request to run now - has a mathematical floor that depends on information you will not have at request time. Teams optimising queue order should expect real gains from scheduling and expect a wall at the same time.
+
+There is a usable design hint in the negative proof. Since clairvoyance about output length is what unlocks the good policies, anything that produces an early, reliable length estimate - a token-count predictor, a model-specific length prior, a prompt classifier - buys back some of the lost performance. That is the one place where a serving stack can legitimately push against the bound, and it is also the place where workload-dependent assumptions, such as assuming a fixed answer length for a given prompt template, quietly start costing accuracy on the tail.
+
+Source: [arXiv:2612.35423](https://arxiv.org/abs/2612.35423)

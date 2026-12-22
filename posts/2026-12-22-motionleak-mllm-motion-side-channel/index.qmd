@@ -1,0 +1,26 @@
+---
+title: "MotionLeak: An MLLM Reads What You Write From Your Hand"
+date: "2026-12-22 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - LLMs & Models
+summary: "MotionLeak audits whether off-the-shelf multimodal LLMs can reconstruct concealed text from ordinary video, and finds that GPT-6.3-Astra transcribed 15 of 20 handwritten messages exactly from silent footage of a writer's hand and pen barrel - no attack-specific training required."
+image: "/assets/post-images/2026-12-22-motionleak-mllm-motion-side-channel.svg"
+---
+
+Side-channel attacks on physical behaviour used to need specialists: a bespoke model, trained on a narrow task, to read keystrokes or lip movements. MotionLeak's claim is that the attack model is no longer needed. General-purpose multimodal LLMs now do the job zero-shot, given only an ordinary video clip and a plain prompt.
+
+The framework records five people writing, typing and speaking aloud a set of twenty messages in Chinese, English, or both, holding the person and the wording fixed while varying which visual and acoustic cues are available. Three models are evaluated across twelve observation conditions: GPT-6.3-Astra, Qwen3-Omni and Ming-Lite-Omni-1.5.
+
+Handwriting splits the field by legibility. Qwen and Ming recovered messages verbatim only when the writing was actually readable. GPT-6.3-Astra did not need that: with the page and the pen tip hidden, it transcribed 15 of 20 messages exactly from silent video of the writer's hand and the pen barrel.
+
+Typing behaves similarly. Only GPT-6.3-Astra recovered complete messages, and it did so 10 times out of 20 from recordings made two to three meters away, with the typist's hands visible, the keystrokes audible and the screen out of view. Silent speech is where the models still fail: none of the three recovered a complete message, even from close-ups of the speaker's lips. Fingers move in a narrow, repetitive pattern tied to character layout; lips move in continuous, ambiguous motion with no fixed geometry to read. The leak is not "the model can watch people talk" - it is that hands and fingers carry a compressed transcript of what is being written.
+
+Because every message is captured under a controlled set of conditions, each gain can be attributed to a specific cue rather than to the model guessing from context. The mitigation follows directly: shield hand and pen movements from view, and minimise keystroke noise, whether in public or on a video call.
+
+The wider point is that a general model trained for video understanding picked up a capability security research spent years building by hand. No attack-specific training, no paired data, no fine-tuning - just prompting a video-capable model with an instruction to transcribe. Any model shipping with video understanding now carries the capability, audited or not.
+
+That changes who has to worry. The threat model is not an adversary with a specialised sensor rig; it is a meeting participant, a bystander's phone camera, or a conferencing bot granted the right to see the screen and the face. Keep paper and screens out of frame, hold the phone below desk level, mute mechanical keyboards - and the baseline assumption that your handwriting is private because no one can read it no longer holds.
+
+Source: [arXiv:2612.35017](https://arxiv.org/abs/2612.35017)
