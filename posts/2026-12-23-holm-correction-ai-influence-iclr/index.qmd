@@ -1,0 +1,26 @@
+---
+title: "Is Holm Correction the New 'Delve'? Tracking How Much AI Has Already Shaped Research Design"
+date: "2026-12-23 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Security & Policy
+summary: "A study of all 100K papers submitted to ICLR from 2017 to 2027 finds that 30% of the tools spiking in 2027 cannot be traced to any recent paper - a strong signal that LLMs are now recommending methods human researchers adopt, including decades-old statistical corrections."
+image: "/assets/post-images/2026-12-23-holm-correction-ai-influence-iclr.svg"
+---
+
+The argument that AI assistance will reshape science usually runs forward in time: give researchers assistants, and eventually methods change. A new analysis of ICLR submissions runs it backward, and finds the change already measurable in the archive.
+
+The authors extracted the research idea - problem, method, and evaluation - from all 100K papers submitted to ICLR between 2017 and 2027, then tracked which techniques researchers actually reach for when solving technical challenges. The headline observation is a spike. Decades-old statistical techniques, specifically the Holm correction for multiple comparisons, rose in 2027 as sharply as recent breakthroughs such as agent harnesses.
+
+That symmetry is what makes the spike interesting. A tool that spikes alongside agent harnesses might be spreading because of the same AI-mediated attention. But the study's real finding is the residue. Unlike 99% of the tools that spiked in past years, 30% of tools spiking in 2027 cannot be traced to any recent paper that popularised them. If no human-readable publication explains the technique, the most plausible source is a language model that recommended it.
+
+The consequence is not cosmetic. The 28 tools with no traceable origin are a core contribution in 10% of the papers that use them - roughly one paper in ten leans on a method whose arrival nobody can document.
+
+The framing is careful, and worth preserving. This is not a paper about whether LLMs are good or bad for science, and it does not claim intent. It reads a large, structured corpus and asks a narrow question: where did these tools come from? A negative answer - no citation, no originating paper - is evidence about provenance, and provenance in a period where models propose methods is no longer purely a human decision.
+
+What it does not settle is whether the adopted techniques are good. A researcher who asks a model for a fix for multiple comparisons may well land on Holm because it is the textbook-correct answer, arrived at by a different route than reading the textbook. That is still an influence on research design, and it is still a design choice nobody audited.
+
+The authors publish the work alongside a blog post on the ICLR blog-post track, with the paper due on the 2027 conference. Taken together they read as a baseline rather than a verdict: a measurement of how far the practice of AI-assisted research has already travelled, taken before the trend has a name.
+
+Source: [arXiv:2612.37726](https://arxiv.org/abs/2612.37726)

@@ -1,0 +1,24 @@
+---
+title: "Anthropic Ships Opus 5.6 and Sonnet 5.6 Into a Year-End Release Stampede"
+date: "2026-12-23 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Industry News
+summary: "Anthropic's Opus 5.6 leads Terminal-Bench 4.1 at 73.0% and FrontierCode 2.0 at 57.6%, lands at the same price as its predecessor, and ships with safeguards that redirect pretraining and cryptography requests - while OpenAI answers with GPT-6.2 Cyber and a shut-down agent model."
+image: "/assets/post-images/2026-12-23-claude-opus-5-6-sonnet-5-6-release.svg"
+---
+
+Anthropic closed 2026 by putting two models into production on the same Monday it was still arguing with customers about what its models should refuse. Claude Opus 5.6 and Claude Sonnet 5.6 arrived together, and the numbers are not the interesting part. The interesting part is what the release is bolted to.
+
+On benchmarks that reward extended, tool-using work, Opus 5.6 lands at 73.0% on Terminal-Bench 4.1, ahead of GPT-6.3 Astra (67.3%), Gemini 4 Neon (65.2%) and Gemini Helium (60.0%). On agentic scientific work it takes 79.3% on Terminal-Bench-Science 0.1, just behind GPT-6.3 Astra's 78.9%. On FrontierCode 2.0 the margin is wider: 57.6% against 44.1% for GPT-6.3 and 37.0% for Helium. Legal work tells a different story - 221 Elo on Harvey LAB 2.0, marginally ahead of Sonnet 5.6's 219 and well clear of Gemini's 96. In vision and spatial reasoning it scores 91.4% on BenchCAD 2.1 with tools, where neither rival is scored.
+
+Pricing did not move. Opus 5.6 is available at the same price as Opus 5.5, Sonnet 5.6 at the same price per token as Sonnet 5.5, and Sonnet 5.6 became the default model for free users on cla.ai.
+
+What Anthropic put around those models matters more than the numbers. The safeguards cover biology, cybersecurity, cryptography, and a narrow slice of AI research - LLM pretraining specifically, not everyday coding or machine learning - and in most cases they redirect a request to an earlier model rather than refusing it outright. Anthropic says it held back the general release of Opus 5.6 in order to strengthen these protections, and it updated Claude's constitution alongside the system card. That is capability-specific access control, not a disclaimer at the bottom of a blog post.
+
+The tension is not hypothetical. Anthropic co-founder Sam McCandlish wrote that the next Opus will block requests for help with pretraining, to limit the spread of techniques that let others build powerful models without safeguards - and acknowledged some customers are already frustrated. OpenAI spent the same week pointing the other way: GPT-6.2 Cyber, pitched as the best model yet for finding exploits and red-teaming its own patches, distributed through the approval-based Daybreak Red program.
+
+That is the shape of the year-end: capability and control accelerating in the same release cycle, with the two frontier labs shipping opposite answers to the same question - Anthropic narrowing the door, OpenAI widening it - and pricing flat enough that neither asks customers to weigh cost.
+
+Source: [Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
