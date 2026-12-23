@@ -1,0 +1,26 @@
+---
+title: "CHIRP: Watermarking the Action Stream to Prove Which Robot Issued a Command"
+date: "2026-12-23 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Tools & Frameworks
+summary: "A post-decoder chirp lets an auditor attribute a disputed robot execution to a specific endpoint or device without touching policy weights, retraining, or relying on a stochastic sampler - and it survives copying, since each episode gets a fresh nonce."
+image: "/assets/post-images/2026-12-23-chirp-action-stream-watermark-vla-provenance.svg"
+---
+
+When a robot execution goes wrong, the first question is rarely "how". It is "which one". Cross-embodiment training means the same policy runs across cloud APIs, licensed systems and embedded firmware, and every VLA family - discrete token decoding, continuous regression, flow matching, diffusion, world-model control - reaches the robot through a different internal path. Identifying the policy tells an auditor nothing about which deployment issued the disputed commands.
+
+Existing robot watermarks are welded to those internals. CoNoCo modifies the exploration noise of stochastic policies; latent watermarking marks the seed used by flow and diffusion generators; temporal and backdoor watermarks require retraining or direct weight access. None of that generalises. A deterministic policy has no noise to modulate, and a third-party policy you do not own is exactly the one you might need to attribute.
+
+The move here is to stop marking the policy and start marking the wire. Every VLA, whatever its internals, emits decoded actions to a controller. That post-decoder action stream is a common carrier: a trusted endpoint or device inserts a low-amplitude chirp after decoding, and no knowledge of how the policy generates actions is required. It is a final-action hook, and it works identically for deterministic and stochastic policies.
+
+The hard part is making the mark hard to remove and hard to copy. Control energy concentrates in low frequencies - robot inertia and limited actuator bandwidth see to that - so a one-time closed-loop calibration finds a band where embedding the chirp preserves task performance while sustained attenuation visibly degrades control. That band is task-coupled, not cosmetic: you cannot filter it out for free.
+
+Forgery is handled with a secret deployment key plus a fresh episode nonce, which together determine the sweep interval, phase and action-space direction. Evidence from one execution is therefore not valid for another, and the verifier reconstructs the expected pattern from the key and nonce.
+
+The numbers are specific. Seven policy instances across five action-generation families, including 14-DoF bimanual control and legged locomotion, with hardware tests on two physical robot arms. On pi-0.5 / LIBERO-10, marking moved task success from 85% to 86% - a paired difference of +1 point, 95% CI [-7, +9], i.e. free. On each arm, the registered key ranked first among 201 candidates on the marked log. A replay test rejected all 80 watermarks copied forward from earlier executions under a fresh nonce. In OpenVLA experiments, the causal removal settings that actually suppressed verification retained at most 4% task success - the attacker has to break the robot to hide the receipt.
+
+One caveat deserves emphasis, because it is the kind that gets skipped in demos: a watermark proves the source of a signal, not when or where it was recorded. If an adversary can splice a public video, a match authenticates nothing. Incident audits still need a trusted recorder signing a digest of the log or video together with its timestamp and nonce. CHIRP closes the attribution gap; it does not close the chain-of-custody gap.
+
+Source: [arXiv:2612.36473](https://arxiv.org/abs/2612.36473)

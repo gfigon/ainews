@@ -1,0 +1,26 @@
+---
+title: "Close Encounters: Teaching Two Agents to Touch Without Two-Person Data"
+date: "2026-12-23 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "A shared latent action space learned from single-human motion lets two virtual agents learn contact-rich coordination - 40% to 82% success on two-contact tasks - with no captured two-person interaction data and no behaviour cloning."
+image: "/assets/post-images/2026-12-23-close-encounters-contact-rich-marl.svg"
+---
+
+Contact is the hard part of physical cooperation. To shake hands, lift someone, or guide a limb, two agents must make intentional contact, avoid interpenetrating, and keep adjusting to a partner who is also adjusting to them - all from partial, egocentric views. It is the coordination problem in its most literal form, and the closest analogue in today's robotics to a carer monitoring a patient in real time.
+
+The data to learn it does not exist. Datasets of close bodily contact are small and hard to scale - Hi4D holds 20 subject pairs and 100 sequences, Harmony4D 24 subjects and 208 - and most provide skeleton-level rather than mesh-level supervision, even though surface contact and penetration are the whole point. Behaviour cloning on synthetic demonstrations fails anyway: closed-loop execution suffers covariate shift and compounding errors.
+
+The workaround here is a latent action space learned from single-human motion capture, used by both agents. Because a causal VAE decoder stays differentiable all the way down to contact and penetration costs, the same representation serves two masters: it is the space each agent acts in online, and the space in which both agents' trajectories can be optimised jointly and centrally to synthesise two-person interaction demonstrations that never existed in the data.
+
+Those synthetic demonstrations initialise both actor and critic. Online multi-agent reinforcement learning then takes over - multi-agent PPO with shared rewards for reaching the specified contact pairs, penalties for interpenetration, and per-agent rewards for plausible motion. Execution is decentralised: each agent runs the same contact-conditioned policy on its own partial egocentric observations and its own marker-pair goals, so a single network produces complementary and asymmetric behaviour from the shared weights. A privileged critic is used only during training.
+
+The gains are large. Across nine tasks varying body shape and initial pose, demonstration-based initialisation lifts success from 40% to 82% on two-contact tasks and from 20% to 69% on four-contact tasks, compared with PPO from scratch. The four-contact figure is the one to sit with: four simultaneous body-surface goals without interpenetration is a genuinely hard combinatorial problem, and the latent space is what makes planning over it tractable.
+
+The setting is a kinematic simulation of virtual humans, which buys controlled variation in body shape and initial pose and vertex-level contact specifications that a physical benchmark cannot easily provide. That is also the limitation - the abstraction drops real dynamics, and contact with a soft, unpredictable human is a different problem from contact with a kinematic avatar. But the algorithmic structure is the part that transfers: decentralised coordination, partial observability, body-surface contact, mesh-level collision avoidance. Human-robot assistance has exactly this structure.
+
+The honest read is that this is a data-substitute technique. Single-human motion capture plus a differentiable decoder manufactured the missing supervision that no dataset would provide. If the approach holds up in physics-based simulation and then on hardware, the interesting question becomes whether the same trick works for every embodied task whose demonstration data does not exist.
+
+Source: [arXiv:2612.37736](https://arxiv.org/abs/2612.37736)
