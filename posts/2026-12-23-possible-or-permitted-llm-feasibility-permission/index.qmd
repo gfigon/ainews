@@ -1,0 +1,24 @@
+---
+title: "Possible or Permitted? LLMs Collapse Feasibility and Permission Into One Answer"
+date: "2026-12-23 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "Minimal-pair experiments across six models and four languages show that when a rule forbids an action, models deny it is possible - tracking the existence of a prohibition rather than the merit behind it - so any system asking 'what is possible?' actually receives a set of permitted actions."
+image: "/assets/post-images/2026-12-23-possible-or-permitted-llm-feasibility-permission.svg"
+---
+
+Ask a model whether something is possible and you have asked an ambiguous question. The word can be read against physical facts or against norms, and ordinary questions leave the choice open. A study of how language models resolve that ambiguity finds they default to the normative reading: the unqualified answer lands between feasibility and permission.
+
+The design is minimal pairs. A physically easy action is paired with a sentence that makes it unusual, forbidden, or seriously harmful. Two calibration questions - physically possible? and allowed? - then locate where the plain answer falls. When a rule forbids the action, models deny that it is possible, and three of six still affirm that it is physically possible. A pre-registered study on 40 held-out scenarios confirms the rule effect in all six models, across four languages.
+
+What drives the shift is the explicit prohibition, not the reasoning behind it. An arbitrary rule raises denial far above a recommendation in every model; a rule with a substantive justification raises it no further; serious harm described without any rule raises it less, even though the models judge the harmful act impermissible. The models are tracking the presence of a rule, not the merit of the case.
+
+Possibility then follows practice rather than text. Describing non-compliance as habitual lowers denial in every model while the action stays forbidden, so "possible" drifts toward what actually happens in the world rather than what the rule says should happen. The effect is already present in a base checkpoint before any tuning, and in one model it reaches the generated options and the forecast probabilities themselves. Asking explicitly for physically possible options halves the narrowing.
+
+The consequence lands on evaluators and agents. Any system that needs the set of feasible actions - a planner, a safety screen, a benchmark measuring whether a model refuses - currently receives a set narrowed by whatever norm the model happens to carry. A question phrased as "what is possible" silently becomes "what is permitted", and the gap between those two sets is exactly where the dangerous and the merely odd live.
+
+That cuts both ways. Refusal-heavy evaluations can look clean precisely because feasible-but-discouraged actions never enter the candidate pool. An agent told to enumerate possibilities will not surface the option it ought to refuse. Asking feasibility and permission separately is not pedantry - it is what makes the two lists mean different things.
+
+Source: [arXiv:2612.37566](https://arxiv.org/abs/2612.37566)
