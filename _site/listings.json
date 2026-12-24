@@ -2,6 +2,11 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-24-rag-own-answer-defence-cost/index.html",
+      "/posts/2026-12-24-busy-agents-psychology-embedded-work/index.html",
+      "/posts/2026-12-24-researchtree-research-horizon-llms/index.html",
+      "/posts/2026-12-24-chiplet-gpu-llm-serving/index.html",
+      "/posts/2026-12-24-h2wa-helpful-harmless-web-agents/index.html",
       "/posts/2026-12-23-possible-or-permitted-llm-feasibility-permission/index.html",
       "/posts/2026-12-23-looped-convnext-beats-transformers/index.html",
       "/posts/2026-12-23-close-encounters-contact-rich-marl/index.html",

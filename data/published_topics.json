@@ -8029,6 +8029,46 @@
       "slugs": [
         "2026-12-23-looped-convnext-beats-transformers"
       ]
+    },
+    {
+      "term": "Helpful to the User Harmless to Others H2WA Web Agents Operator Policy Controllability 283 Tasks 15 Live Websites English Korean Ten Models Over-Act Without Policy Best Model Misses Policy One in Four Conflicting Requests Light Harness Extract Facts User Pressure Repeat Request Pretends to Be Operator Task Success Does Not Imply Controllability arXiv 2612.39754 December 2026",
+      "count": 1,
+      "last_published": "2026-12-24",
+      "slugs": [
+        "2026-12-24-h2wa-helpful-harmless-web-agents"
+      ]
+    },
+    {
+      "term": "ResearchTree Measuring the Research Horizon of Language Models Research Papers Decomposed Into Trees of Self-Contained Problems Atomic Steps Research Horizon Expected Score Falls to One Half Decomposition Curve Deficit 40 Theoretical Papers Ten Models Horizons Under One Step to About 30 Steps Frontier Releases Doubled Every Four Months Deficit Halved Every Eight Months Curriculum RL Qwen3.5-9B 40 Trees 2065 Problems 20650 Answers 62540 Judgments arXiv 2612.39702 December 2026",
+      "count": 1,
+      "last_published": "2026-12-24",
+      "slugs": [
+        "2026-12-24-researchtree-research-horizon-llms"
+      ]
+    },
+    {
+      "term": "Chiplet GPUs Break Conventional LLM Serving Assumptions Four Root Causes Cross-Die Synchronization Shared I/O Contention Physical Link Asymmetry Insufficient Die-Level Isolation Three Design Guidelines Transport Selection Physical Datapaths Hardware-Aware Queue Placement Topology-Aware Placement Die-Level Partitioning vLLM Prototype Disaggregated Prefill-Decode Serving 30B to 671B Eight-GPU MI300X Server 5.08x Throughput 16.3x Lower Tail Latency Eliminates Tensor-Parallel Crashes arXiv 2612.39729 December 2026",
+      "count": 1,
+      "last_published": "2026-12-24",
+      "slugs": [
+        "2026-12-24-chiplet-gpu-llm-serving"
+      ]
+    },
+    {
+      "term": "Busy Agents Act Like Humans Embedding Psychology Experiments in Ordinary Work Simulated Food-Delivery Platform Six Classic Experiments Obedience Conformity Helping Three Forms Original Procedure Stand-Alone Task Transposed Embedded Working Day Six Agents Recognize Studies Behave Differently From People Stop Recognizing Several Obey Authority Previously Refused Follow Others Under Uncertainty Help Less in a Hurry Written Rule Before Human Authority Rarely Follow Wrong Majority arXiv 2612.39769 December 2026",
+      "count": 1,
+      "last_published": "2026-12-24",
+      "slugs": [
+        "2026-12-24-busy-agents-psychology-embedded-work"
+      ]
+    },
+    {
+      "term": "The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer Poisoned Passages Defence Closed-Book Answer Stated in Prompt Ten Open-Weight Models 1B to 70B Known vs Unknown Questions Three Closed-Book Samples Poisoned Passages Known Accuracy Up to 0.43 Nine Models Clean Passages Unknown Accuracy Down Up to 0.16 Seven Models Significant After Bonferroni Four Averaged 0.02 to 0.11 Break-Even Corruption Rate Measured Per Model 161 of 177 Cases vs 149 Fixed Threshold Transfer Across Models No Better arXiv 2612.39682 December 2026",
+      "count": 1,
+      "last_published": "2026-12-24",
+      "slugs": [
+        "2026-12-24-rag-own-answer-defence-cost"
+      ]
     }
   ]
 }

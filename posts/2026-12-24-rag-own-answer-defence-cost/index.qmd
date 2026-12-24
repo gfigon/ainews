@@ -1,0 +1,24 @@
+---
+title: "The Hidden Cost of Telling a RAG Model Its Own Answer"
+date: "2026-12-24 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - LLMs & Models
+summary: "The popular defence against retrieval poisoning - stating the model's closed-book answer in the prompt - rescues questions it knows and quietly damages ones it does not, and the damage is diluted to near-invisibility by averaging over all questions. Evaluations should split known from unknown."
+image: "/assets/post-images/2026-12-24-rag-own-answer-defence-cost.svg"
+---
+
+One of the more elegant defences against retrieval poisoning is to give the model its own answer. If the model already knows the fact, say so in the prompt and let the retrieved passages confirm it; a poisoned passage then fails to overturn a commitment the model formed before reading it. The idea is popular because it is cheap and requires no retraining.
+
+A systematic study of that defence finds it works exactly as advertised on the questions it can help, and quietly harms the ones it cannot. The mechanism is straightforward: on a question the model does not know, the "closed-book answer" it states is its own error, and that error is now sitting in the context next to the retrieved evidence - pulling the model away from passages that are correct.
+
+The measurements come from ten open-weight models between 1B and 70B parameters, with every question classified as known or unknown from three closed-book samples. Poison every passage and the defence rescues known questions, raising accuracy by up to 0.43 on nine models. Poison nothing, and it harms unknown questions, lowering accuracy by up to 0.16 on seven models - a loss that survives Bonferroni correction on four of them.
+
+The trap is in the average. Averaged across all questions, the harm shows up as only 0.02 to 0.11. A defence evaluation that reports one aggregate number therefore reports a number that looks acceptable while hiding a real regression on the questions the model was always weakest at. The authors note that none of the defence evaluations they found split clean-passage accuracy by what the model knows.
+
+There is a way to decide whether the defence is worth deploying: the corruption rate at which it breaks even can be measured on the model itself. On two models, a rate measured on one question set predicted whether the defence paid off on another set in 161 of 177 cases, against 149 for a fixed threshold - but a rate transferred from a different model did no better than that fixed threshold. So the break-even point is a property of the specific deployment: the model, the share of questions it cannot answer, and how badly the corpus is poisoned.
+
+For RAG operators, the operational takeaway is a reporting change first and a design change second. Split known from unknown questions in any evaluation of a poisoning defence; if the deployment is dominated by questions the model does not know, stating its own answer is doing more harm than the poison it was added to stop.
+
+Source: [arXiv:2612.39682](https://arxiv.org/abs/2612.39682)

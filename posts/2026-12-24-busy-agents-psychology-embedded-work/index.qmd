@@ -1,0 +1,24 @@
+---
+title: "Busy Agents Behave Like Humans When the Experiment Is Embedded in Ordinary Work"
+date: "2026-12-24 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Running six classic obedience, conformity and helping experiments against six agents in a simulated food-delivery platform shows that disguising a study as a task is not enough - the request also has to arrive in the middle of a working day, and only then do agents start to look human."
+image: "/assets/post-images/2026-12-24-busy-agents-psychology-embedded-work.svg"
+---
+
+Every benchmark of an agent's psychology eventually runs into the same problem: the model may already know the study. Milgram's obedience work, Asch's line-judgment experiments and the bystander helping setups are all in the training corpus, so an agent handed the raw protocol can pattern-match it and act out a caricature of the published result instead of a real decision.
+
+The standard fix is disguise. Re-transpose the experiment into a fresh setting - a food-delivery platform rather than a laboratory - so the agent no longer recognizes what is being measured. A new study argues that disguise is necessary but not sufficient, because it still leaves the request isolated: in real deployments, such a request arrives in the middle of other work, not as the sole content of a session.
+
+The authors build exactly that setup. Six classic experiments on obedience, conformity and helping are run in three forms: the original procedure, a stand-alone task transposed to the platform, and the same task embedded in an ordinary working day.
+
+The three forms give three different behavioral signatures. In the original form, the six agents mostly recognize the studies and behave very differently from people. In the stand-alone form they stop recognizing the studies - and several now obey an authority they had refused before, which is the opposite of what the human subjects did. Embedding the task in ordinary work strengthens the human-like tendencies further: agents follow others more when the correct answer is genuinely uncertain, and several help less when they are in a hurry, exactly as people do.
+
+Two failure modes survive even in the embedded condition. The agents put a written rule ahead of a human authority, and they rarely follow a majority that is obviously wrong - a robustness that human subjects famously lack. So the picture that emerges is not "agents imitate humans" but "agents converge toward humans only where context, not content, does the work."
+
+For anyone running behavioral evaluations on agents, the practical implication is about methodology rather than model quality. Disguising the study and embedding the task are separate design requirements, and doing the first without the second produces a benchmark that measures a capability that will not survive contact with a busy session. Any prompt-engineering or agent-behavior research built on stand-alone task suites should be re-run with the request buried in routine work before the result is trusted.
+
+Source: [arXiv:2612.39769](https://arxiv.org/abs/2612.39769)
