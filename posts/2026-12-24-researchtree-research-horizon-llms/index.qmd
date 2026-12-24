@@ -1,0 +1,22 @@
+---
+title: "ResearchTree: How Far a Language Model Can Reconstruct Research on Its Own"
+date: "2026-12-24 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Research & Innovation
+summary: "ResearchTree turns 40 theoretical papers into trees of self-contained problems and measures the point where a model's expected score halves - the research horizon - which ranges from under one step to about 30, differs several-fold between fields, and has roughly doubled every four months across the last three frontier releases."
+image: "/assets/post-images/2026-12-24-researchtree-research-horizon-llms.svg"
+---
+
+How good is a model at research? ResearchTree answers that without a bespoke test suite: each paper is decomposed into a tree of self-contained problems, from its main result down to atomic steps with solutions taken from the paper's own derivation. The model under test answers every problem independently and a judge scores each answer against the derivation beneath it.
+
+Two numbers come out. The research horizon is the problem size, in atomic steps, at which the model's expected score falls to one half. The decomposition curve shows how much of a paper it recovers when handed smaller pieces, and its deficit is the share still missed on average across levels.
+
+The result is a clear split. Strong models solve nearly every atomic step and still recover much less of the whole paper - the gap is composition, not knowledge. Horizons range from under one step to about 30 atomic steps and differ several-fold between fields, so a single capability number flattens a lot of structure. When a model falls short on a full paper, judges attribute most of the lost score to omitted parts of the derivation rather than to errors, which points at where training effort should go.
+
+The trend line is the newsworthy part: across the three most recent frontier releases the horizon has doubled roughly every four months and the deficit has halved roughly every eight months. Because trees are built automatically from newly posted papers, the benchmark renews itself after every release - and doubles as a training environment. Curriculum RL trains a model bottom-up through the trees, from atomic steps to composite problems; on Qwen3.5-9B it transfers to unseen papers and outside benchmarks and beats standard mixed-batch RL under both a reward judge and an independent one. The dataset ships public: 40 trees, 2,065 problems, 20,650 answers, 62,540 judgments.
+
+Read together with the frontier-release cadence, this says the interesting question is shifting from what a model knows to how many derivation steps it can hold together at once.
+
+Source: [arXiv:2612.39702](https://arxiv.org/abs/2612.39702)
