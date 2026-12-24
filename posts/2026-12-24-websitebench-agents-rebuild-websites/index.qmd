@@ -1,0 +1,22 @@
+---
+title: "WebsiteBench: Frontier Agents Rebuild Less Than a Quarter of a Website's Behaviour"
+date: "2026-12-24 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Seventy expert-built full-stack websites, 46,916 hidden tests and sixteen hours of browser exploration per task show that leading agents pass up to 71% of static page checks but only 22% of interactive workflows, failing to reproduce 89.7% of the stateful behaviour they actually observed."
+image: "/assets/post-images/2026-12-24-websitebench-agents-rebuild-websites.svg"
+---
+
+The cheapest way to test whether an agent understands a web application is to hide its source code and ask the agent to rebuild it. WebsiteBench turns that into a benchmark of 70 full-stack websites built and reviewed by experts, and the results are considerably less flattering than demo videos of coding agents.
+
+Each task gives the agent a reference site, a browser, and sixteen hours. It may explore the reference as often as it likes but never sees the source, and it must produce an offline replica matching the original's appearance and behaviour. Scoring uses 46,916 hidden tests spanning four layers: page responses, visual fidelity, multi-step interactions, and state persistence across restarts - the last being the one that separates a screenshot from an application.
+
+Across eight frontier models, overall pass rates run from 7.3% to 26.1%. The gap inside the best model is the interesting part. Claude Opus 5.5 passes 71.2% of tests for individual page responses - competent output - but only 21.8% of tests for interactive workflows. The model can produce a convincing page and then fail to reproduce the application logic that makes the page work.
+
+Trajectory analysis pins down why, and the failure modes are mundane rather than mysterious: underexploration, failure to implement behaviour that was observed, and early stopping with most of the sixteen-hour budget still unused. Quantitatively, agents fail to reproduce 89.7% of the stateful workflows they explored. In a separate experiment on 18 sites, handing Grok 4.6 human exploration traces lifts its mean per-site score from 2.8% to 9.8% - a 3.5x gain that shows exploration is a major bottleneck, though even with that help the model remains below 10%.
+
+Two lessons follow. First, static fidelity is a misleading proxy: single-page checks flatter agents whose actual defect is in stateful behaviour - sessions, carts, multi-step flows, persistence across restarts. Any evaluation built on page-level assertions is measuring the easy half. Second, the ceiling is not purely a code-generation problem. Even with a perfect map of how the site behaves, translating that understanding into working code remains unsolved, which is why the gap between what agents observe and what they ship is now the metric worth watching.
+
+Source: [arXiv:2612.39766](https://arxiv.org/abs/2612.39766)
