@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "term": "Samsung \u20ac1B Mistral Stake \u20ac20B Valuation Investment France",
+      "term": "Samsung €1B Mistral Stake €20B Valuation Investment France",
       "count": 1,
       "last_published": "2026-07-22",
       "slugs": [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "term": "OpenAI Broadcom Jalape\u00f1o Custom Inference Chip",
+      "term": "OpenAI Broadcom Jalapeño Custom Inference Chip",
       "count": 1,
       "last_published": "2026-06-25",
       "slugs": [
@@ -5427,7 +5427,7 @@
       ]
     },
     {
-      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck T\u00fcbingen AI Center arXiv 2610.40831 October 2026",
+      "term": "Computational Arbitrage AI Model Marketplaces Budget Allocation NP-Hard Diminishing Returns Log-Failure Reduction Jointly Concave Efficient Global Optimum Empirical Bayes Sample-Efficient Utility Estimation Marginal Utility Per Dollar Complementary Specialization Terminal-Bench 2.0 40% Solve Rate Under $1 to Over $60 70% $10 to $180 LiveCodeBench Terminal-Bench 4.0 DeepSWE Greedy Deployment Order Okati Olmedo Hardt Max Planck Tübingen AI Center arXiv 2610.40831 October 2026",
       "count": 1,
       "last_published": "2026-11-03",
       "slugs": [
@@ -8068,6 +8068,22 @@
       "last_published": "2026-12-24",
       "slugs": [
         "2026-12-24-rag-own-answer-defence-cost"
+      ]
+    },
+    {
+      "term": "Resource Cloaking Injecting Content to Trigger Safeguards and Deny Agentic Auditing Adversarial Publisher Controls Resource Read by Agent Triggers Inference-Time Safeguards Ten Python Cybersecurity Repair Tasks CVE-Bench Original vs Mutated Condition Six Models Two Providers Three Tiers Frontier Models Submission Drops Sharper Zero Percent in One Model Family vs 37.04 Percent in Another Safeguard Responses Inconsistent Cannot Be Repaired After the Fact arXiv 2612.39062 December 2026",
+      "count": 1,
+      "last_published": "2026-12-24",
+      "slugs": [
+        "2026-12-24-resource-cloaking-safeguard-denial-auditing"
+      ]
+    },
+    {
+      "term": "WebsiteBench Can AI Agents Rebuild Websites Through Browser Exploration Seventy Full-Stack Websites Built and Reviewed by Experts Sixteen Hours Browser Exploration Offline Replica No Source Code Access 46916 Hidden Tests Page Responses Visual Fidelity Multi-Step Interactions State Persistence Across Restarts Eight Frontier Models Overall Pass Rates 7.3 Percent to 26.1 Percent Claude Opus 5.5 71.2 Percent Page Responses 21.8 Percent Interactive Workflows Three Failure Modes Underexploration Failure to Implement Observed Behaviour Early Stopping 89.7 Percent of Stateful Workflows Not Reproduced Human Exploration Traces Grok 4.6 Score 2.8 Percent to 9.8 Percent arXiv 2612.39766 December 2026",
+      "count": 1,
+      "last_published": "2026-12-24",
+      "slugs": [
+        "2026-12-24-websitebench-agents-rebuild-websites"
       ]
     }
   ]
