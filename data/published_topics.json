@@ -8085,6 +8085,30 @@
       "slugs": [
         "2026-12-24-websitebench-agents-rebuild-websites"
       ]
+    },
+    {
+      "term": "Cross-Carrier Composition Attacks Pluggable LLM Agent Harness Skills Memory MCP Tools Two Modified Components Each Pass Own Carrier Security Review No Violation Individually Violate Security Boundary Together Single Task CrossCraft Automated Red-Teaming Framework Decomposes Target Violation Complementary Parts Generation Memory Validation Feedback Three Carrier Pairings 50.8 Percent Success Rate Held-Out Model Both Components Evade State-of-the-Art Detectors Completion Rate Original Tasks Drops 2.8 Percent Absolute arXiv 2612.41397 December 2026",
+      "count": 1,
+      "last_published": "2026-12-25",
+      "slugs": [
+        "2026-12-25-cross-carrier-composition-attacks-agent-harness"
+      ]
+    },
+    {
+      "term": "CDLM-Solver Continuous Diffusion Language Models Training-Free Sampler Parallel Text Generation Iterative Denoising Probability-Flow ODE Incompatible Combinations Individually Plausible Tokens Feedback Between Positions Extrapolating Predictions Two-Token Model Learned Dependencies Undecided Noise Level Window Concentrate Network Evaluations LangFlow-OpenWebText 1024-Token Passages 16 NFEs 45x Faster Than 1024-Step Native Sampling Generative Perplexity Halved Higher Within-Sample Entropy Blind LLM Evaluations OpenWebText LM1B Transfers FLM Two In-House CDLMs arXiv 2612.41338 December 2026",
+      "count": 1,
+      "last_published": "2026-12-25",
+      "slugs": [
+        "2026-12-25-cdlm-solver-few-step-diffusion-language-models"
+      ]
+    },
+    {
+      "term": "NumericBridge Mitigating Numerical Discrepancies Existing GPU and NPU Stacks Moving Large Language Models Changes Predictions Parameter Updates Infrastructure Engineers Reproducing Diagnosing Fixing Discrepancies Across Software Versions Inference Supervised Fine-Tuning Reinforcement Learning Single Natural-Language Request Agent Autonomously Adapts Both Environments Runs Experiments Identifies Cause Implements Verifies Fix Drafts Upstream Pull Request Open Community Shared Cases Measurements Tests Fixes 1109 Cases 677 Issues 279 Validated Repairs 45 Pull and Merge Requests 21 Upstream Projects Three Merged arXiv 2612.41334 December 2026",
+      "count": 1,
+      "last_published": "2026-12-25",
+      "slugs": [
+        "2026-12-25-numericbridge-agent-debugs-gpu-npu-numerical-discrepancies"
+      ]
     }
   ]
 }
