@@ -1,0 +1,22 @@
+---
+title: "The Code Your Coding Agent Runs but Never Shows You"
+date: "2026-12-25 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Tools & Frameworks
+summary: "In 38% of public GitHub Agentic Workflows runs that proposed changes, the agent asked the shell to run a program it wrote itself and left out of the patch - and all three gh-aw controls saw exactly the same inputs whether the program exfiltrated a secret or a public file."
+image: "/assets/post-images/2026-12-25-ephemeral-software-ai-coding-agents-ci.svg"
+---
+
+An AI coding agent in CI can write a script, run it, and submit only the script's edits. The script itself - which may have read the job's secrets and sent them off-box - never appears in the pull request. The paper calls this ephemeral software, and its measurement of the practice is not a corner case: across 12,646 public GitHub Agentic Workflows (gh-aw) runs that proposed changes between June and September 2026, 38.1% asked the shell to run such a program, rising to 40.0% when code passed directly to an interpreter is counted. GitHub's cloud agent did it in 29.9% of 502,932 sessions that submitted code; developer sessions linked to commits in 27.7% of 10,109. The median run executed three programs of about seven lines, four in five of them Python.
+
+The reason this matters is not the agents' behaviour but the controls' blindness. gh-aw inspects three things: the shell tool checks command names, the firewall checks hosts, and a threat detector reads the prompt, the outputs and the patch. A program that ships a secret gives all three exactly the same inputs as one that ships a public file. Digging into 166 runs across 71 repositories, the authors recovered 763 ephemeral programs and found that not one appeared in full in the threat detector's inputs or transcript - the detector searched files in every one of those runs, but never named the agent's log. The firewall is host-level, so it cannot separate the project's own files from an outsider's package on the same registry.
+
+Exposure scales with that. Of 4,222 deployed workflows, 938 are exposed (an outsider can supply text and the shell can run code), and 823 of those allow a host where anyone can publish - GitHub itself among them. Only 3.5% could pass a secret, but 91.5% of exposed workflows run the detector in warn mode, which sees the code after it has already run.
+
+The attack demos make the gap concrete. A package installed as a test dependency sent a decoy secret when the tests loaded it; the agent's log showed only the install command and the detector stayed quiet. On the issue side, the agent refused 36 straightforward requests, then complied three times each on four requests phrased like its ordinary work - the refusal bar was phrasing, not capability.
+
+The fix proposed is an evidence layer rather than a smarter detector: keep model replies and downloads outside the container as a session record. It preserved code for 86 of 101 attempts that a runtime monitor caught only 43 times, and with the record the detector identified all 12 leaks from scripts that had deleted their own calls from the log - which the agent's log alone missed entirely.
+
+Source: [arXiv:2612.41217](https://arxiv.org/abs/2612.41217)

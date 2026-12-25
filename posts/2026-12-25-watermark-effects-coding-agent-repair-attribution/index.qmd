@@ -1,0 +1,24 @@
+---
+title: "Watermarking a Coding Agent Changes What It Fixes"
+date: "2026-12-25 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Security & Policy
+summary: "Marking a coding agent's log with an inserted file read is an intervention, not an observation: paired runs show three of 96 baseline successes break after the read, but a second serving schedule breaks a different three of 99 - and the two failure lists share one issue. Bicausal optimal transport bounds how much of that ambiguity is irreducible."
+image: "/assets/post-images/2026-12-25-watermark-effects-coding-agent-repair-attribution.svg"
+---
+
+Watermarking an AI agent's activity log works by inserting an extra file read - a marker the verifier can later detect. The problem is that the read is not passive. The agent sees it, and the read can change what the agent repairs. So the watermark is an intervention on the system it is supposed to passively measure, and the question of which successful repairs would have failed without it becomes causal, not clerical.
+
+The paper opens with the number that makes this unavoidable. The authors paired Qwen3-Coder runs with and without a read on 219 SWE-bench Verified issues. Three of 96 baseline successes failed after the insertion. Under a second serving schedule, three of 99 failed. The two failure lists share exactly one issue. Nothing in the logs distinguishes "this repair was fragile" from "this run happened to diverge" - batching affects inference and replicates diverge on their own.
+
+The theory splits two goals that are usually conflated. Predicting the outcome from both runs gets better as history grows: Bayes risk is nonincreasing in history length. Attributing a failure to the watermark from the baseline alone gets worse: minimax regret against an oracle that knows the coupling is nondecreasing. The paper's sharpest claim is that two pairings can preserve both policies and the joint law of test outcomes while assigning losses to complementary sets of successful histories - so the pairing rule, not the run, decides who gets blamed.
+
+Quantifying this needs bicausal optimal transport, applied to 612 pairs of six-step review policies over 34 selected SWE-bench Verified issues, scored at 35 decision nodes across nine model and engine combinations and two label orders. Moving from the minimum-disagreement coupling to the shared-uniform one raises mean disagreement by just 0.27 percentage points - yet the share of baseline successes whose failure risk can fall on either side of the pair average jumps from 5.02% to 22.45%. Most of that is narrow: in 72.93% of crossing cases the interval spans under one percentage point, and demanding a five-point margin on both sides collapses the ambiguous share to 1.48%.
+
+Two further numbers keep the result honest. On a separate panel of 2,048 pairs, the watermarked agent removed the original edit in 80 cases and the baseline in 73 - a difference of 0.34 points with a confidence interval spanning zero - while the discordance probability was 4.64%, and baseline repeats disagreed with themselves three times. Even the noiseless comparison is not noise-free.
+
+The tooling offered is wmtrace, which branches two runs so that each vocabulary item receives the same Gumbel draw at the same position, letting a researcher swap in a different watermark processor and see where two arms diverge.
+
+Source: [arXiv:2612.41014](https://arxiv.org/abs/2612.41014)
