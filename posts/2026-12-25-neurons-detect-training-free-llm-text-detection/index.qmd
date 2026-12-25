@@ -1,0 +1,20 @@
+---
+title: "Neurons-Detect: Reading LLM-Generated Text Off a Sparse Set of Proxy Neurons"
+date: "2026-12-25 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Tools & Frameworks
+summary: "Training-free detectors for machine-written text usually collapse when you swap the proxy model. A new method localizes detection evidence to a handful of FFN neurons, holding 99.32% average AUROC across ten open-weight proxies."
+image: "/assets/post-images/2026-12-25-neurons-detect-training-free-llm-text-detection.svg"
+---
+
+The standard way to detect machine-written text without access to the source model is to pick a proxy LLM you can query and look at how it scores the text. The weakness has always been the word "pick". Probability-based detectors - DetectGPT, Fast-DetectGPT, Lastde, DNA-DetectLLM - implicitly assume the proxy shares the source model's token statistics, and in practice swapping proxies reshapes the score distribution enough to change conclusions on identical data. On a fixed 500-pair subset of RealDet, several typical detectors swing across a wide AUROC range as the proxy is exchanged. Feature-based alternatives such as TextFluoroscopy and RepreGuard work from hidden representations instead, but take an entire layer as the unit of evidence, so generation signals get tangled up with domain and length noise.
+
+Neurons-Detect takes the middle path: keep the proxy-model paradigm, but shrink the evidence to a sparse subset of feedforward neurons in the gate pre-activation space. Using only a small labeled calibration set of human/LLM text pairs, it identifies human-sensitive and LLM-sensitive neurons through pairwise contrast plus cross-pair consensus, builds class-conditional activation prototypes, and scores a test text by its relative distance to the two. No detector training, no gradient updates - the same calibration procedure can be rerun against a different proxy, so each proxy contributes its own model-specific representation while the pipeline stays general.
+
+The reported numbers are strong: average AUROC of 99.89% across domain and source-model settings, and 99.32% average across ten typical open-weight proxy LLMs, beating existing state-of-the-art baselines by more than 5.22 percentage points. Robustness holds up under paraphrasing attacks, varying input lengths, cross-lingual detection, and sensitivity to which neurons get selected.
+
+Two caveats worth keeping in view. The pipeline is not fully proxy-agnostic in practice - each new proxy needs its own calibration pass, so "training-free" means no gradient-trained classifier, not zero setup. And the detection target here is text that was not rewritten by a human afterward; paraphrase robustness is measured against automated rewriting, which is a weaker adversary than a careful human editor.
+
+Source: [arXiv:2612.40944](https://arxiv.org/abs/2612.40944)

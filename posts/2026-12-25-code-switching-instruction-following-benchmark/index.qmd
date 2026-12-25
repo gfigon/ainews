@@ -1,0 +1,20 @@
+---
+title: "Code-Switching Breaks Instruction Following, and Only Half of the Loss Is About Language"
+date: "2026-12-25 08:45"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - Research & Innovation
+summary: "Every model tested on the CS-IF benchmark lost 24 to 56 accuracy points when a bilingual user mixed languages - but the authors split the failure into language drift and constraint-parsing loss, and only the second one is a reasoning problem."
+image: "/assets/post-images/2026-12-25-code-switching-instruction-following-benchmark.svg"
+---
+
+Ask a bilingual user to write a haiku about autumn, but mention the word "fire" in the request in English and the rest in French, and something quietly breaks. The CS-IF benchmark makes that failure measurable: 5,977 conversations across ten language pairs, where every code-switched conversation has an English twin carrying the same task and the same code-checked constraints. That twin design matters, because it turns "the model did worse" into "the model did worse *for a reason*".
+
+All 13 evaluated models lost between 24 and 56 percentage points under code-switching. The authors then split that loss into two distinct failure modes. Drift is answering in the wrong language entirely - a surface-level obedience problem. Parsing failure is dropping a constraint regardless of which language the answer comes in. The split is not even: drift dominates for French, Spanish and Russian, and it grows as English performance improves, so the better a model is in English, the more sharply it falls back when the user switches. For the four Dravidian language pairs in open-weight models, parsing failure dominates instead, with native negation phrases causing part of it. The practical implication is uncomfortable - for some language mixes the model is not confused about the language, it is confused about the task.
+
+The remediation results split the same way. Asking the model to reply in English recovers at most 23% of the gap, which is roughly what you would expect if only drift were the problem. Fine-tuning a model on its own verified answers to the English twins recovers 90 to 93% in three of four models, and the fix transfers to language pairs never seen during training. Self-distillation on the clean-language twin, not instruction tuning on bilingual data, appears to be what transfers.
+
+The angle worth carrying away: bilingual instruction following is not one failure but two, and they need different remedies. Fixing output language does almost nothing for constraint compliance. Fixing the constraint machinery does most of the work.
+
+Source: [arXiv:2612.41238](https://arxiv.org/abs/2612.41238)
