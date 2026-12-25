@@ -8109,6 +8109,22 @@
       "slugs": [
         "2026-12-25-numericbridge-agent-debugs-gpu-npu-numerical-discrepancies"
       ]
+    },
+    {
+      "term": "CS-IF Code-Switching Instruction Following Benchmark 5,977 Conversations Ten Language Pairs English Twin Same Task Code-Checked Constraints 13 Models 24 to 56 Percentage Point Loss Drift Reply in Wrong Language Parsing Failure Missing Constraint Dravidian Pairs Native Negation Phrases English-Reply Instruction Recovers at Most 23 Percent Fine-Tuning on Verified Answers to English Twins Recovers 90 to 93 Percent Transfers Unseen Language Pairs arXiv 2612.41238 December 2026",
+      "count": 1,
+      "last_published": "2026-12-25",
+      "slugs": [
+        "2026-12-25-code-switching-instruction-following-benchmark"
+      ]
+    },
+    {
+      "term": "Neurons-Detect Proxy-Model-Agnostic Training-Free LLM-Generated Text Detection Sparse Neuron-Level Evidence Gate Pre-Activation Space Small Labeled Calibration Set Human/LLM Pairs Pairwise Contrast Cross-Pair Consensus Class-Conditional Activation Prototypes Relative Distance AUROC 99.89 Percent Across Domains 99.32 Percent Across Ten Open-Weight Proxy LLMs Beats Baselines by 5.22 Percent Paraphrasing Attacks Cross-Lingual arXiv 2612.40944 December 2026",
+      "count": 1,
+      "last_published": "2026-12-25",
+      "slugs": [
+        "2026-12-25-neurons-detect-training-free-llm-text-detection"
+      ]
     }
   ]
 }
