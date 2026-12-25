@@ -8125,6 +8125,22 @@
       "slugs": [
         "2026-12-25-neurons-detect-training-free-llm-text-detection"
       ]
+    },
+    {
+      "term": "Ephemeral Software in AI Coding Agents Shell Tool Firewall Threat Detector GitHub Agentic Workflows gh-aw 12,646 Public Runs 38.1 Percent Ephemeral Program 40.0 Percent With Inline Code 502,932 Cloud Agent Sessions 29.9 Percent 10,109 Developer Sessions 27.7 Percent Median Three Programs Seven Lines Python Shell Tool Checks Command Names Firewall Checks Hosts Threat Detector Reads Prompt Outputs Patch 763 Programs Recovered 166 Runs 71 Repositories None Appeared In Full In Detector Inputs 4,222 Deployed Workflows 938 Exposed 22.2 Percent Upper Bound 67.9 Percent 823 Allowed Host Anyone Can Publish Package Registry 33 Workflows Pass Secret 91.5 Percent Warn Mode Decoy Secret Package Test Dependency Detector Silent Refused 36 Trials Complied On Phrasing Session Record Outside Container 86 of 101 Attempts Runtime Monitor 43 Missed 18 Without Warning Detector Identified All 12 Log-Deleting Leaks arXiv 2612.41217 December 2026",
+      "count": 1,
+      "last_published": "2026-12-25",
+      "slugs": [
+        "2026-12-25-ephemeral-software-ai-coding-agents-ci"
+      ]
+    },
+    {
+      "term": "Partial Identification of Watermark Effects in Coding Agents Inserted File Read Changes Agent Context Which Repairs Would Have Failed Qwen3-Coder Paired Runs 219 SWE-bench Verified Issues Three of 96 Baseline Successes Failed Second Serving Schedule Three of 99 Lists Share One Issue Prediction Bayes Risk Nonincreasing History Length Attribution Minimax Regret Nondecreasing Complementary Sets of Successful Histories Bicausal Optimal Transport 612 Pairs Six-Step Review Policies 34 Selected SWE-bench Verified Issues 35 Decision Nodes Nine Model Engine Combinations Two Label Orders Mean Disagreement Rises 0.27 Percentage Points Ambiguous Share Rises 5.02 Percent to 22.45 Percent 72.93 Percent Intervals Under One Percentage Point Five-Point Margin Reduces to 1.48 Percent 2,048 Pairs Edit Removal 80 Versus 73 Difference 0.34 Points Discordance 4.64 Percent Baseline Repeats Disagree Three Times wmtrace Gumbel Draw Alignment Token-Level Processor Comparison arXiv 2612.41014 December 2026",
+      "count": 1,
+      "last_published": "2026-12-25",
+      "slugs": [
+        "2026-12-25-watermark-effects-coding-agent-repair-attribution"
+      ]
     }
   ]
 }
