@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-25-cross-carrier-composition-attacks-agent-harness/index.html",
+      "/posts/2026-12-25-cdlm-solver-few-step-diffusion-language-models/index.html",
+      "/posts/2026-12-25-numericbridge-agent-debugs-gpu-npu-numerical-discrepancies/index.html",
       "/posts/2026-12-24-websitebench-agents-rebuild-websites/index.html",
       "/posts/2026-12-24-resource-cloaking-safeguard-denial-auditing/index.html",
       "/posts/2026-12-24-rag-own-answer-defence-cost/index.html",

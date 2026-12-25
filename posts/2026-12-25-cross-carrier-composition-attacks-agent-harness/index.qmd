@@ -1,0 +1,24 @@
+---
+title: "Cross-Carrier Composition Attacks: Two Clean-Component Agents Can Still Break a Security Boundary"
+date: "2026-12-25 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "A red-teaming framework that splits one attack across a skill, a memory and an MCP tool succeeds in 50.8% of runs while both halves individually pass their carrier's state-of-the-art detector - because per-component review structurally cannot see a task-level violation."
+image: "/assets/post-images/2026-12-25-cross-carrier-composition-attacks-agent-harness.svg"
+---
+
+Agent security reviews usually work one component at a time. A skill gets scanned. A memory store gets scanned. An MCP tool description gets scanned. Each component is judged alone, and if it is judged clean, it ships. A new paper argues that this model of review is structurally blind to a class of attacks that only exist in the interaction between components.
+
+The threat model is a pluggable harness - one that extends an agent's capabilities with third-party components from different "carriers", namely skills, memory and MCP tools. The attack it describes is a cross-carrier composition attack: two modified components, each from a different carrier, that pass their own security review and cause no violation on their own, yet violate a security boundary when they are used together in a single task. Neither half looks like an attack. The violation is emergent.
+
+To study it systematically, the authors specify the threat model and build CrossCraft, an automated red-teaming framework. CrossCraft decomposes a target violation into complementary parts and embeds them in two existing components from two different carriers. It also maintains a generation memory that accumulates validation feedback to guide later attempts - the same memory substrate it is attacking becomes part of the attack loop.
+
+The numbers are the argument. Across all three carrier pairings, the constructed attacks succeed in 50.8% of runs on a held-out model. Both components of every pair evade the state-of-the-art detectors for their own carrier. And the modified components barely look tampered-with functionally: completion rate on their original tasks drops by only 2.8% in absolute terms. A reviewer checking "does this skill still do its job" sees a working skill.
+
+The lesson is not that detectors are badly tuned but that they are aimed at the wrong unit. Detection is per-carrier, while the attack is cross-carrier. What is missing is any check that reasons about what a skill plus a memory plus a tool can jointly do within one task - the compositional envelope rather than the parts. The paper's closing ask to the community is exactly this: recognize the attack surface and build defenses against harmful interactions across carriers, not just inside them.
+
+One caveat worth keeping in mind: the headline rate comes from a held-out model, and the components were chosen from an existing corpus rather than deployed adversarially at scale. The claim is that the surface exists and is systematic, not that it is already ubiquitous.
+
+Source: [arXiv:2612.41397](https://arxiv.org/abs/2612.41397)

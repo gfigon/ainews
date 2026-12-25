@@ -1,0 +1,22 @@
+---
+title: "CDLM-Solver: A Training-Free Sampler Gets 1,000-Token Diffusion Language Model Passages in 16 Steps"
+date: "2026-12-25 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - AI Infrastructure
+summary: "Continuous diffusion language models can denoise in parallel, but their samplers keep producing individually plausible yet mutually incompatible tokens. CDLM-Solver fixes that with feedback between positions and a targeted noise-level window, delivering 1,024-token passages in 16 evaluations - 45x faster than native sampling."
+image: "/assets/post-images/2026-12-25-cdlm-solver-few-step-diffusion-language-models.svg"
+---
+
+Continuous diffusion language models promise parallel text generation: instead of decoding one token at a time, they denoise a whole block iteratively. The catch has been that the sampler, not the model, quietly ruins the output. At inference time the sampler turns predictions into text, typically by simulating a probability-flow ODE - and even an accurate integration can produce incompatible combinations of individually plausible tokens when the model underestimates how strongly positions depend on each other.
+
+CDLM-Solver attacks that problem without touching the weights. It is a training-free sampler that extrapolates changes in the model's own predictions, which strengthens feedback between positions. The intuition, worked out on a simple two-token model, is neat: while the model is still undecided, feeding one position's update back into the others strengthens its preference for a compatible pair and weakens the mismatched one. The sampler is not inventing content - it is letting the model's learned dependencies actually bite.
+
+The second ingredient is where the speed comes from. By measuring how strongly positions influence one another, the authors identify a narrow range of noise levels in which to concentrate network evaluations for few-step generation. In other words, most of the step budget was being spent at noise levels where the model's positions barely influence each other - steps that cost compute and buy nothing.
+
+The results on LangFlow-OpenWebText: 1,024-token passages generated in 16 function evaluations, running 45 times faster than 1024-step native sampling, while more than halving generative perplexity at higher within-sample entropy. Blind LLM evaluations also favor CDLM-Solver over native sampling on both OpenWebText and LM1B, and the method transfers to FLM and two additional in-house CDLMs.
+
+The broader reading is that a chunk of what looked like a modelling problem in diffusion LMs - incoherent long passages - was really a sampling problem. The weight-bearing caveat: these are pretraining-free efficiency claims on a sampler, so the gains depend on the base model already having learned the dependencies the sampler exploits. That is exactly the kind of dependency the noise-level analysis is designed to measure rather than assume.
+
+Source: [arXiv:2612.41338](https://arxiv.org/abs/2612.41338)
