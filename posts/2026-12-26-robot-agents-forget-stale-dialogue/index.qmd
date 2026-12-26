@@ -1,0 +1,22 @@
+---
+title: "When Should a Robot Agent Forget? Clearing Stale Dialogue Fixes Slips and Breaks Holds"
+date: "2026-12-26 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Counterfactual post-grasp branching shows that clearing a robot agent's dialogue history after a slip gains 44.3 points of success while costing 42.0 points on intact grasps - a trade-off hidden by a net 1.15-point change - and an Anchor Preemption policy built on frozen vision lifts scheduled-slip success from 12.1% to 64.3%."
+image: "/assets/post-images/2026-12-26-robot-agents-forget-stale-dialogue.svg"
+---
+
+A robot agent that fails mid-grasp usually gets blamed on the policy. The paper argues for a different suspect: the dialogue history the agent is still carrying. When a grasp slips, everything the model believes about the task is now out of date, and stale conversation is actively wrong information rather than merely unhelpful context.
+
+**The measurement problem is that the two effects cancel.** To separate them, the authors use counterfactual post-grasp branching: from an identical state with fresh cameras, they compare running with the dialogue retained against running with it cleared, for cases where the grasp held and cases where it slipped. On a balanced mix of physics-driven slips and intact holds, the net effect of clearing dialogue on overall success is 1.15 percentage points - essentially invisible. Underneath it: a 44.3-point gain in recovery after slips, and a 42.0-point loss on grasps that were actually holding. Across model scales and agent families, clearing helps slip recovery for every policy evaluated, but the cost on intact grasps varies widely.
+
+**Three mechanisms explain the loss.** Retained dialogue keeps the agent executing a stale plan instead of restarting from fresh views. It biases visual checks toward "still holding" even when the frozen vision carries informative evidence of a slip. And it drains the step budget, because a detouring plan burns actions that the recovery attempt then needs.
+
+**The fix uses frozen vision rather than a slip detector.** Anchor Preemption watches the frozen vision frame, halts motion mid-move and clears the stale dialogue at the moment the grasp state changes, instead of waiting for a failure to be reported. On scheduled slip episodes, closed-loop task success rises from 12.1% to 64.3%. The Pure-Visual variant transfers zero-shot to larger model scales and different agent families with no policy retraining.
+
+The design lesson is more general than robotics. An agent's own prior messages are treated as evidence about the world, but they are evidence about an earlier state of the world, and the paper shows the cost of conflating the two can be 40 points in either direction. The practical recommendation for anyone building embodied agents is to decide explicitly when history expires, and to make that decision cheap - the mechanism that works here is a camera frame and a clear, not a model call. The auditing toolkit is released on GitHub.
+
+Source: [arXiv:2612.41181](https://arxiv.org/abs/2612.41181)

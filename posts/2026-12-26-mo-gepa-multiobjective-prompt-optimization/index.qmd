@@ -1,0 +1,22 @@
+---
+title: "Prompt Optimization Is a Two-Objective Problem: MO-GEPA Finds Almost Free Accuracy"
+date: "2026-12-26 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Tools & Frameworks
+  - Research & Innovation
+summary: "Extending GEPA's reflective prompt evolution to a Pareto front over accuracy and inference cost, MO-GEPA reaches single-objective accuracy within 0.03 at 2.3 to 9.2 times lower cost, and keeping a diversity-aware archive cuts the stored prompt set by 36% with 99.2% of the training-set hypervolume intact."
+image: "/assets/post-images/2026-12-26-mo-gepa-multiobjective-prompt-optimization.svg"
+---
+
+Prompt engineering is usually treated as a single-objective hunt for the prompt with the highest accuracy. Production runs rarely work that way: a prompt that wins by a fraction of a point can cost several times more per query in tokens, and the accuracy gain may not survive the first change of task. The tooling around reflective prompt evolution has mostly followed that single-goal assumption anyway.
+
+**MO-GEPA** changes the objective function rather than the search machinery. GEPA already evolves prompts by having a model read execution feedback and propose natural-language mutations, keeping a Pareto-style archive of candidates. The new work extends that archive along two axes at once - task accuracy and inference cost - and adds two components: a Pareto-aware candidate selection step and a diversity-aware archive that is deliberately allowed to keep several distinct accuracy-cost trade-offs instead of collapsing them onto one front.
+
+**Reflection beats template tricks.** The baseline comparison matters here, because cost-aware prompt methods do exist. MO-CAPO generates variants through template-based crossover and rephrasing; MO-GEPA generates them through reflection on execution feedback. Across three tasks and two open-weight models, all three MO-GEPA variants beat MO-CAPO and NSGA-II-PO on noisy R2 and on both optimistic and pessimistic hypervolume in five of six model-dataset settings. The Pure-Visual variant remains non-dominated on test data in 12 of 18 runs, compared with 7 for the plain Pareto-based variant.
+
+**The archive does the efficiency work.** Keeping every candidate is wasteful, and the diversity-aware archive retains 36% fewer prompts than the full candidate-pool front while preserving 99.2% of its training-set hypervolume on average. The headline number for practitioners: picking the highest-accuracy prompt from each front lands within 0.03 accuracy of single-objective GEPA, at 2.3 to 9.2 times lower inference cost.
+
+That last figure is the part worth carrying into a production stack. Accuracy deltas of 0.03 are noise; inference cost multipliers of several times are not. It reframes prompt optimization as a trade-off curve to be inspected rather than a single winner to be crowned - and it suggests a practical default: evolve accuracy against cost explicitly, keep a few genuinely different prompts rather than one prompt per niche, and read the front rather than the top of it. The work was accepted at MultiRobust@AAAI-2027.
+
+Source: [arXiv:2612.41428](https://arxiv.org/abs/2612.41428)
