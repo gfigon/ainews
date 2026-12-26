@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-26-ramulus-multi-agent-sustained-research/index.html",
+      "/posts/2026-12-26-airbench-llm-reviewer-rewrite-bias/index.html",
+      "/posts/2026-12-26-omega-tide-constant-state-digit-recall/index.html",
       "/posts/2026-12-25-watermark-effects-coding-agent-repair-attribution/index.html",
       "/posts/2026-12-25-ephemeral-software-ai-coding-agents-ci/index.html",
       "/posts/2026-12-25-code-switching-instruction-following-benchmark/index.html",

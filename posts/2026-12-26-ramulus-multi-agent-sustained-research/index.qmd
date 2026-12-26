@@ -1,0 +1,22 @@
+---
+title: "Ramulus Solves a 40-Year-Old Geometry Problem by Keeping Research in a Tree of Claims"
+date: "2026-12-26 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A multi-agent system that keeps each research line alive in a machine-maintained tree of claims - not in a chat history - determined the exact worst-case stretch factor of planar Delaunay triangulations, a problem open since the 1980s."
+image: "/assets/post-images/2026-12-26-ramulus-multi-agent-sustained-research.svg"
+---
+
+Hard research problems are not solved in one session. A question is posed, partial results accumulate over years, and the line of work ends only when somebody closes it. The obvious problem with asking an LLM agent to help: its judgment degrades over a long session, and its work dies with the session - nothing of the reasoning survives to be picked up by the next agent.
+
+Ramulus, from Guanlin Mo, Kangke Cheng and Hu Ding, attacks that with a separation of concerns. The intelligence goes into the agents; the memory goes into an ordinary program. Each line of research lives in a tree of claims, maintained by that program, so the work continues from one agent to the next and from one campaign to the next. The next agent does not re-derive the earlier results, it starts from them.
+
+**A 40-year-old problem, closed.** The test case is the worst-case stretch factor of planar Delaunay triangulations, open for nearly four decades. The best known bounds were 1.5932 from below and 1.5949 from above. Ramulus proved in two different ways that the value is exactly 1.5934986... The first proof took two campaigns: one found a candidate for the exact value together with constructions approaching it from below, and the next campaign started from the inherited claims and proved the value itself. The second proof works directly on the triangulations, without the chains of disks through which every bound since 2011 had been proved. Both proofs were checked, and their numerical steps verified with interval arithmetic - which is the right standard for a claim of exactness.
+
+**It also starts research, not just continues it.** Given a single paragraph describing a topic, Ramulus poses research questions, attempts an answer to each, and only then assesses impact, novelty and feasibility. A campaign on one such question produced a complete study that certifies, query by query, what a dense retrieval index cannot retrieve - a negative result with the rigor of a positive one.
+
+The interesting shift here is architectural rather than algorithmic. The claim tree means research state is explicit, checkable and machine-readable, so a campaign can be handed off, audited, and resumed without trusting any model's recollection of what happened. That is the difference between a long conversation and a research programme.
+
+Source: [arXiv:2612.41435](https://arxiv.org/abs/2612.41435)

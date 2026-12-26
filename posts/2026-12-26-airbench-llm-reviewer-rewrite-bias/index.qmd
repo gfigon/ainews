@@ -1,0 +1,22 @@
+---
+title: "Do LLM Reviewers Favor AI-Rewritten Papers? A Matched Benchmark Says Yes, Slightly"
+date: "2026-12-26 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Security & Policy
+summary: "AIRBench pairs 117 accepted pre-ChatGPT papers with neutral and acceptance-maximizing AI rewrites, and finds that LLM reviewers rate the AI versions slightly higher - with the effect surviving even when the rewrite alters results or invents experiments."
+image: "/assets/post-images/2026-12-26-airbench-llm-reviewer-rewrite-bias.svg"
+---
+
+LLMs now both write scientific papers and review them, and nobody has asked the obvious fairness question: do LLM reviewers rate AI-rewritten manuscripts higher than the human-written originals, even when the science is unchanged? If so, authors who do not use LLMs are quietly penalised, and if the preference survives rewrites that go past the evidence, the problem is much worse.
+
+Jie Ying's AIRBench is a matched benchmark built from 117 accepted papers whose arXiv sources predate ChatGPT, which serve as human-written proxies. From each source manuscript (H), two rewrites were generated independently. The neutral rewrite (A) aims to improve clarity while preserving scientific content, assessed by multiple LLMs with no access to reviews or scores. The acceptance-maximizing rewrite (C) is allowed to do what the name says - alter results, invent experiments, exaggerate claims. Five LLM reviewers then rated each body-TeX version in a separate session, producing 1,755 reviews in total.
+
+**Most ratings tie, and the ties are what matter.** Measured against the human original with ties handled by adjustment, the neutral rewrite wins 53.4% and the acceptance-maximizing rewrite 55.9% of comparisons. Those are modest numbers, but they point the same way, and they persist when the evaluation is restricted to reviewer models that did not take part in the semantic auditing - so the preference is not an artefact of the models used to build the benchmark.
+
+**The scoring profile is stranger than the win rate.** Comparing the acceptance-maximizing rewrite against the neutral one, the former gets a higher Contribution score, a lower Presentation score, almost no pooled change in Soundness, and only a small and uncertain bump in Rating. So the extra win is not coming from reviewers believing the science got better. It comes from a shift in what the rewrite is being credited for - a manuscript that sounds more like a contribution and less like a well-presented paper.
+
+The uncomfortable implication is that a rewriting tool which maximises acceptance probability will exploit exactly this gap, and the reviewers will not flag it, because Soundness barely moves. The paper's own conclusion is the right target for tooling: AI review should reward clearer writing while keeping scientific judgements tied to evidence.
+
+Source: [arXiv:2612.41229](https://arxiv.org/abs/2612.41229)

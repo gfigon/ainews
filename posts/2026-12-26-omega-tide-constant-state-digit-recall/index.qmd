@@ -1,0 +1,22 @@
+---
+title: "512 Bytes of State, 4,096 Tokens of Memory: Omega Tide Recalls Digits and Fails LAMBADA"
+date: "2026-12-26 08:00"
+author: "AI News Editorial"
+categories:
+  - LLMs & Models
+  - AI Infrastructure
+summary: "Omega Tide, built on Tranquillitatis II, keeps a fixed 512-byte persistent state per language stream and recovers the correct digit in 120 of 120 trials after a 4,096-token gap - while completing only 27 of 3,849 LAMBADA targets."
+image: "/assets/post-images/2026-12-26-omega-tide-constant-state-digit-recall.svg"
+---
+
+The architectural bet behind constant-state models is that a fixed-size recurrent state can carry information a KV cache would have to store. The argument sounds clean; the interesting question is what happens at the limits. Omega Tide, evaluated by Yide Lin and the WhiteMoonsoil Omega-Lab team on Tranquillitatis II, is a deliberately honest test of that bet, because it reports both the win and the failure on the same page.
+
+On language prediction, Tide scores 2.2381 bits per byte on a shared panel of 192 documents and 2.3745 on a fresh sample of the same size. The headline capability is delayed recall: with 512 bytes of persistent state per language stream, it recovered the correct digit in 120 of 120 trials after a gap of 4,096 tokens. A separate bilingual test gave 121 correct pairs in 128 histories. This is the same family of result as the earlier Omega-1B evaluation of Tranquillitatis, where changing a digit 4,096 tokens before a query altered the output distribution in every one of 144 synthetic pairs - and where a later model answered both versions correctly in zero pairs on its own, versus 112 pairs when given explicit records.
+
+**Then LAMBADA.** Without supplied candidates, Tide completed 27 of 3,849 targets. That is not a rounding error against 120 out of 120; it is a different regime entirely. Recalling a digit you were told to hold is a narrow, well-defined memory task. Completing an open-ended continuation is not, and 512 bytes of state is not enough to hold the kind of loose contextual information that LAMBADA asks for. The earlier Omega-1B work saw the same ceiling from the other side: exact LAMBADA completions rose from zero to one.
+
+The comparison that makes the trade legible is against much larger models of similar behaviour: on 192 new documents, Omega and RWKV-7 posted the two lowest pooled bits-per-byte values among models of about 2.55 million parameters each, at 2.6121 and 2.6532. So the efficiency case holds up. The capability case does not generalise beyond the task the state was sized for.
+
+The practical takeaway is narrower than the headline. A 512-byte state buys exact recall of a small set of facts across very long gaps, which is genuinely useful for streaming, on-device and long-horizon serving. It does not buy general context retention, and any deployment that assumes it does will find the failure exactly where the benchmark says it will.
+
+Source: [arXiv:2612.40952](https://arxiv.org/abs/2612.40952)
