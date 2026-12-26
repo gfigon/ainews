@@ -1,0 +1,22 @@
+---
+title: "Deleting From an Agent's Memory Is Hard: the Fact Comes Back 98.5% of the Time"
+date: "2026-12-26 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "Remnant measures what survives when a user asks an assistant to forget a fact: a complete dependency cascade removes every copy, but one retained entry that hints at the answer is enough for the model to reconstruct the deleted value in 98.5% of requests."
+image: "/assets/post-images/2026-12-26-remnant-agent-memory-deletion-residue.svg"
+---
+
+Ask an assistant to delete something it remembers and the request looks satisfied: the entry is gone from the list. But assistants keep rewriting memory into summaries, entity indexes and inferred conclusions, so the fact can still be recovered from what the store retains. Whether that matters depends on how far the deletion cascade reaches - and until now, nobody could tell, because prior audits measured recovery on stores where the support for the deleted fact was fixed by the data rather than by design.
+
+**Remnant** is a controlled audit that fixes exactly that. It sets the independent support for each deleted fact by construction, applies deletion policies that differ only in which items they touch, and compares recovery against both the full store and the empty store. That split turns "residue" into three measurable kinds: copy residue (the fact itself), lineage residue (derived items built from it) and inferential residue (entries that support the same fact without deriving from it).
+
+**The cascade works - until the world supplies an alternative.** On 200 fictional users with a single 27B open-weight model, a complete cascade over the dependencies removes every copy, and without independent support the deleted value is never recovered. But add one retained entry naming a well-known landmark - something that almost identifies the city by design - and the deleted city is still recovered in 98.5% of requests by a reader simply asked for its best guess.
+
+**Auditing does not fix it.** Recomputed summaries sometimes write the city straight back into memory, and an LLM audit that asks one yes-or-no question per retained item does not lower recovery at all.
+
+**The practical reading for anyone running a memory store** is that deletion has to be treated as a scope decision rather than a bookkeeping operation. If the retained store happens to contain one innocent entry that narrows the answer to a handful of candidates, the fact is recoverable no matter how thoroughly the direct copies and their derivatives were removed. That also reframes the design question: an agent memory product that can promise "forgotten" needs to promise something about the surrounding context too, or explicitly tell users what it cannot guarantee. Recomputed summaries sometimes write the city straight back into memory, and an LLM audit that asks one yes-or-no question per retained item does not lower recovery at all. The paper's conclusion is the important part for anyone shipping an agent with persistent memory: a deletion request is a statement about scope, not just a cascade. If independent support exists in the store, only a broader deletion scope - not better dependency tracking - will close the gap. The team releases code and full implementation, and the paper is a WSDM 2027 Context4Agents oral.
+
+Source: [arXiv:2612.41075](https://arxiv.org/abs/2612.41075)
