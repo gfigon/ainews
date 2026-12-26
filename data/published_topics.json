@@ -8181,6 +8181,22 @@
       "slugs": [
         "2026-12-26-wam-vs-vla-video-supervision"
       ]
+    },
+    {
+      "term": "MO-GEPA Multi-Objective GEPA Pareto-Aware Multi-Objective Search in Reflective Text Evolution Accuracy Versus Inference Cost Two Open-Weight Models Three Tasks Better Noisy R2 And Optimistic And Pessimistic Hypervolume Than MO-CAPO And NSGA-II-PO In Five Of Six Settings Diversity-Aware Archive 36 Percent Fewer Prompts 99.2 Percent Training-Set Hypervolume Non-Dominated On Test Data 12 Of 18 Runs Versus 7 Highest-Accuracy Prompt Within 0.03 Of Single-Objective GEPA At 2.3-9.2x Lower Inference Cost MultiRobust AAAI-2027 arXiv 2612.41428 December 2026",
+      "count": 1,
+      "last_published": "2026-12-26",
+      "slugs": [
+        "2026-12-26-mo-gepa-multiobjective-prompt-optimization"
+      ]
+    },
+    {
+      "term": "When Should Robot-Use Agents Forget Counterfactual Post-Grasp Branching Retained Versus Cleared Dialogue Identical States Fresh Cameras When A Grasp Holds Or Slips Balanced Mix Physics-Driven Slips And Intact Holds Net Overall Success Change 1.15 Percentage Points 44.3-Point Gain After Slips 42.0-Point Loss On Intact Grasps Three Mechanisms Stale Plans Biased Visual Checks Step Budget Drain Anchor Preemption Frozen Vision Halts Motion Clears Dialogue Mid-Move Scheduled Slip Episodes 12.1% To 64.3% Pure-Visual Variant Zero-Shot Transfer Larger Model Scales Distinct Agent Families arXiv 2612.41181 December 2026",
+      "count": 1,
+      "last_published": "2026-12-26",
+      "slugs": [
+        "2026-12-26-robot-agents-forget-stale-dialogue"
+      ]
     }
   ]
 }
