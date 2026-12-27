@@ -1,0 +1,22 @@
+---
+title: "VideoGEAR: Do Video Generation Models Obey the Algebra of Their Instructions?"
+date: "2026-12-27 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "Ten open video generation and editing models pass only 10.8% of a 1,080-item benchmark built on six algebraic laws - a no-op should change nothing, an undo should restore the start - while visual quality scores 0.713 and operation accuracy 0.252."
+image: "/assets/post-images/2026-12-27-videogear-video-models-instruction-algebra.svg"
+---
+
+Video editing benchmarks usually score one output at a time, which misses the part practitioners actually rely on: many editing instructions are not requests but relations. A no-op should change nothing. A repeated edit should add nothing. An undo should restore the starting frame. Edits to two different objects should commute, and sometimes they should not. **VideoGEAR** (arXiv:2612.41416) turns those relations into a benchmark for ten open video generation and editing models across six task families, from text-to-video generation to temporal action editing.
+
+**The construction is deliberately balanced.** The suite holds 1,080 human-curated items distributed equally across every task-law cell, plus 360 paired items where two calls differ only in the order of operations. Rather than asking a judge "did the model follow the law" - which invites agreement with the model's own account of itself - a two-stage judge asks neutral per-video questions and code applies the law afterwards. On blinded human ratings the judge agrees with people substantially better than a direct-question baseline (Cohen's kappa 0.65 versus 0.29), and it was validated on controls with known verdicts.
+
+**The results are not close.** Human raters pass only 10.8% of a weighted sample, and no law beyond Identity exceeds 6.4%. Visual quality scores 0.713 while operation accuracy sits at 0.252 - the models produce convincing frames and fail at the algebra. Roughly 94% of rated two-step paths fail before the law is even tested: they break at the starting state or at the first step. A frequent failure mode is that the editor shows the target state from the first frame without ever making the change, so the output looks right while the operation never happened.
+
+**The strongest closed model still fails most items.** Gemini Omni 1.2 Flash does better by the judge's reckoning, but passes only 44% of a 72-item subset (95% CI 33-56%). Code and data are released.
+
+The practical implication for anyone building editing pipelines: quality metrics on generated video tell you almost nothing about whether the requested operation was performed. A no-op that produces a beautiful but subtly altered clip will pass every perceptual filter you have, so identity and idempotence need to be checked explicitly, and order-sensitive edits need paired calls rather than single-output scoring.
+
+Source: [arXiv:2612.41416](https://arxiv.org/abs/2612.41416)

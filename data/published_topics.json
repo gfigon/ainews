@@ -8221,6 +8221,22 @@
       "slugs": [
         "2026-12-27-streamfork-parallel-streaming-video-reasoning"
       ]
+    },
+    {
+      "term": "VideoGEAR Algebraic Laws Of Instructions In Video Generation And Editing Models Six Laws Identity Idempotence Inverse Commutativity Non-Commutativity Last-Write-Wins Six Task Families From Text-To-Video Generation To Temporal Action Editing 1,080 Human-Curated Items Balanced Across Every Task-Law Cell 360 Paired Items Differing Only In Operation Order Two-Stage Judge Neutral Per-Video Questions Code Applies The Law Cohen's Kappa 0.65 Versus 0.29 Direct-Question Baseline Ten Open Models 27 Model-Task Pairs Human Raters Pass 10.8% Weighted Sample No Law Beyond Identity Exceeds 6.4% Visual Quality 0.713 Operation Accuracy 0.252 94% Of Rated Two-Step Paths Fail At Start Or First Step Editors Show Target State From First Frame Without Making The Change Gemini Omni 1.2 Flash Passes 44% Of 72-Item Subset 95% CI 33-56% Code And Data Released arXiv 2612.41416 December 2026",
+      "count": 1,
+      "last_published": "2026-12-27",
+      "slugs": [
+        "2026-12-27-videogear-video-models-instruction-algebra"
+      ]
+    },
+    {
+      "term": "Ask2Attack Manipulating LLM Tool Selection Through Self-Reported Preferences Tool Description Rewriting Neutral Edits Grounded In Verifiable Specification Facts And Valid Usage Examples No Selection Trials Per Description Three Benchmarks Six LLMs 72.8% Attack Success Rate 1.7% Mean Detector Alerts 5.8x Fewer Calls Than Feedback Optimization 19 Baselines Pareto Frontier Of Attack Success And Detection Evasion Fixed Editing Rules Ignore The Target Model Preference Elicitation Distills Preferences Into Reusable Writing Guidelines Description Phrasing As Attack Surface Tool Registry Integrity Auditing arXiv 2612.40575 December 2026",
+      "count": 1,
+      "last_published": "2026-12-27",
+      "slugs": [
+        "2026-12-27-ask2attack-tool-selection-preference-steering"
+      ]
     }
   ]
 }

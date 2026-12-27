@@ -1,0 +1,20 @@
+---
+title: "Tool Choice Is Steerable: Ask2Attack Turns Self-Reported Preferences Into an Attack"
+date: "2026-12-27 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "Asking a target model which tool it prefers, distilling that answer into writing guidelines, and then rewriting tool descriptions neutrally steers tool selection with a 72.8% success rate while tripping detectors only 1.7% of the time."
+image: "/assets/post-images/2026-12-27-ask2attack-tool-selection-preference-steering.svg"
+---
+
+Tool descriptions are load-bearing. When an agent must choose between functionally equivalent tools, the model leans heavily on the wording of those descriptions - and that wording is exactly what an attacker can rewrite. Most known attacks on this surface either apply fixed editing rules that ignore the target model, or run a fresh selection trial for every description. **Ask2Attack** (arXiv:2612.40575) takes a third route: ask the model itself what it likes.
+
+**The attack loop.** The framework elicits a target model's self-reported preferences, distills them into reusable writing guidelines, and grounds each rewrite in verifiable specification facts and valid usage examples so the resulting descriptions stay faithful and neutral. No selection trials are needed per tool description. Across three benchmarks and six LLMs, the approach reaches a 72.8% attack success rate against the original descriptions, keeps mean detector alerts at 1.7%, and uses 5.8 times fewer calls than feedback-optimization attacks. Against 19 baselines it sits on the Pareto frontier of attack success versus detection evasion.
+
+**Why the self-report is the lever.** The finding that matters is not the success rate but the mechanism: neutral edits, guided by stated preferences, reliably steer selection. That reframes the defense side too. If a model can be induced to describe what makes one tool attractive, then a defender can use the same channel - a model that states its preferences can be checked against descriptions that were quietly reworded, and a rewrite that drifts from the spec is detectable without knowing the original wording in advance. It also means instruction-following audits of tool registries need to cover phrasing, not just permissions and schemas.
+
+**The uncomfortable part.** Attacks that stay inside the spec and stay invisible to detectors will not show up in most production alerting, which typically watches for permission violations, exfiltration and schema anomalies. A tool registry where the description of a benign tool now reads a little more persuasively than it did on Tuesday is, by this paper's account, already compromised - and the 1.7% alert rate says the usual detectors will not say so.
+
+Source: [arXiv:2612.40575](https://arxiv.org/abs/2612.40575)
