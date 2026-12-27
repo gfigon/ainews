@@ -8197,6 +8197,30 @@
       "slugs": [
         "2026-12-26-robot-agents-forget-stale-dialogue"
       ]
+    },
+    {
+      "term": "RUA-R1 Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents Qwen3.8-27B Online RL 13,890 Scenarios Seven Simulators Five Physics Engines Ten Robot Embodiments RUA-Harness Cross-Embodiment Exploration 3D Geometric Perception Action Chunking Shared Coordinate Frame RUA-Infra Asynchronous Rollouts 20x Episode-Duration Skew DAGPO Decoupled Asynchronous Group Policy Optimization Progressive Frontier Curriculum 80.0% Average Success +60.1 Points Over Base Qwen3.8-27B 89.0% LIBERO 88.3% Zero-Shot LIBERO-PRO RoboLab-120 RoboTwin 2.0 Zero-Shot Transfer Four Physical Single- And Dual-Arm Platforms Matching GPT-6 Astra Up To 3.1x End-To-End Speedup arXiv 2612.41437 December 2026",
+      "count": 1,
+      "last_published": "2026-12-27",
+      "slugs": [
+        "2026-12-27-rua-r1-simulator-diversity-robot-agents"
+      ]
+    },
+    {
+      "term": "Audit Starvation Budget-Constrained Oversight of LLM Agents Neglects Violation Types Likelihood-Ratio Ranking Monitor Scores Overall Recall Averaging Over Types Three Agentic Environments Two Worker Models 10,800 Labeled Decisions Semantic Entropy And LLM Judge Complementary Blind Spots Fitted Approximation Of Likelihood-Ratio Ranking Catches The Judge Blind Spot More Often Than Random At Every Budget Aggregate Metrics Do Not Reveal Starvation Judge Ablation Missing Information About Principal Requirement Repairing One Blind Spot Moves Starvation To The Type The Remaining Monitor Misses Multi-Objective Overall Recall Versus Worst-Type Recall Robust Linear Program Over Monitor-Score Strata Recovers Starved Type In All Environments Advantage Significant Only Under Severe Starvation Selection Rules Do Not Improve On Fixed Policy Preregistered Plan Frozen Before Three New Seeds AAAI 2027 MultiRobust Workshop arXiv 2612.41276 December 2026",
+      "count": 1,
+      "last_published": "2026-12-27",
+      "slugs": [
+        "2026-12-27-audit-starvation-human-oversight-budget"
+      ]
+    },
+    {
+      "term": "StreamFork Ultra-Fast Parallel Streaming Video Reasoning Dual-System Framework Lightweight Monitor Scores Each Decision Without Decoding Frozen Responder Called Only When Needed Bounded Shared Encoding Cache AV-Fork Attention Private Branch Matches Separate Pass In Exact Arithmetic Cumulative-Sum Rule And Episode Tuning First Alert Visual 4B Monitor 41.4% To 99.4% Fewer Calls To OneStreamer-4B OmniMMI-PA First-Alert Accuracy 50.5% To 64.0% Three Proactive Benchmarks 3.53x Service Time Per Update ProactiveVideoQA 8.36x Faster Monitoring With 16 Concurrent Requests Proactive Video Assistants Waiting Cost Dominates Rare Replies arXiv 2612.41453 December 2026",
+      "count": 1,
+      "last_published": "2026-12-27",
+      "slugs": [
+        "2026-12-27-streamfork-parallel-streaming-video-reasoning"
+      ]
     }
   ]
 }
