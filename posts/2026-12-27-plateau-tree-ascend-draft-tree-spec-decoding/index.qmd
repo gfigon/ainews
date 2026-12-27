@@ -1,0 +1,22 @@
+---
+title: "PlateauTree: Draft-Tree Speculative Decoding That Stays Inside Ascend's Tile Plateaus"
+date: "2026-12-27 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "A training-free vllm-ascend runtime pins draft-tree budgets to measured hardware tile plateaus, verifies Gated DeltaNet trees entirely on-chip, and lifts end-to-end throughput by up to 15.7% without touching the scheduler."
+image: "/assets/post-images/2026-12-27-plateau-tree-ascend-draft-tree-spec-decoding.svg"
+---
+
+Draft-tree speculative decoding is standard advice for raising token acceptance on modern LLMs: branch the draft instead of extending a chain, and more of the accepted path survives. On Huawei Ascend NPUs it has been stubbornly hard to make that advice pay off, because draft trees collide with the accelerator's own shape. **PlateauTree** (arXiv:2612.40521) is a training-free, lossless runtime for `vllm-ascend` that argues the tree budget should be dictated by the hardware, not by the acceptance rate.
+
+**The hardware is the constraint.** Ascend's tiled Cube matrix-multiplies follow discrete M-tile plateaus with steep cliffs between them, and the paper measures them directly: calibrated plateaus sit at M* of 16, 56, 108 and 192, with wave cliffs at 20, 60 and 196. Expanding trees uniformly across batched requests walks straight into those edges. At batch 32, a stock M of 192 sits just before a +20% cliff at 196, and a uniform 11-token tree more than doubles MatMul latency (+117.4%). Fine-grained MoE makes it worse by loading roughly 2.3x more unique experts per layer, collapsing the plateau even at batch 1.
+
+**Three runtime tricks carry the fix.** Confidence-gated Comb trees (CONF_GATE=0.85) snap tree budgets onto the measured plateaus. Read-only Split-KV FAV3 attention plus a single-launch accepted-only KV commit means rejected branches write nothing to cache - the paper reports zero rejected KV writes verified up to 45K tokens, with commits costing 0.032-0.056 ms. And general ragged Gated DeltaNet trees are verified entirely inside the on-chip Unified Buffer, keeping full 128x128 FP32 states resident rather than snapshotting them to HBM, where per-node snapshots could reach 72 GB at batch 64.
+
+**The numbers are modest but honest.** GDN replay HBM traffic falls by up to 63.8x versus state snapshots, and PlateauTree runs 1.16x-1.31x faster than the concurrent RecoverSSM-Tree work. On top of strong linear speculative baselines it delivers up to +15.7% end-to-end throughput across c=1-16 on GDN-free Muse Glimmer 1.5 30B (+14.9% at c=16) and up to +6.0% on the 75%-GDN Qwen3.8-27B, with a zero-overhead `TREE_MODE=auto` gate outside the regime where trees win.
+
+The broader lesson is that speculative decoding gains can invert once real serving constraints apply. The paper also maps the exact ceilings - a sequential FP32 GDN recurrence scales with batch (1.8 ms at B=1 to 9.5 ms at B=16), which caps GDN-heavy models at low concurrency until accelerator-side Cube GDN acceleration lands. Code and kernels are submitted upstream to `vllm-project/vllm-ascend`.
+
+Source: [arXiv:2612.40521](https://arxiv.org/abs/2612.40521)

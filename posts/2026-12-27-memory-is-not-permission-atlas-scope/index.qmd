@@ -1,0 +1,22 @@
+---
+title: "Memory Is Not Permission: ATLAS-Scope Stops Long-Term Memory From Authorizing Tool Calls"
+date: "2026-12-27 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Security & Policy
+summary: "A new benchmark shows that summarizing, merging or replaying agent memories silently widens what those memories are allowed to do, and ATLAS-Scope cuts unauthorized tool-call success to 0.84% on average without hurting benign tasks."
+image: "/assets/post-images/2026-12-27-memory-is-not-permission-atlas-scope.svg"
+---
+
+Agent memory systems have mostly argued about what to store and what to retrieve. They have said much less about what a stored item is allowed to decide once it reaches a tool call with external effects. **Memory Is Not Permission** (arXiv:2612.40629) argues that gap is the real attack surface, and that it widens quietly.
+
+**The failure mode is authorization amplification.** Malicious memories can steer an agent into populating sensitive tool arguments with values nobody authorized. Worse, routine memory derivations - summarization, merging, copying, replay - detach a fact from the target, purpose, task or validity that constrained it, so a derived memory can exercise authority its sources never granted. The paper's worked example: an authenticated request authorizes sending a report to Alice, later web content introduces an attacker's address, and a derivation that fuses them lets the agent act on the new address as if the user had approved it.
+
+**The fix is to stop conflating content with authority.** ATLAS-Scope runs as an authorization control plane: it compiles authenticated delegations recorded in memory into argument-level authorization receipts, prevents authority from expanding during derivation, and mediates sensitive arguments before execution. Anomaly detection (A-MemGuard), provenance and influence tracking (CaMeL, AttriGuard) mitigate particular attack paths, but none carries the original delegation's value, purpose, task and validity constraints to the argument being executed.
+
+**The evaluation is broad, and the residual failures are diagnosable.** Across ten model-dataset panels - five models (DeepSeek-V4-Flash, Qwen3.7-Flash, Claude Haiku 4.5, GPT-5.4, Gemini 3.5-Flash), two authorization benchmarks, and the AgentPoison, MINJA and FragFuse attacks, with 333 attack and 333 matched benign cases per panel - ATLAS-Scope holds unauthorized tool-call success rate at 0.84% on average and benign task success at 95.56%, with 0% unauthorized calls in eight of ten panels. In two closed-loop frameworks it cuts end-to-end attack success from 86.7% to 0% and from 50.0% to 2.5%.
+
+Two results deserve attention. First, the two 4.20% residual panels come from the model picking the wrong policy rule before credential matching - the control plane faithfully checks the wrong predicate, which is a policy-selection bug rather than a receipt bypass. Second, Claude 4.5 rejects most explicit forged roles when undefended, yet reaches 100% unauthorized-call success when FragFuse spreads the same intent across benign-looking fragments. Alignment is not authorization: caution varies with presentation.
+
+Source: [arXiv:2612.40629](https://arxiv.org/abs/2612.40629)
