@@ -1,0 +1,22 @@
+---
+title: "Audit Starvation: A Small Review Budget Silently Drops Whole Classes of Violations"
+date: "2026-12-27 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Agents & Automation
+summary: "Monitoring agents is cheap, reviewing them is not, and the usual recipe - spend the human-audit budget on the actions monitors find most suspicious - quietly starves entire categories of instruction violations without any aggregate metric showing it."
+image: "/assets/post-images/2026-12-27-audit-starvation-human-oversight-budget.svg"
+---
+
+Human oversight of an AI agent is a budget problem before it is a policy problem. You cannot watch every action, so you run cheap monitors over the stream and spend scarce reviewer time on whatever they flag as most suspicious. **Audit Starvation** (arXiv:2612.41276) by Aymen Fakhreddine shows that this standard recipe has a failure mode nobody is measuring: not just missed violations, but whole *categories* of violation that never get looked at.
+
+**Why ranking by suspicion is not enough.** Ranking candidates by the true likelihood ratio of monitor scores does maximise overall violation recall at a fixed budget - under the assumed deployment distribution. The catch is that overall recall averages over violation types. A pipeline can hold a perfectly respectable aggregate recall while one entire type is being ignored, and no summary statistic reveals it.
+
+**What the experiments show.** Across three agentic environments, two worker models and 10,800 labelled decisions, the two cheap monitors used - semantic entropy and an LLM judge - turn out to have complementary blind spots. Auditing by a fitted approximation of likelihood-ratio ranking does catch the type the judge misses more often than random auditing would, at every budget tested. An ablation shows why: one blind spot comes largely from missing information rather than from weak scoring. Tell the judge what the principal actually wanted and it ranks those violations about as well as the rest. But fixing that just moves the starvation onto the type the remaining monitor misses - and for a worker whose violations are dominated by a single type, score-ranked auditing misses that type wholesale even with the better-informed monitor in the loop.
+
+**What fixes it, partially.** Treating the problem as multi-objective - trading overall recall against worst-type recall - helps. A robust linear program over monitor-score strata recovers the starved type in all three environments when full calibration labels are available. Its advantage over the best mixture of ranking and random auditing is significant only where starvation is severe, and learned selection rules do not beat a fixed policy. The authors also pre-registered their analysis plan before collecting three additional seeds, and evaluated prospectively on them.
+
+For anyone running supervised agent oversight, the actionable part is that the audit budget should be allocated with the worst-covered violation type in mind, not just with aggregate recall in view - and the coverage of your monitors should be audited as carefully as their accuracy.
+
+Source: [arXiv:2612.41276](https://arxiv.org/abs/2612.41276)

@@ -1,0 +1,22 @@
+---
+title: "Streaming Video Assistants Are Slow Because They Answer Questions Nobody Asked"
+date: "2026-12-27 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "StreamFork splits streaming video reasoning into a cheap monitor that scores every update without decoding and a frozen responder that is called only when needed, cutting calls to the generator by 41-99% and cutting per-update service time 3.5x."
+image: "/assets/post-images/2026-12-27-streamfork-parallel-streaming-video-reasoning.svg"
+---
+
+A streaming video assistant has to make a decision at every frame update: stay silent, record, or answer. Replies are rare - most updates get no answer at all - so the cost of the system is dominated by waiting, not by responding. **StreamFork** (arXiv:2612.41453), by You Qin, Bobo Li, Roger Zimmermann and Hao Fei, attacks that waiting cost directly.
+
+**The problem with current designs.** Most proactive streaming systems call the answer generator for every waiting decision, so a large model is invoked even when the right answer is silence. On top of that, concurrent requests each re-encode the same frames, multiplying vision encoding work across the streams that are sharing a camera.
+
+**The dual-system design.** StreamFork splits the work. A lightweight monitor scores each update *without decoding* - it never needs to generate text, only to judge whether the frozen responder should be invoked. The responder itself stays frozen and is called only when the monitor says so. Each update is encoded once into a bounded cache shared by all concurrent requests, and AV-Fork Attention gives each request a private attention branch that matches a separate full pass in exact arithmetic - so sharing the encoding does not mean sharing the answer. A cumulative-sum rule plus episode tuning determines when the first alert fires.
+
+**The measured effect.** With a visual 4B monitor, StreamFork improves all four proactive benchmarks while making 41.4% to 99.4% fewer calls to OneStreamer-4B, and raises first-alert accuracy on OmniMMI-PA from 50.5% to 64.0%. Service time per update drops 3.53x on ProactiveVideoQA, and with 16 concurrent requests the shared encoding makes monitoring 8.36x faster.
+
+The transferable idea is the separation itself: in any always-on assistant whose answer rate is low, the decision to answer should not be made by the same component that answers. Scoring is cheap and parallel; generation is expensive and serial. That split is worth roughly an order of magnitude in serving cost - and, here, it also bought accuracy rather than trading against it.
+
+Source: [arXiv:2612.41453](https://arxiv.org/abs/2612.41453)

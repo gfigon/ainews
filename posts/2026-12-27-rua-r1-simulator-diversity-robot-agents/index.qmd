@@ -1,0 +1,22 @@
+---
+title: "Simulator Diversity Is the Lever: RUA-R1 Trains One Robot Agent Across Seven Simulators"
+date: "2026-12-27 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "RUA-R1 shows that what changes how physical generalisation scales is not more experience in one simulator but the number of simulators: training a 27B model with online RL across 13,890 scenarios in seven simulators and ten embodiments reaches 80% average success and transfers zero-shot to real arms."
+image: "/assets/post-images/2026-12-27-rua-r1-simulator-diversity-robot-agents.svg"
+---
+
+Robot-use agents are usually trained inside one simulator, which means they learn that simulator's physics rather than physics in general. **RUA-R1** (arXiv:2612.41437), by Zhexuan Xu, Yuchen Yan, Zuojun Li, Ke Cheng and a long team spanning Shanghai Jiao Tong University and Horizon Robotics, argues that the number of simulators - not the amount of experience in one - is what changes how well a policy generalises.
+
+**The setup.** RUA-R1 is a 27B model, built on Qwen3.8-27B, trained by online RL alone with no teacher demonstrations, across 13,890 scenarios spanning seven simulators, five physics engines and ten robot embodiments. Three pieces of machinery make that scale possible: RUA-Harness, which lets the agent explore across embodiments through 3D geometric perception, action chunking and a shared coordinate frame; RUA-Infra, which keeps asynchronous rollouts efficient despite a 20x skew in episode duration between tasks; and DAGPO (Decoupled Asynchronous Group Policy Optimization), which pairs that asynchronous optimisation with a progressive frontier curriculum that samples increasingly hard configurations.
+
+**The finding.** At a fixed update budget, training on more simulators improves sample efficiency and transfer. But the interesting part is what happens as interaction scales: uniform training inside fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling keeps paying off across unseen perturbations, simulators and embodiments. In other words, diversity is not a substitute for more experience - it is what makes more experience keep working.
+
+**The numbers.** Across LIBERO, LIBERO-PRO, RoboLab-120 and RoboTwin 2.0, RUA-R1 reaches 80.0% average success, a 60.1-point jump over the base Qwen3.8-27B, with 89.0% on LIBERO and 88.3% zero-shot on LIBERO-PRO, while keeping its general multimodal, math and coding abilities intact. It also transfers zero-shot to four physical single- and dual-arm platforms, matching GPT-6 Astra in paired trials with up to a 3.1x end-to-end speedup.
+
+The practical reading for anyone building a general robot policy: the cheap way to buy robustness is not a bigger rollout budget in the simulator you already have, but coverage across engines and embodiments - provided the training infrastructure can actually absorb the messier, longer, more heterogeneous trajectories that come with it.
+
+Source: [arXiv:2612.41437](https://arxiv.org/abs/2612.41437)
