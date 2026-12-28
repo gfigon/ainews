@@ -1,0 +1,24 @@
+---
+title: "Same Puzzle, Two Views: MurdokuBench Shows That an Agent's Own Perception Is the Unverified Part"
+date: "2026-12-28 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Tools & Frameworks
+summary: "Three models solve 98.1-98.7% of MurdokuBench puzzles from a text board and only 47.3-71.0% from a screenshot of the same board - and letting the model transcribe its own screenshot neither reliably helps nor reliably hurts, because half of those transcriptions quietly redefine the puzzle."
+image: "/assets/post-images/2026-12-28-murdokubench-text-vs-screenshot-reasoning.svg"
+---
+
+Murdoku is Manuel Garand's 2020 logic game: place suspects and a victim on a floor plan using clues, and the culprit is the one suspect who shares the victim's room. **MurdokuBench** (arXiv:2612.41301) pairs two views of the same puzzle - a text board listing rooms, objects and terrain, and a rendered screenshot at 100 pixels per square - across 1,000 puzzles plus 60 larger text-only ones. Agents may inspect and edit the board, keep notes, and run Python with OR-Tools, and a strict solve requires both a correct placement of every person and the correct culprit.
+
+**The gap is enormous.** Three models (Qwen3.8-27B, Qwen4 and Muse) solved 98.1-98.7% of the paired puzzles through the text interface and only 47.3-71.0% through the screenshot interface. On a fixed set of 160 medium and hard puzzles, handing the agent an accurate description alongside the first screenshot recovered most of what it had missed - 69 of 70 failures for Qwen3.8, 94 of 97 for Muse, 54 of 59 for Qwen4 - lifting solve rates by 33 to 59 percentage points while mean generated tokens *fell* 67-81%.
+
+The obvious follow-up is to have the model transcribe the image itself, so the agent gets its own text view for free. That is where the result turns interesting. Self-transcription moved outcomes in both directions: Qwen3.8 gained 24 solves and lost 18, Qwen4 gained 21 and lost 25, and both confidence intervals included zero.
+
+**Why did it wash out?** A retrospective solver audit gives the reason. Keeping people and clues fixed, an exact solver checked whether each reconstruction still admitted the original unique placement and culprit. Of 303 usable reconstructions, 151 failed that preservation test - the transcription had quietly defined a different puzzle, sometimes with several solutions or none. All 18 of Qwen3.8's losses and 23 of Qwen4's 25 came from those failed boards; on the 76 preserved boards each model gained. On the 30 puzzles where exactly one model preserved the solution, the preserving model solved 29 with transcription against 14 for the other. A solvability check alone would catch most losses but miss 23 changed-but-solvable boards, of which four moved the placement and three kept the placement while changing the culprit.
+
+Rendering matters too: on the same 200 Lite puzzles Qwen3.8 solved 123 with Fluent emoji screenshots and 76 with the illustrated Casebook version, Muse 85 against 47 - though Casebook also renames people, rooms and objects, so artwork cannot be isolated.
+
+**The transferable lesson.** A pipeline that turns a screenshot into an editable program state needs a checker attached, because the model's reconstruction is an unaudited input. And when a benchmark reports multimodal results, the paired gains and losses matter more than the headline score.
+
+Source: [arXiv:2612.41301](https://arxiv.org/abs/2612.41301)

@@ -1,0 +1,24 @@
+---
+title: "The Cost Model Is the Bottleneck: PanPipe Fixes Long-Context Training for Sparse and Hybrid Attention"
+date: "2026-12-28 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Sequence pipeline parallelism for million-token training was built around dense attention; PanPipe shows that once sparse, linear and hybrid attention enter the picture, balancing a single cost function is the wrong objective - so it minimizes the 1F1B slot bound instead and wins up to 1.45x in throughput."
+image: "/assets/post-images/2026-12-28-panpipe-sequence-pipeline-parallelism.svg"
+---
+
+Training a million-token model is no longer a data problem - it is a memory-scheduling problem. Sequence pipeline parallelism (SPP) answers it by cutting each sequence into chunks that are scheduled as pipeline micro-batches, which shrinks peak activation memory and drains pipeline bubbles. The catch is that SPP, as implemented to date, was built around dense attention: it models a chunk's cost with a single function and balances that cost across chunks.
+
+Modern architectures break that assumption in three directions. Mechanisms cost differently as a chunk grows (dense attends to all prior keys, sparse keeps only top-K, linear updates a fixed-size state). Passes cost differently within one mechanism: in DeepSeek Sparse Attention the forward lightning indexer scores every preceding key, so cost grows with chunk *position*, while the backward operator touches only the selected keys, so cost scales with chunk *length*. And stages differ, because hybrid stacks interleave mechanisms across layers. Balance the total per-chunk cost and you get late chunks that are forward-heavy and early chunks that are backward-heavy - a partition that looks balanced on paper while the one-forward-one-backward slot duration inflates.
+
+**PanPipe** (arXiv:2612.40826) changes the objective rather than the heuristic. It minimizes the 1F1B slot-duration bound directly, through budget-decoupled bi-level solving over a heterogeneity-aware cost model with throughput-calibrated, pass- and stage-dependent coefficients, and executes the resulting partitions with an attention-mechanism-agnostic chunk scheduler.
+
+The numbers come from 45 configurations - DeepSeek-V3 (dense), DeepSeek-V3.2 (sparse) and Kimi-K3 (hybrid linear) at 3B, 15B and 30B parameters, 64K to 1M tokens on A800 80GB parts. Against NVIDIA Megatron, throughput improves in 23 of the 24 runnable settings, peaking at 1.45x with up to 2.15x lower peak memory, and 18 configurations that Megatron cannot run at all become trainable. Against a uniform-split variant, PanPipe leads in all 24 runnable 256K-1M settings, up to 1.30x. At 1M tokens, 30B throughput retention over 64K rises from 38.9% to 45.1% on DeepSeek-V3.2 and from 36.4% to 53.1% on Kimi-K3. In the ablation, adding stage-specific cost modeling alone lifts average throughput 11.1% and cuts average peak memory 19.5% versus the single-function baseline.
+
+**The caveat worth remembering.** At 64K, PanPipe actually trails uniform splitting by 3.9-10.9% in six of nine configurations - short contexts have little causal imbalance, and shrinking trailing chunks starves tensor-parallel ranks of tokens. The gains start at 128K and dominate from 256K. Anyone budgeting a short-context training run should not read this as a free win.
+
+For anyone training GLM-5.2-class or 1M-token models without a dedicated long-context cluster, the practical takeaway is narrow and useful: the schedule is not the limit, the chunk-cost function is.
+
+Source: [arXiv:2612.40826](https://arxiv.org/abs/2612.40826)
