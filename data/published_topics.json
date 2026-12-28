@@ -8253,6 +8253,22 @@
       "slugs": [
         "2026-12-27-memory-is-not-permission-atlas-scope"
       ]
+    },
+    {
+      "term": "PanPipe Generalized Sequence Pipeline Parallelism Across Attention Mechanisms For Long-Context LLM Training 1F1B Slot-Duration Bound Budget-Decoupled Bi-Level Solving Heterogeneity-Aware Cost Model Pass- And Stage-Dependent Coefficients Attention-Mechanism-Agnostic Chunk Scheduler AMCS Inter-Attention Inter-Pass Inter-Stage Heterogeneity DeepSeek-V3 Dense DeepSeek-V3.2 DSA Sparse Kimi-K3 Hybrid Linear 3B 15B 30B 64K 128K 256K 512K 1M Tokens A800 80GB PP=4 TP=2 4 8 45 Configurations Up To 1.45x Speedup Up To 2.15x Peak Memory Reduction 23 Of 24 Runnable Settings Faster Than Megatron 18 Configurations Megatron OOM 1.30x Over Uniform Splitting All 24 Runnable 256K-1M Settings 1M Throughput Retention 38.9% To 45.1% DeepSeek-V3.2-30B Kimi-K3 40.6% 53.1% Vs 30.9% 36.4% Dense 13.9% 16.3% Vs 10.4% 12.5% Ablation Stage-Specific Modeling +11.1% Average Throughput -19.5% Average Peak Memory Short-Context Regression 3.9%-10.9% At 64K arXiv 2612.40826 December 2026",
+      "count": 1,
+      "last_published": "2026-12-28",
+      "slugs": [
+        "2026-12-28-panpipe-sequence-pipeline-parallelism"
+      ]
+    },
+    {
+      "term": "MurdokuBench Interactive Multimodal Reasoning With Verifiable Solutions Paired Text And Screenshot Views Of The Same Logic Puzzle 1000 Puzzles Plus 60 Larger Text Puzzles Agents Inspect And Edit Board Run Python With OR-Tools Strict Solve Requires Correct Placement And Culprit Qwen3.8-27B Qwen4 Muse 98.1-98.7% Text Interface 47.3-71.0% Screenshot Interface 160 Medium And Hard Puzzles Accurate Description Alongside Screenshot Recovered 69 Of 70 94 Of 97 54 Of 59 Failures +33 To +59 Percentage Points Mean Generated Tokens Fell 67-81% Self-Transcription Qwen3.8 +24 Solves -18 Qwen4 +21 -25 Both Intervals Include Zero 303 Usable Reconstructions 151 Failed Unique-Solution Preservation Test All 18 Qwen3.8 Losses 23 Of 25 Qwen4 Losses 76 Preserved Boards 30 Puzzles Exactly One Model Preserved 29 Solves Vs 14 Solvability Check Misses 23 Changed But Solvable Boards 4 Changed Placement 3 Changed Culprit Fluent Screenshot 123 Vs 76 Casebook Lite Puzzles Muse 85 Vs 47 arXiv 2612.41301 December 2026",
+      "count": 1,
+      "last_published": "2026-12-28",
+      "slugs": [
+        "2026-12-28-murdokubench-text-vs-screenshot-reasoning"
+      ]
     }
   ]
 }
