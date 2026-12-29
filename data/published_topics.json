@@ -8301,6 +8301,22 @@
       "slugs": [
         "2026-12-29-retrieval-layers-latent-kv-bank"
       ]
+    },
+    {
+      "term": "What A Compressed Model Reveals About Its Owner's Private Data Neuron Absorption Pruning Removes Neurons And Refits Surviving Weights By Least Squares On The Company's Own Documents Closed-Form Fine-Tune On Private Data Published With The Release Attacker Holds Public Original Model Release And Large Public Dataset From The Domain Runs Every Public Record Through Both Models Least-Squares Fit Reproduces Data Like Its Own Best 96 Private Documents In A Pool Where One In Eight Is Private 99% Of The 96 Best-Reproduced Records Belong To The Company On OPT-350M 77% On GPT-2 Large Calibration Sets Hide Single Documents But Leak The Class Mix About Half The Error Of A Uniform Guess On MNIST Classifiers Less Than A Fifth On GPT-2 Ridge Penalty Hides Single Documents And Even Improves The Language Models Yet The Mix Becomes Easier To Estimate Attacker Cuts Error By Over Half On MNIST And About 40% On GPT-2 arXiv 2612.45198 December 2026",
+      "count": 1,
+      "last_published": "2026-12-29",
+      "slugs": [
+        "2026-12-29-compressed-model-leaks-owner-private-data"
+      ]
+    },
+    {
+      "term": "Correct But All The Same Reward-Tuned Image Models Lose Variety They Don't Have To Lose Text-To-Image Users Ask For Grids Of Options That Are Both Correct And Different Eight Boats From A Tuned Model Are All Correct Only Two Distinct Accuracy And Pass@k Miss This Loss Flat Correctness Rewards Under Marginal Image KL The Optimum Preserves Base Variety Among Correct Images Online GRPO Decays Effective KL Weight Toward Zero Near Accuracy 1 No-KL Takes A Normative Beta-To-Zero Reference Preference Rewards Grade Correct Images And Reference Base Variety Equal-Accuracy Shortfall Is The Variety Debt Across 12 Public Models 5 Of 12 Lose Distinct Correct Images At k=8 4 Of 12 After Holm 6 Of 12 At k Up To 16 Versus 0 Of 12 pass@8 After Holm Debt Reaches 39% MOSAIC Training-Free Calibration Protocol Over An Architecture-Adapted Menu 15-23 Options Or Compact 7-8 At 1x Compute Gains 9-76% Over Tuned Repays 93% Of The No-KL Debt Beating 8x Best-Of-N At Least 75% Preference Retention Single Rewrites Fail The Floor MOSAIC Mixes Beat Every Feasible Single Setting +1.25 FLUX PickScore +0.26-0.29 SDXL DPO github.com/IemProg/MOSAIC arXiv 2612.44956 December 2026",
+      "count": 1,
+      "last_published": "2026-12-29",
+      "slugs": [
+        "2026-12-29-reward-tuned-image-models-lose-variety"
+      ]
     }
   ]
 }
