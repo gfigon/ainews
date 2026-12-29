@@ -1,0 +1,24 @@
+---
+title: "Correct, but All the Same: Reward Tuning Collapses Image Variety That Accuracy Cannot See"
+date: "2026-12-29 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "Across 12 public text-to-image models, reward tuning makes correct outputs converge - five models lost distinct correct images at k=8 while none lost pass@8, and a training-free calibration protocol called MOSAIC repays most of that variety debt at standard compute."
+image: "/assets/post-images/2026-12-29-reward-tuned-image-models-lose-variety.svg"
+---
+
+Text-to-image users ask for grids of options that are both correct and different. Reward tuning raises accuracy - and quietly erases the difference. Eight boats drawn by a tuned model can all be correct while only two of them are distinct. Neither accuracy nor pass@k sees this loss, because both metrics reward hitting the target, not hitting it in different ways.
+
+**The loss is not a law, it is a debt.** For flat correctness rewards under marginal image KL, the optimum actually preserves base variety among correct images: online GRPO decays the effective KL weight toward zero near accuracy 1, the no-KL case takes a normative limit with beta going to zero, and preference rewards grade correct images while referencing base variety. The gap between a tuned model's variety and the variety it should have kept at equal accuracy is its **variety debt**.
+
+**Measuring it across public models.** Out of 12 public models, 5 lose distinct correct images at k=8 (4 after Holm correction, 6 at k up to 16), while 0 of 12 lose pass@8 after the same correction. Debt reaches 39%. Models stay more accurate while becoming interchangeable - the failure mode that a pass@k score literally cannot express.
+
+**Repaying it without training.** MOSAIC is a training-free calibration protocol over an architecture-adapted menu of settings (15 to 23 options, or a compact 7 to 8) at one times compute. On accuracy-only targets across six models it gains 9% to 76% over the tuned baseline, repays 93% of the no-KL debt and beats 8x best-of-N, while matching the best reference setting. Under a floor of at least 75% preference retention, single rewrites fall below that floor, whereas MOSAIC mixes beat every feasible single setting (+1.25 on FLUX PickScore, +0.26 to +0.29 on SDXL DPO).
+
+The practical reading for teams shipping image models: if the product shows users a grid of alternatives, evaluate diversity among correct outputs directly. Accuracy and pass@k can both stay green while the grid becomes the same picture eight times.
+
+Code: [github.com/IemProg/MOSAIC](https://github.com/IemProg/MOSAIC)
+
+Source: [arXiv:2612.44956](https://arxiv.org/abs/2612.44956)

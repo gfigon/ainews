@@ -1,0 +1,24 @@
+---
+title: "The Refit Leaks: Shrinking a Public Model Can Publish the Data It Was Adapted On"
+date: "2026-12-29 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Infrastructure
+summary: "Neuron absorption prunes a model and refits it by least squares on the company's own documents - a closed-form fine-tune whose output ships with the release, letting anyone holding the public original model recover which documents were private."
+image: "/assets/post-images/2026-12-29-compressed-model-leaks-owner-private-data.svg"
+---
+
+Companies that adapt an open model to their business routinely publish the adapted version, often smaller. A common shrinking method is **neuron absorption**: remove neurons, then refit the surviving weights by least squares so the small model still mimics the original on a calibration set. When that calibration set is the company's own documents, the refit stops being a compression trick and becomes a closed-form fine-tune on private data - and its output is published with the model.
+
+**The attack needs only public artifacts.** The adversary holds the public original model, the released compressed model, and a large public dataset from the same domain. Every public record is passed through both models, and because a least-squares fit reproduces data resembling its own calibration set best, the company's private documents separate cleanly from the rest.
+
+**Single-document identification.** With 96 private documents inside a pool where one in eight records is private, 99% of the 96 best-reproduced records belonged to the company on OPT-350M, and 77% on GPT-2. No training, no inversion tricks - just a scoring loop over a public corpus.
+
+**Large calibration sets shift the leak from documents to topic mix.** With calibration sets as large as standard pruning recipes use, no single document stands out anymore. But the attacker still estimates the private topic or class distribution from labelled public records, at roughly half the error of a uniform guess on MNIST classifiers and less than a fifth on GPT-2. The private footprint becomes a statistical fingerprint rather than a set of names.
+
+**Regularization hides the wrong thing.** A ridge penalty conceals individual documents and, with small calibration sets, even improves the language models. Yet it makes the class mix easier to estimate: an attacker who does not know the penalty strength still cuts its error by over half on MNIST and by about 40% on GPT-2. The defense that protects documents hands over the aggregate.
+
+The lesson for model publishers: the compression recipe is part of the attack surface. If you refit on private documents and ship the weights, you have published a trained artifact - and a least-squares fit against a public original is enough to read it.
+
+Source: [arXiv:2612.45198](https://arxiv.org/abs/2612.45198)

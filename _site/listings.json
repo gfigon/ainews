@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-29-compressed-model-leaks-owner-private-data/index.html",
+      "/posts/2026-12-29-reward-tuned-image-models-lose-variety/index.html",
       "/posts/2026-12-29-retrieval-layers-latent-kv-bank/index.html",
       "/posts/2026-12-29-go-mllm-bench-perception-decisions-updates/index.html",
       "/posts/2026-12-28-cadflow-professional-cad-agent-benchmark/index.html",
