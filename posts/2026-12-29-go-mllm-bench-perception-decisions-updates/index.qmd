@@ -1,0 +1,26 @@
+---
+title: "Reading Is Not Updating: Go-MLLM-Bench Splits Multimodal Agents Into Three Skills"
+date: "2026-12-29 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "A Qwen3-VL-4B adapter reconstructed 208 of 300 Go boards exactly yet matched a token-matched control on move choice, and a model that read 65 of 66 tracking images exactly produced zero exact state updates - because reading, deciding and updating are three different skills that one success rate hides."
+image: "/assets/post-images/2026-12-29-go-mllm-bench-perception-decisions-updates.svg"
+---
+
+Multimodal agents are usually scored with one number, and that number hides the failure that matters most: an agent that reads a scene perfectly and then corrupts it after acting. **Go-MLLM-Bench** (arXiv:2612.44651, Fudan, ETH Zurich, Tongji) separates the three skills on 19x19 Go, where the board is exactly checkable and KataGo provides teacher moves.
+
+The benchmark pairs 300 positions from 300 distinct human games as image, exact matrix and SGF history, then scores four static tasks - board reading (exact match over all 361 intersections), last-move marker localization, human-move prediction and engine agreement (Hit@5 against KataGo candidates) - plus dynamic probes on separate games: 60 tracking transitions and 840 update windows.
+
+**Finding a mark is not reading the board.** Gemini 3.8 Flash localized 300 of 300 last-move markers and Terra 261 of 300, but only 4 of Gemini's 133 schema-valid responses and 17 of Terra's 115 reconstructed a whole board exactly. Four local baselines (Qwen3-VL-4B/8B, InternVL3.5-4B/8B) reconstructed none. Gemini's cell accuracy was 38.5%, Terra's 36.5%.
+
+**Reading improves; deciding does not follow.** A Qwen3-VL-4B adapter trained on 20k mixed board-plus-engine targets reached 208/300 exact boards, against 141/300 for board-only training and none for the base model - 97.4% cell accuracy but only 69.3% of whole boards. Yet against a token-matched control it landed 41/300 teacher hits to 41/300, a paired difference of exactly zero [-4.67, +4.67] points across three seeds. Learned reading also stayed tied to the training renderer: the mixed model rejected all 120 absent markers but localized only 1/120 dots, and switching renderers collapsed exact boards from 85/120 to 0/120.
+
+**Perfect state access does not rescue decisions.** Handing Gemini the true matrix moved Hit@5 from 31.0% to 29.3% [-6.7, +3.3], and Terra from 11.0% to 5.3% [-10.0, -1.7]; local baselines stayed at or below 1.3%, under the 1.95% random-legal anchor.
+
+**The update is where it collapses.** A fine-tuned model read 65 of 66 tracking images exactly and produced zero exact updates in 60 attempts - even when given the true previous board and a decoder enforcing valid output. Handing the update to a rule engine, starting from the model's own reading, recovered every state. Copying the previous board gave 98.92% cell accuracy, so the model found a salient mark and missed stones elsewhere. Legal-move decoding stretched play, but all 40 episodes hit the 1,200-second limit.
+
+The lesson transfers beyond Go: score reading, deciding and updating separately, and treat a model's own state reconstruction as an unaudited input to the next step.
+
+Source: [arXiv:2612.44651](https://arxiv.org/abs/2612.44651)

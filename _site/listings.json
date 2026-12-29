@@ -2,6 +2,10 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-29-retrieval-layers-latent-kv-bank/index.html",
+      "/posts/2026-12-29-go-mllm-bench-perception-decisions-updates/index.html",
+      "/posts/2026-12-28-cadflow-professional-cad-agent-benchmark/index.html",
+      "/posts/2026-12-28-tokenbox-vision-token-vlm-serving/index.html",
       "/posts/2026-12-28-panpipe-sequence-pipeline-parallelism/index.html",
       "/posts/2026-12-28-murdokubench-text-vs-screenshot-reasoning/index.html",
       "/posts/2026-12-27-plateau-tree-ascend-draft-tree-spec-decoding/index.html",

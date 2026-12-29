@@ -8269,6 +8269,38 @@
       "slugs": [
         "2026-12-28-murdokubench-text-vs-screenshot-reasoning"
       ]
+    },
+    {
+      "term": "CADFlow Professional CAD Agent Benchmark 130 Complete Assignments Five Domains 12 Frontier Models Best Score 71.93 Out Of 100 Long Workflow Coherence Failures Not Geometry Per-Part Benchmarks Measure Only Slices arXiv 2612.41342 December 2026",
+      "count": 1,
+      "last_published": "2026-12-28",
+      "slugs": [
+        "2026-12-28-cadflow-professional-cad-agent-benchmark"
+      ]
+    },
+    {
+      "term": "TokenBox Vision Token Cache VLM Serving Video Agents Vision Encoder Output Instead Of KV Cache Mean Time To First Token Up To 45.6 Percent Lower 7x Less Storage Same Cache Hit Rate 135.9 GB KV Cache Hour Of Video InternVL3.5-8B 19.6 GB Compressed arXiv 2612.41288 December 2026",
+      "count": 1,
+      "last_published": "2026-12-28",
+      "slugs": [
+        "2026-12-28-tokenbox-vision-token-vlm-serving"
+      ]
+    },
+    {
+      "term": "Go-MLLM-Bench Perception Decisions And State Updates In 19x19 Go 300 Positions 300 Human Games Exact Matrix SGF History Board Reading Last-Move Marker Human-Move Agreement KataGo Hit@5 60 Tracking Transitions 840 Update Windows Gemini 3.8 Flash 300 Of 300 Markers 4 Of 133 Exact Boards Terra 261 Of 300 Markers 17 Of 115 Exact Boards Qwen3-VL-4B Adapter 208 Of 300 Exact Boards Versus 141 Of 300 Board-Only 41 Of 300 Teacher Hits Equal To Token-Matched Control Paired Difference 0.0 [-4.67 4.67] Points 97.4 Percent Cell Accuracy 69.3 Percent Whole Boards Visual Transfer Narrow 1 Of 120 Dots 85 Of 120 To 0 Of 120 Exact Boards Gemini Matrix-Minus-Image -1.7 Points Terra -5.7 Points Random-Legal Anchor 1.95 Percent 65 Of 66 Images Read Exactly 0 Of 60 Exact Updates Rule Engine Recovers All 60 States Copy Previous Board 98.92 Percent Cell Accuracy Legal-Move Decoding All 40 Episodes 1200-Second Limit arXiv 2612.44651 December 2026",
+      "count": 1,
+      "last_published": "2026-12-29",
+      "slugs": [
+        "2026-12-29-go-mllm-bench-perception-decisions-updates"
+      ]
+    },
+    {
+      "term": "Retrieval Layers Fast End-To-End Retrieval With Sparse Attention Learnable Sparse Cross-Attention Latent-Space Lookup KV Bank Jointly Trained Encoder Qwen3-4B ReLay-LM SFT RL Document-Access Loss HotpotQA MuSiQue 2WikiMultihopQA Average 70.49 Percent Versus RAG@20 63.41 Percent 3.29x Lower Time To First Token 8.8 Percent Lower Decode Throughput After SFT Before RL 44.70 Percent Versus 54.04 Percent Frozen Encoder 13.11 Percent Lower Smoothed Correctness Reward 6.59 Percent Attention Mass On Positive Documents BEAM-IE 1M Tokens 256K To 1M Drops Qwen3.5-4B 39.05 Points Versus 5.71 Points Beats MSA-4B By 11.43 Points 34 Percent Lower End-To-End Latency RULER 8K To 32M Tokens 95.83 Percent Exact Top-k 92.71 Percent CAGRA Two H100s Full-Context OOM Beyond 1M And 4M Tokens ReLay Harness Lower Per-Turn NLL Than Summary Compaction Less Than Half The Memory Update Time arXiv 2612.44477 December 2026",
+      "count": 1,
+      "last_published": "2026-12-29",
+      "slugs": [
+        "2026-12-29-retrieval-layers-latent-kv-bank"
+      ]
     }
   ]
 }

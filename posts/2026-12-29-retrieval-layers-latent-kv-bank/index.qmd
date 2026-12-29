@@ -1,0 +1,24 @@
+---
+title: "Retrieval Layers: Teaching a Model to Look Things Up Without Prefilling Them"
+date: "2026-12-29 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "A sparse cross-attention layer trained end-to-end with Qwen3-4B looks up external text in latent space instead of preloading it, beating RAG@20 on multi-hop QA 70.49% to 63.41% at 3.29x lower time-to-first-token and finding needles in 32M tokens on two H100s."
+image: "/assets/post-images/2026-12-29-retrieval-layers-latent-kv-bank.svg"
+---
+
+RAG pays for retrieval twice: the embedder is trained separately from the model that consumes its output, and every retrieved passage is prefilled into the context, so quadratic attention cost and KV cache grow with the evidence. **Retrieval Layers** (arXiv:2612.44477, Columbia, NYU, IBM) attack both problems by replacing the scaffold with a layer inside the network.
+
+The mechanism is a sparse cross-attention layer that reads from a key-value bank produced by an encoder trained jointly with the LLM, looking up external text in latent space rather than copying it into the context window. Inserted into an off-the-shelf Qwen3-4B and tuned with custom SFT and RL data - plus a document-access loss during SFT - the result is ReLay-LM.
+
+**On multi-hop QA it dominates rather than trades off.** Averaged over HotpotQA, MuSiQue and 2WikiMultihopQA, ReLay-LM reached 70.49% against 63.41% for RAG@20 under a comparable SFT/RL setup, with 3.29x lower time-to-first-token, at the cost of 8.8% lower decoding throughput from per-token retrieval. The accuracy gap comes from RL: after SFT but before RL, ReLay-LM trailed RAG@20 (44.70% vs 54.04%); RL can only teach a RAG model to use documents better, while ReLay-LM optimizes retrieval and generation against one answer-correctness reward. Freezing the encoder cost 13.11% smoothed correctness reward and 6.59% attention mass on positive documents.
+
+**Memory is where the architecture pays off.** Because ReLay-LM stores one key and value per evidence token for a single layer, it serves 32M tokens on two H100s, while full-context Qwen3-4B runs out of memory past 1M tokens and Qwen3.5-4B past 4M. On BEAM-IE at 1M tokens it beat the strongest baseline (MSA-4B with its retrieval harness) by 11.43 points at 34% lower end-to-end latency, and growing a conversation from 256K to 1M tokens cost Qwen3.5-4B 39.05 points against ReLay-LM's 5.71. On RULER, needle-in-a-haystack accuracy stayed nearly flat from 8K to 32M tokens (95.83% with exact top-k, 92.71% with CAGRA).
+
+**For agents, the harness matters too.** The ReLay Harness stores past turns in the KV bank instead of compacting them into a summary, and on BEAM 1M conversations it achieved lower teacher-forced NLL per assistant turn than summary compaction using Claude Code's compaction prompt, while spending less than half as much time updating memory.
+
+The tradeoff is clear: retrieval now costs decode throughput and an index to maintain, but it stops evidence from paying the full prefill bill.
+
+Source: [arXiv:2612.44477](https://arxiv.org/abs/2612.44477)

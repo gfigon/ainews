@@ -1,0 +1,26 @@
+---
+title: "71 Out of 100 Is the Ceiling: CADFlow Measures Agents on Real Professional Design Work"
+date: "2026-12-28 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "Most CAD benchmarks test modeling a single part; CADFlow gives 12 frontier models 130 complete professional assignments across five domains - the best scores 71.93 out of 100, and the failure is not geometry but coherence across a long workflow."
+image: "/assets/post-images/2026-12-28-cadflow-professional-cad-agent-benchmark.svg"
+---
+
+Most agent benchmarks measure a slice of professional work. A coding agent gets a GitHub issue, a browser agent gets a form, and everyone scores a percentage. Real work is not sliced that way - it is a project with interdependent steps, and it fails at the joints.
+
+**CADFlow** (arXiv:2612.41332, MMLab at CUHK with Alibaba Token Foundry, Zhejiang, Sydney and Fudan) takes computer-aided design as the testbed for exactly that reason: professional design demands visual-spatial reasoning, long-horizon tool use and coding, but comes with explicit dimensional and assembly constraints that make evaluation reliable. The benchmark holds 130 assignments across five domains - mechanical design, architecture and interiors, civil engineering, plant and facility layout, and circuits and PCB design. Each assignment pairs an engineering brief with heterogeneous inputs: drawings, specifications, existing native CAD projects. Agents must coordinate interdependent operations in a native CAD environment and deliver a coherent design, scored separately on functional correctness, engineering quality and visual quality, using programmatic checks plus an independent judge agent.
+
+**The gap between what models can show and what they can deliver is the whole story.** GPT-6 Astra leads with 71.93 out of 100; Seed2.1 Pro reaches 11.67, and outside the strongest GPT and Claude models most sit below 50. The top three are nearly tied on engineering quality (75.05 to 77.52) and visual quality (72.54 to 74.63) while their functional scores spread far wider - plausible-looking geometry is cheap, satisfying a fine-grained spec is not.
+
+The capability breakdown is sharper: geometry and layout pass rate 80.7% of functional units, assembly and connections 59.7%, project files and exports 55.3%, manufacturing and maintenance 50.3%. Scores are uniformly hard across domains, 40.6 to 45.7, with circuits and PCB highest at 45.7.
+
+**The interface is not neutral.** Resuming from a clean intermediate CAD project lifts Qwen3.8-Max from 26.32 to 34.80 and GPT-6.1 Sol from 68.41 to 69.94, so much of the loss is compounding error across stages rather than any single modeling step. Restricting to CadQuery-only drops those two to 51.80 and 17.76, and GUI-only to 42.98 and 12.13 - code execution keeps parametric definitions and feature trees that GUI manipulation loses. And spend does not predict success: Claude Opus 5.5 burns 44.37M tokens per assignment, 4.9x GPT-6 Astra's 9.12M, and scores 5.82 points lower, while DeepSeek-V4.1-Flash logs the most turns and tool calls (296.9 and 318.2) for an overall 37.60.
+
+The evaluation itself was checked against ten CAD experts on 100 model-assignment pairs: holistic quality correlates 0.92 human-to-human and 0.74 evaluator-to-expert, with functional check items at 0.84 and 0.79.
+
+The failure cases are the memorable ones - a fastener colliding with an index pin, a bookshelf placed across a doorway, PCB silkscreen overlapping pad outlines. Perfectly plausible shapes, in ways that a professional would reject.
+
+Source: [arXiv:2612.41332](https://arxiv.org/abs/2612.41332)

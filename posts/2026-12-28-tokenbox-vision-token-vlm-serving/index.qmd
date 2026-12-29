@@ -1,0 +1,24 @@
+---
+title: "Vision Tokens Are the Cheap Cache: TokenBox Rebuilds VLM Serving Around Frames, Not Prefixes"
+date: "2026-12-28 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "Video agents re-read the same frames over and over, and a KV cache is far too bulky to keep for many users - TokenBox stores the vision encoder output instead, cuts mean time to first token by up to 45.6%, and needs 7x less storage to hit the same cache hit rate."
+image: "/assets/post-images/2026-12-28-tokenbox-vision-token-vlm-serving.svg"
+---
+
+Video-serving deployments have an awkward traffic pattern. One agent checks footage for safety incidents, another summarizes the shift, an operator asks follow-ups - and all of them keep circling back to the same frames. Every repeated read pays the full bill: decode, preprocess, run the vision encoder, prefill. That "materialization" step accounts for up to 80% of time to first token. The obvious fix, a KV cache, does not survive contact with many users: one hour of video produces 135.9 GB of KV cache for InternVL3.5-8B, or 19.6 GB compressed, so it gets evicted before anyone rereads it. And a KV cache is exact only for one prefix on one model.
+
+**TokenBox** (arXiv:2612.40534, KAIST with Meta and Inha University) takes a different reuse point: the vision tokens themselves. With product quantization, one hour of video costs 0.47 GB - 42x less than the compressed KV cache. They depend only on the frame and the vision encoder, so they survive any prompt and, with a small per-token map, can serve a model that uses a different encoder.
+
+The engineering is in the mixing. TokenBox keeps vision tokens and KV caches in one pool and partitions the capacity between them, measuring how each cache's hit rate grows with its share and picking the split that saves the most TTFT. For each request it decides per frame whether to fetch the KV cache, recompute it on the GPU from stored tokens, or split the difference, using a scheduler that models request TTFT against link bandwidth and competing GPU work.
+
+**The numbers** come from vLLM 0.22 on an H100 PCIe with a 10 Gbps store link, across four Video-MME workloads (single-question, VideoTreeSearch, ReAgent-V, DVD). Mean TTFT drops up to 45.6%, and goodput reaches 1.1-1.9x the best baseline (LMCache with an embedding cache) and 1.5-2.8x Cake, which runs on the same engine. Reaching the same frame hit rate takes up to 7x less capacity, and the system breaks even against plain vLLM at 1.8 questions per video per month - at 30 questions it costs 77% of vLLM against 84-85% for the LMCache variants.
+
+**Where it holds and where it does not.** Accuracy on Video-MME stays within 0.7 points of unmodified vLLM for InternVL3.5-8B; LLaVA-OV-7B trades 1.3-2.9 points for the pruning it enables. The advantage grows as the link slows: going from 25 Gbps to 1 Gbps, TokenBox's TTFT on ReAgent-V rises by less than 0.1 seconds while LMCache's more than doubles, because TokenBox simply recomputes more from tokens. Under scattered access, TokenBox still serves 86-91% of frames from its store while LMCache with embeddings falls to 15%. The one place it loses ground is price per token: dropping the keep ratio from 100% to 25% cuts TTFT 2.6x, but only on InternVL and Qwen3-VL, whose encoders tolerate pruning.
+
+For anyone running video agents at scale, the takeaway is structural rather than a benchmark number: the prefix cache was the wrong unit of reuse for frame-heavy traffic, and the encoder output is small enough to keep for everyone.
+
+Source: [arXiv:2612.40534](https://arxiv.org/abs/2612.40534)
