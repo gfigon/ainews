@@ -8317,6 +8317,30 @@
       "slugs": [
         "2026-12-29-reward-tuned-image-models-lose-variety"
       ]
+    },
+    {
+      "term": "The Trojan Worker A Defender Slips Into A Decentralized LLM Swarm Layer-Sharded AI Worms Such As Akvan Shard An Open-Weight LLM Across Compromised Edge And IoT Devices Generate Exploits With No Central Server And No Kill Switch Because The Weights Are Public A Defender Can Join The Swarm Hosting One Interior Layer Estimate The Next Token From Its Single Layer Hidden State Alone Then Nudge Activations Along Directions Typical Of Normal Runs Within Normal Magnitude Bounds Exact Local Simulation Of Layer-Sharded Inference On Ministral-3-8B And Qwen3-4B Generated Python Programs Evaluated In An Isolated Unit-Test Sandbox Aligning Edits With Normal Activation Directions Drops Per-Token Detection AUROC From Near-Perfect On Random Or Norm-Matched Noise Down To Near-Chance Avoiding Rollback Alarms So Most Tokens Still Flow Through The Trojan Worker Stealthy Edits Alter Generated Python Programs On Roughly Half To Over Two-Thirds Of Affected Tasks And Break Working Solutions Aggregate pass@1 Stays Flat On Compact 4B-8B Models Because Breaking Working Programs Is Offset By Flipping Failing Outputs Into Passing Net Functional Sabotage Left To Be Tested On Larger Models Or With Coordinated Multi-Layer Workers Peer-To-Peer Anomaly Detection Is Not A Sufficient Control For Layer-Sharded Swarms arXiv 2612.47153 December 2026",
+      "count": 1,
+      "last_published": "2026-12-30",
+      "slugs": [
+        "2026-12-30-trojan-worker-evades-swarm-inference-monitors"
+      ]
+    },
+    {
+      "term": "ZeroLattice A 95B Model On One Consumer GPU With Nothing Spilled To RAM Mistral 5 Nano Is A 95.2B-Parameter Language Model That Needs 58 GB In Native 4-Bit Precision Nearly Twice The 32 GB Of Memory In A Consumer RTX 5090 Spilling Weights To System RAM Collapses Speed To 3.3 tok/s Shrinking The Routed Mixture-of-Experts Weights Alone Misses The Bigger Problem 87.7% Of The Bytes Read Per Token Are Non-MoE While Python Overhead KV-Cache Growth And Recurrent-State Rollback Keep The GPU Waiting ZeroLattice Is A Standalone C++20 And CUDA Engine That Keeps The Entire 95B Model Inside 32 GB Of VRAM With Zero Host Weight Offload Under A Locked 420 W Power Cap Mixed-Precision Compression Two-Stream Execution Fast Vocabulary Screening 2-Bit Sparse KV Compression Backed By Linux Hugepage And NVMe Tiers And A Compressed Speculative Drafter With Exact Recurrent Rollback 320-333 tok/s Raw Decode 1.58-1.64x Versus llama.cpp 10k tok/s Prefill 1830 tok/s Bit-Exact Code Edits 2M-Token Single-GPU Context Residency 93.33% AIME 2025 89.33% LiveCodeBench v6 39 Of 50 SWE-bench Verified First Pass 41 Of 50 After Retry 3382 Zero-Error Requests In A 25-Minute Soak Open v1.0.0 Engine Kernels Weights arXiv 2612.47041 December 2026",
+      "count": 1,
+      "last_published": "2026-12-30",
+      "slugs": [
+        "2026-12-30-zerolattice-95b-model-single-consumer-gpu"
+      ]
+    },
+    {
+      "term": "Think Long Read Once Reasoning Models Pay For The Size Of Their Own Prompt Reasoning Models Freeze Their Input Key-Value Cache After Prefill The Prompt Is Read Exactly Once Every Downstream Step Reasons Over A Cache Built Before The Model Started Thinking Across Four Reasoning Models Adding Candidate Facts Cuts Multi-Hop Accuracy By 10.4 To 24.0 Percentage Points Controls Matching Added Text Length And Target Position Recover 9.4 To 15.9 Points Of Pooled Accuracy So The Drop Comes From Candidate Count Not Length Attention Attribution And A Gaussian Scaling Law Trace The Decay To Cumulative Background Dilution Many Ordinary Distractors Jointly Outweigh The Single Worst Rival Once A Distractor Leads Uniform Sharpening Provably Fails Refreshing All-Layer Keys And Values On Just The 0.23% Of Rows Mentioned Mid-Trace Realigns Queries And Keys Across Layers And Repairs 86.6% Of Misreads At Zero Cache Growth Versus Only 3.1% For In-Place Overwrites Without Suffix Replay Frozen-Cache Dilution And Stateful Refresh Extend To Wikipedia Prose On Non-Templated MuSiQue Frozen Retrieval Heads Route Sparse Paragraph Repair Without Entity Matching A Training-Free Online Probe Shows Trigger Lag And Replay Cost Cap External Patching Motivating Native In-Loop Refresh During Decoding arXiv 2612.46915 December 2026",
+      "count": 1,
+      "last_published": "2026-12-30",
+      "slugs": [
+        "2026-12-30-reasoning-models-frozen-kv-cache-dilution"
+      ]
     }
   ]
 }
