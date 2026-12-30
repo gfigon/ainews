@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-30-selection-regret-robot-policy-evaluators/index.html",
+      "/posts/2026-12-30-ai-ran-gpu-sharing-telco-edge/index.html",
       "/posts/2026-12-30-realcodebench-interactive-coding-agent-benchmark/index.html",
       "/posts/2026-12-30-stated-vs-enacted-agent-safety-gap/index.html",
       "/posts/2026-12-30-trojan-worker-evades-swarm-inference-monitors/index.html",

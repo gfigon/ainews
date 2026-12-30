@@ -1,0 +1,26 @@
+---
+title: "Selection Regret: Robot Policy Evaluators Are Validated on the Wrong Question"
+date: "2026-12-30 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "Automatic evaluators that pick which robot policy to deploy are validated by rank correlation with real-robot success, which cannot say whether the top pick is actually the best policy - and on one benchmark two statistically indistinguishable evaluators chose a policy 12.5 success points worse."
+image: "/assets/post-images/2026-12-30-selection-regret-robot-policy-evaluators.svg"
+---
+
+Every robot learning pipeline eventually hits the same gate: you have several trained policies, one real robot, and too little time to test all of them. An automatic evaluator - typically a vision-language model scoring video rollouts - is supposed to stand in for the missing trials and tell you which policy to ship. The standard way of trusting such an evaluator is a rank correlation against real-robot success across a handful of policies.
+
+**Rank correlation answers a question nobody is actually asking.** A high correlation says the evaluator orders the policies roughly like reality does. It says nothing about whether its *top pick* is the best policy, and nothing about what a wrong pick costs in a deployment. Those are decision questions, and they are the ones that matter.
+
+**Selection Regret proposes a decision-level audit instead.** It reports three things for each evaluator: the policy it picks, the *selection regret* - how much worse that pick is than the best policy under a human reference - and the uncertainty attached both to the regret and to the reference itself. The unit of analysis shifts from "is the ordering right" to "did you pick the right thing, and how wrong could you be."
+
+**The headline finding is that two evaluators can be indistinguishable and still disagree.** On ArmnetBench, eight open-weight evaluator configurations are audited. Two of them have overlapping rank-correlation intervals (+0.52 and +0.43) - neither correlation is significant under an exact permutation test - yet one picks the winning policy while the other picks a policy 12.5 success points worse. The scoring method even flips when suboptimal rollouts are counted as successes: the picks swap, and both stay wrong. Here, the choice between two statistically tied evaluators is a 12.5-point swing in deployed robot performance.
+
+**A hand-written heuristic beats all of them and still loses.** A simple scorer that prefers shorter clips detects success better than every learned evaluator, but its pick costs 18.2 success points - because better detection and better selection are different properties, and the heuristic optimizes the wrong one.
+
+**On RoboArena, the picture is more forgiving, but the field's evidence is weak.** Using double-blind human comparisons over 5,106 episodes across seven policies, every evaluator with a positive rank correlation picks the reference winner or a near-tied runner-up when it sees the exterior camera, so those picks cost little. But across 36 published evaluator-reality correlations covering four or more policies, 25 cannot rule out zero. Most of what the field treats as evidence that evaluators work is statistically indistinguishable from noise.
+
+The authors are explicit about the limits - each finding rests on one benchmark, and the RoboArena cost analyses are exploratory - and they release the code, the human reference, and a report-card script. But the direction is clear: anyone deploying an automatic evaluator today should ask what a wrong pick costs, not how well the evaluator ranks. Correlation is cheap to report and easy to over-interpret; regret is what a deployment actually pays.
+
+Source: [arXiv:2612.47170](https://arxiv.org/abs/2612.47170)

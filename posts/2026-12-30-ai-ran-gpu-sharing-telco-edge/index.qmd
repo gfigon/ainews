@@ -1,0 +1,24 @@
+---
+title: "AI-RAN: Letting Telco GPUs Serve LLMs Without Dropping the Radio"
+date: "2026-12-30 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Industry News
+summary: "The AI-RAN idea is to share telecom GPU clusters between radio workloads and AI inference; ARISE does it on a real 5G testbed, giving a co-located LLM a 6.3x larger KV cache, 64 concurrent users instead of 16, and 28-44% lower power draw than the standard Kubernetes scheduler."
+image: "/assets/post-images/2026-12-30-ai-ran-gpu-sharing-telco-edge.svg"
+---
+
+Telecom operators have quietly acquired something the AI industry would very much like: dense clusters of accelerators sitting inside the access network, already paid for, already powered, already close to the users. The AI-RAN idea is to rent that capacity out - letting the same GPUs serve both radio workloads and LLM inference, turning spare capacity into a revenue stream while pushing model serving closer to the edge.
+
+**The obvious deployment fails on both sides of the equation.** Fully unregulated GPU sharing risks the reliability of the RAN itself, which is the one thing a mobile operator cannot compromise. Strict partitioning - giving AI workloads a fixed slice of the fleet - wastes exactly the capacity the business case depends on.
+
+**ARISE is a full-stack answer, and it was built on real hardware.** The framework spans the resource-management stack in three layers: an orchestration layer handling the end-to-end lifecycle of both RAN and AI workloads; infrastructure sharing via dynamic, fine-grained, isolation-aware workload multiplexing; and a fast near-optimal algorithm for energy-efficient placement. Validation combined a prototype on a multi-node GPU cluster integrated with a private 5G testbed - commercial radio units and smartphones - with large-scale simulations.
+
+**The headline numbers come from the testbed.** Infrastructure sharing gives a co-located LLM a 6.3x larger KV cache and sustains 64 concurrent inference users, where baseline NVIDIA MIG partitioning saturates beyond 16, with a 4x larger context window - all without degrading RAN performance. Power consumption drops 28-44% relative to the MostAllocated Kubernetes scheduler. The KV-cache and concurrency numbers are the ones to note: the binding constraint on edge inference is memory and batching, not FLOPs, and isolation-aware multiplexing turns that constraint into headroom.
+
+**At scale, the savings come from turning servers off.** Simulations show ARISE satisfies workload prioritization and isolation requirements by construction and reduces the number of active servers by 13-76% versus an always-on deployment, depending on load. For an operator, that range - from marginal savings to near-elimination of the always-on fleet - is the difference between an interesting side project and a business line.
+
+The interesting wrinkle is what AI-RAN does to the economics of the two businesses. RAN traffic is latency-critical and bursty in a fixed pattern; inference traffic is elastic and schedulable. A framework that can guarantee the first while opportunistically absorbing the second turns a regulatory and reliability headache into a load-balancing problem. The 6.3x KV cache gain is a systems result, but the real news is that radio-network infrastructure and LLM serving are more compatible than either side assumed - as long as someone does the placement math.
+
+Source: [arXiv:2612.47152](https://arxiv.org/abs/2612.47152)
