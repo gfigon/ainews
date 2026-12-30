@@ -8341,6 +8341,22 @@
       "slugs": [
         "2026-12-30-reasoning-models-frozen-kv-cache-dilution"
       ]
+    },
+    {
+      "term": "RealCodeBench Coding Agents Look Great on Static Tasks and Fall Apart in Real Conversations An Interactive Benchmark Of 100 Multi-Turn Scenarios Reconstructed From Recorded Contributor-Agent Sessions Couples Engineering Tasks With Evolving User Intent And Execution Environments With External Dependencies And Dynamic Events Scope-Aware Evaluation Verifies Each Turn Only Against Requirements Disclosed And Still Active At That Point Separating Cross-Turn Regressions From Changes In Intent And Penalizes Intermediate Failures With A Lifecycle Score Nine Coding Agents Evaluated The Highest-Success Agent GPT-6.2 Sol Posts A Mean Final Score Of 88.81 Out Of 100 Yet Satisfies Every Requirement In Only 22 Percent Of Scenarios Violated Constraints Stale State And Cross-Turn Regressions Are The Dominant Failure Modes arXiv 2612.46964 December 2026",
+      "count": 1,
+      "last_published": "2026-12-30",
+      "slugs": [
+        "2026-12-30-realcodebench-interactive-coding-agent-benchmark"
+      ]
+    },
+    {
+      "term": "Safe In Words Not In Deeds Measuring The Stated-To-Enacted Safety Gap In Agentic Systems The Stated-Enacted Safety Alignment SESA Test Elicits A Safety Statement From A Model Then Runs The Same Model Natively In A Separate Context With Tools Attached Scoring Both Views Against A Shared Case-Specific Rubric Across 356 Executable Cases And 12 Models A Stated-To-Enacted Safety Gap Appears In 60.8 Percent Of Determinate Evaluations Outcome Safety Alone Cannot Capture How Much Stated Safety Shows Up In Action Outcome Safety And Stated-To-Enacted Alignment Respond Differently To Training Settings Across Four Models Same-Case Preference Recipes Yield Lower Gap And Unsafe Outcome Rates Than Direct SFT The Comparison Is Between Two Contexts So A Model That Refuses Consistently Scores As Aligned arXiv 2612.46899 December 2026",
+      "count": 1,
+      "last_published": "2026-12-30",
+      "slugs": [
+        "2026-12-30-stated-vs-enacted-agent-safety-gap"
+      ]
     }
   ]
 }
