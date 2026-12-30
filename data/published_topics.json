@@ -8357,6 +8357,22 @@
       "slugs": [
         "2026-12-30-stated-vs-enacted-agent-safety-gap"
       ]
+    },
+    {
+      "term": "Selection Regret Validating Automatic Evaluators For Robot Policies Decision-Level Audit Reports The Pick Its Selection Regret How Much Worse The Pick Is Than The Best Policy Under A Human Reference And The Uncertainty Of Both Eight Open-Weight Evaluator Configurations Two Real-Robot Benchmarks ArmnetBench Two Evaluators With Overlapping Rank-Correlation Intervals +0.52 And +0.43 Pick The Winner And A Policy 12.5 Success Points Worse Neither Correlation Significant Under An Exact Permutation Test Counting Suboptimal Rollouts As Successes Swaps Them Short-Clip Scorer Detects Success Better Than Every Evaluator Yet Its Pick Costs 18.2 Points RoboArena Double-Blind Human Comparisons 5,106 Episodes Seven Policies Every Evaluator With Positive Rank Correlation Picks The Reference Winner Or A Near-Tied Runner-Up With The Exterior Camera 25 Of 36 Published Evaluator-Reality Correlations Cannot Rule Out Zero arXiv 2612.47170",
+      "count": 1,
+      "last_published": "2026-12-30",
+      "slugs": [
+        "2026-12-30-selection-regret-robot-policy-evaluators"
+      ]
+    },
+    {
+      "term": "ARISE AI-RAN Infrastructure Sharing And Elastic Orchestration AI-RAN Paradigm Shared GPU Infrastructure Concurrently Serving RAN And AI Workloads Full-Stack Resource Management Framework Flexible Workload Placement And GPU Resource Allocation Across Heterogeneous Edge Clusters Orchestration Modular Architecture End-To-End Lifecycle Of RAN And AI Workloads Infrastructure Sharing Dynamic Fine-Grained Isolation-Aware Workload Multiplexing Resource Allocation Fast Near-Optimal Algorithm For Energy-Efficient Placement Prototype On A Multi-Node GPU Cluster Integrated With A Private 5G Testbed Commercial RU And Smartphones Co-Located LLM 6.3x Larger KV Cache 64 Concurrent Inference Users Baseline MIG Saturates Beyond 16 4x Larger Context Window Without Degrading RAN Performance 28-44 Percent Lower Power Consumption Versus MostAllocated Kubernetes Scheduler 13-76 Percent Fewer Active Servers Versus Always-On Deployment arXiv 2612.47152",
+      "count": 1,
+      "last_published": "2026-12-30",
+      "slugs": [
+        "2026-12-30-ai-ran-gpu-sharing-telco-edge"
+      ]
     }
   ]
 }
