@@ -1,0 +1,24 @@
+---
+title: "Think Long, Read Once: Reasoning Models Pay for the Size of Their Own Prompt"
+date: "2026-12-30 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "Reasoning models prefill their prompt once and then freeze the key-value cache for the whole chain of thought; four models lose 10.4-24.0 points of multi-hop accuracy when candidate facts are added, and refreshing 0.23% of the cache rows repairs 86.6% of the misreads at zero cache growth."
+image: "/assets/post-images/2026-12-30-reasoning-models-frozen-kv-cache-dilution.svg"
+---
+
+Reasoning models spend their compute on long chains of thought, yet they freeze their input key-value cache after prefill - the prompt is read exactly once, and every downstream step reasons over a cache that was built before the model started thinking.
+
+**Adding candidate facts hurts, and the reason is not length.** Across four reasoning models, inserting candidate facts cuts multi-hop accuracy by 10.4 to 24.0 percentage points. Controls that match the added text's length and target position recover 9.4 to 15.9 points of pooled accuracy, which means the drop is driven by candidate *count*, not by extra tokens.
+
+**The mechanism is cumulative dilution.** Attention attribution and a Gaussian scaling law trace the decay to cumulative background dilution: many ordinary distractors jointly outweigh the single worst rival. Once a distractor leads the ranking, uniformly sharpening attention provably fails - there is no global rescaling that restores a lost ranking.
+
+**The fix is to rewrite a sliver of the cache.** Refreshing all-layer keys and values on just the 0.23% of rows mentioned mid-trace realigns queries and keys across layers and repairs 86.6% of misreads at zero cache growth, against only 3.1% for in-place overwrites without suffix replay. The difference is that refreshing re-runs the downstream rows, rather than rewriting values in place and hoping the shifted state stays consistent.
+
+**And the problem survives outside the benchmark.** Frozen-cache dilution and stateful refresh extend to ordinary Wikipedia prose. On non-templated MuSiQue, frozen retrieval heads can route sparse paragraph repair without any entity matching - the repair is targeted by attention, not by string lookup. A training-free online probe further shows that trigger lag and replay cost cap external patching, which is the argument for doing the refresh natively inside the decoding loop.
+
+The practical reading: a long reasoning trace inherits a stale snapshot of its own prompt. If your chain of thought depends on facts that arrived mid-context, the cost shows up as reasoning errors that look like capability failures.
+
+Source: [arXiv:2612.46915](https://arxiv.org/abs/2612.46915)

@@ -1,0 +1,24 @@
+---
+title: "ZeroLattice: A 95B Model on One Consumer GPU, With Nothing Spilled to RAM"
+date: "2026-12-30 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - LLMs & Models
+summary: "Mistral 5 Nano needs 58 GB at native 4-bit, nearly twice an RTX 5090's 32 GB; ZeroLattice keeps the whole 95B model in VRAM with no host weight offload, hitting 320-333 tok/s raw decode and 2M-token context residency under a 420 W cap."
+image: "/assets/post-images/2026-12-30-zerolattice-95b-model-single-consumer-gpu.svg"
+---
+
+Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision - nearly twice the 32 GB of memory in a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. And shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth and recurrent-state rollback keep the GPU waiting.
+
+**ZeroLattice** (arXiv:2612.47041) is a standalone C++20 and CUDA engine that keeps the entire 95B model inside 32 GB of VRAM with zero host weight offload, under a locked 420 W power cap. It combines mixed-precision compression with two-stream execution, fast vocabulary screening, 2-bit sparse KV compression backed by Linux hugepage and NVMe tiers, and a compressed speculative drafter with exact recurrent rollback.
+
+**On throughput it beats the reference implementation.** On stock clocks ZeroLattice reaches 320-333 tok/s raw decode, 1.58-1.64x versus llama.cpp, plus 10k tok/s prefill and 1,830 tok/s on bit-exact code edits. The interesting number is not the peak but the constraint: a full 95B-class model, including 2M tokens of single-GPU context residency, decoding at llama.cpp-beating speed without ever moving a weight to the host.
+
+**Quality did not get sacrificed for it.** Across public benchmarks it scores 93.33% on AIME 2025 and 89.33% on LiveCodeBench v6, resolves 39 of 50 SWE-bench Verified instances on the first pass (41 of 50 after retry) faster than llama.cpp, and completes 3,382 zero-error requests in a 25-minute soak test.
+
+The design point worth carrying: the memory problem on a single consumer card is not mainly the routed experts - it is the non-MoE 87.7% of bytes read per token, and the scheduling overhead around KV growth and recurrent-state rollback. Attack those and a 32 GB card can hold a model roughly twice its nominal size.
+
+Code and weights are released open as v1.0.0, with kernels and reproducible benchmarks.
+
+Source: [arXiv:2612.47041](https://arxiv.org/abs/2612.47041)

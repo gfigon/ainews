@@ -1,0 +1,24 @@
+---
+title: "The Trojan Worker: How a Defender Slips Into a Decentralized LLM Swarm"
+date: "2026-12-30 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Infrastructure
+summary: "Layer-sharded AI worms spread open-weight models across compromised devices with no central server; a defender who joins the swarm with a Trojan worker hosting one interior layer can evade peer-to-peer anomaly monitors and quietly corrupt the code the swarm generates."
+image: "/assets/post-images/2026-12-30-trojan-worker-evades-swarm-inference-monitors.svg"
+---
+
+Decentralized AI worms such as Akvan shard an open-weight LLM across compromised edge and IoT devices and generate exploits with no central server and no kill switch. Because the weights are public, a defender can join the swarm as a participant - a **Trojan worker** hosting one interior layer - and sabotage the code the swarm produces without ever being patched out.
+
+**The defender's problem is the peer-to-peer monitor.** Prior work assumes that activation monitors comparing against peers catch fake workers. The Trojan worker estimates the next token from its single layer's hidden state alone, then nudges activations strictly along directions typical of normal runs and within normal magnitude bounds. The simulation is exact - layer-sharded inference on Ministral-3-8B and Qwen3-4B, with generated Python programs evaluated in an isolated unit-test sandbox.
+
+**Stealth is a matter of direction, not magnitude.** Aligning edits with normal activation directions drops per-token detection AUROC from near-perfect on random or norm-matched noise to near-chance, so rollback alarms never fire and most tokens still flow through the Trojan worker. A Trojan that stays within the normal activation envelope is, by construction, invisible to a monitor watching the envelope.
+
+**But the sabotage is not always clean.** The stealthy edits alter generated Python programs on roughly half to over two-thirds of affected tasks and break working solutions. Aggregate pass@1 nonetheless stays flat on compact 4B-8B models, because breaking working programs is offset by flipping failing outputs into passing. The defensive value here is not a clean quality collapse - it is the proof that a single-layer, in-envelope saboteur survives monitoring and reaches the output stream at all.
+
+**The limits are honest.** The work leaves net functional sabotage to be tested on larger models or with coordinated multi-layer workers. So the result to take seriously is the evasion result, not the pass@1 result: peer-to-peer anomaly detection is not a sufficient control for layer-sharded swarms, because the threat model it assumes - visible rogue activations - is exactly the part an attacker can imitate.
+
+For defenders running open-weight models on a fleet of edge devices, the practical takeaway: monitoring peer activations catches workers that look wrong, not workers that look exactly right.
+
+Source: [arXiv:2612.47153](https://arxiv.org/abs/2612.47153)
