@@ -1,0 +1,24 @@
+---
+title: "RealCodeBench: Coding Agents Look Great on Static Tasks and Fall Apart in Real Conversations"
+date: "2026-12-30 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "An interactive benchmark rebuilt from 100 recorded contributor-agent sessions shows that the best coding agent satisfies every live requirement in only 22% of scenarios, because real work evolves across turns and penalizes regressions that final-state scores ignore."
+image: "/assets/post-images/2026-12-30-realcodebench-interactive-coding-agent-benchmark.svg"
+---
+
+Coding agent leaderboards measure the wrong thing. They hand a model a frozen repository, a fixed issue, and a pass/fail test suite, then read the final diff. Real assistance looks nothing like that: requirements arrive across turns, the environment shifts under the agent, and a working solution that silently breaks an earlier constraint is a failure even if the final tests pass.
+
+**RealCodeBench rebuilds the task from the session log.** The benchmark takes 100 multi-turn scenarios reconstructed from recorded contributor-agent sessions - the real interaction, not a synthesized problem statement. Each scenario couples three things usually tested apart: an engineering task, a user whose intent evolves, and an execution environment with external dependencies and dynamic events. Nine coding agents are then evaluated against it.
+
+**The scoring has to be scope-aware to work at all.** Because the requirement set changes turn by turn, the benchmark verifies each turn only against the requirements *disclosed and still active at that point*. That distinction is what lets it separate a legitimate change of intent from a genuine cross-turn regression - an agent that drops a constraint the user never withdrew is not excused by the fact that the latest instruction did not mention it. Intermediate failures are penalized through a separate Lifecycle Score on top of the final state.
+
+**The headline number is a wide gap between two plausible readings of "success."** The strongest agent, GPT-6.2 Sol, posts a mean Final Score of 88.81 out of 100 - a number that looks like a strong release. Yet it satisfies *every* requirement in only 22% of scenarios. The two numbers are not in conflict; they measure different things. A final score rewards the end state, and the end state can be good while a third of the stated constraints were violated on the way there.
+
+**The failures are mundane, which is the point.** The paper's analysis points at violated constraints, stale state, and cross-turn regressions rather than exotic reasoning errors. Agents keep working from assumptions that a previous turn invalidated, or quietly drop a requirement the user still cares about. The static benchmark cannot see any of this, because in a static benchmark there is no previous turn to be stale relative to.
+
+The practical takeaway for anyone shipping an agentic coding tool: a final-state score is a lower bound, not a quality measure. If your users' requirements evolve - and in real repositories they do - you need to track which constraints are still live and whether each was preserved at every step, because the aggregate number will happily hide the violations.
+
+Source: [arXiv:2612.46964](https://arxiv.org/abs/2612.46964)

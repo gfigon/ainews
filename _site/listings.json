@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2026-12-30-realcodebench-interactive-coding-agent-benchmark/index.html",
+      "/posts/2026-12-30-stated-vs-enacted-agent-safety-gap/index.html",
       "/posts/2026-12-30-trojan-worker-evades-swarm-inference-monitors/index.html",
       "/posts/2026-12-30-reasoning-models-frozen-kv-cache-dilution/index.html",
       "/posts/2026-12-30-zerolattice-95b-model-single-consumer-gpu/index.html",
