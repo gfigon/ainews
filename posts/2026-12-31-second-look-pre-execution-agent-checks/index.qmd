@@ -1,0 +1,24 @@
+---
+title: "When a Second Look Helps Tool-Using Agents: Where to Point the Check and What to Show It"
+date: "2026-12-31 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Security & Policy
+summary: "Controlled experiments on BFCL and tau-bench separate two things usually lumped together - when a tool-using agent should re-check a proposed call, and what the re-check should show: a check before the first error is worth 39 points if it shows the right thing, but no deployable cue reliably catches wrong calls that run without erroring."
+image: "/assets/post-images/2026-12-31-second-look-pre-execution-agent-checks.svg"
+---
+
+Tool-using agents increasingly take a second look at a proposed action before it executes - a verifier pass, a policy check, a re-read of the arguments. End-to-end evaluations show this helping on average, but they conflate two different questions: *when* the look should happen, and *what* it should be shown. Get either wrong and the pass is just latency.
+
+**This paper separates them by randomizing both.** Five open-weight models are run on the Berkeley Function Calling Leaderboard (BFCL) and tau-bench, with the timing of the look randomized and the content varied - sometimes the check adds no new information, sometimes it shows the correct call, sometimes it shows the environment's own error message.
+
+**Timing matters, and it matters asymmetrically.** A look helps before the first error and far less after it. That is intuitive in hindsight: once a wrong call has been made, the state has already diverged and the check is repairing rather than preventing. On BFCL, a look that adds no information at exactly the right calls - right before the erroneous ones - still raises task success by 3 points. Replacing those calls with the correct ones raises it by 39. The information is doing nearly all of the work; the timing alone contributes a fraction.
+
+**The negative result is the more useful half.** When the environment would reject a bad call, showing its error message in advance does help. But when a wrong call would run *without* erroring - the dangerous case - none of the deployable cues tested helps reliably across models. Silence is indistinguishable from success at the call boundary, so a check that only reads the environment's response cannot see the problem.
+
+**The combined design lifts a small model substantially.** A check built from these findings raises Qwen3-8B's BFCL success rate from 18.1% to 39.3%. And without any modification, the same check also improves the official score on ToolSandbox and on two of the three tau2-bench domains, though the gain on the retail domain is not reliable.
+
+The design guidance the authors draw is concrete: tools should explain their rejections, and should allow trial runs. A trial run is exactly what manufactures the error message that the check needs, in the one case where the check currently fails. That is a small engineering ask with a large payoff - the gap between 3 points and 39 points is not a modeling problem, it is an interface problem.
+
+Source: [arXiv:2612.48948](https://arxiv.org/abs/2612.48948)

@@ -1,0 +1,22 @@
+---
+title: "AnthroVLA: Humanoids That Plan Only Wrists and Ankles - and Stop Pausing Between Chunks"
+date: "2026-12-31 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "AnthroVLA splits humanoid control into a high-level policy that predicts only wrists and ankles from 50,000 hours of egocentric video, and a whole-body tracker trained on 4,000 hours of human motion - reaching 82.5% on four loco-manipulation tasks on a Unitree G1 with smoother motion than human teleoperation."
+image: "/assets/post-images/2026-12-31-anthrovla-whole-body-humanoid-locomanipulation.svg"
+---
+
+Humanoid loco-manipulation demos keep showing the same artifact: the robot completes the task, but its motion looks wrong. It jerks between action chunks, it pauses before resuming, and its arms drift away from the trajectory the planner intended. Task success numbers hide all of this, because the scoreboard only asks whether the object ended up in the target.
+
+**AnthroVLA attacks that gap by changing what the policy has to predict.** The insight is that a task constrains the body only through two contact points - the hands on the object and the feet on the ground. Everything else is free. So the high-level policy, called System 1, predicts *only* wrist and ankle poses, and is pretrained on roughly 50,000 hours of egocentric human video rather than robot trajectories. The rest of the body is handled by System 0, a whole-body tracker trained once on over 4,000 hours of human motion that generates plausible motion for everything the policy did not specify.
+
+**The second contribution is about time, not space.** A walking robot predicts each action chunk in a body frame that keeps moving while the chunk is executed and then continued into the next chunk. Executing a chunk in that now-stale frame is what produces the visible jump at every boundary. Anchored real-time chunking, or A-RTC, executes each chunk in the frame in which it was actually predicted and transitions to the next without pausing. The authors note the requirement is that localization be *consistent* between training and deployment, not accurate - leg odometry suffices.
+
+**On hardware, the numbers are concrete.** On a Unitree G1, with four loco-manipulation tasks learned from 200 robot and 1,000 human demonstrations each, mean success rate is 82.5%, and the robot chains all four tasks in a single episode. The motion is smoother than human teleoperation of the same robot, and A-RTC transitions between chunks as smoothly as within them - whereas common execution schemes jump about ten times more in simulation.
+
+The two-part decomposition is the durable idea here. Separating *what* the robot intends to touch from *how* the rest of the body moves is a way of scaling robot data that does not require recording every joint of every demonstration, and human egocentric video is the cheapest source of that intent data available. The open question is how the tracker behaves when the policy asks for something genuinely awkward - the smooth-motion claim is convincing on a G1, but whole-body tracking systems historically fall apart at the edges of their training distribution.
+
+Source: [arXiv:2612.49157](https://arxiv.org/abs/2612.49157)

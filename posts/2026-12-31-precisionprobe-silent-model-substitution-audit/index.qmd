@@ -1,0 +1,24 @@
+---
+title: "PrecisionProbe: 30 One-Token Queries to Catch an API Quietly Serving INT8"
+date: "2026-12-31 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - AI Security & Policy
+summary: "Third-party APIs increasingly serve open-weight models without disclosing quantization, pruning or fine-tuning; PrecisionProbe audits for it with 30 one-token queries built near next-token decision boundaries, hitting 100% detection of INT8 swaps across four models while false rejections stay under 0.03%."
+image: "/assets/post-images/2026-12-31-precisionprobe-silent-model-substitution-audit.svg"
+---
+
+Open-weight models are cheap to serve, and third-party APIs increasingly do it. The problem is that the customer cannot tell what is actually running. A provider can swap the advertised model for a quantized, pruned, distilled or fine-tuned variant and the API still returns plausible output - so the user pays frontier-model prices, gets frontier-model benchmarks' reputation, and reproduces results that nobody else can reproduce.
+
+**The technical obstacle is that ordinary probes are blind to small perturbations.** On a typical prompt, the top next-token logit wins by a wide margin. Greedy decoding is therefore insensitive to the difference between FP16 and 8-bit weights: the ranking does not change. Any test that just asks the API a question and looks at the answer will see nothing.
+
+**PrecisionProbe instead constructs candidate-aware probes near next-token decision boundaries.** Using local copies of both the advertised model and a candidate substitute, it finds one-token prompts where the two models disagree about which token comes next, and sends exactly those. Because the models are close in behavior, these are the only prompts that can separate them.
+
+**The numbers define the operating envelope.** With only 30 one-token queries, PrecisionProbe achieves 100% detection of matched bnb-INT8 substitution across four models, and 88-100% detection against quantization schemes it was never calibrated on. False rejection is bounded at 0.027% across 21 unseen full-precision configurations per model - and the same INT8-specific probes transfer to FP8 and 4-bit quantization, substantial pruning, and LoRA fine-tuning, with no extra optimization or recalibration. The calibration against a family of enrolled legitimate full-precision configurations is the part that makes it usable in practice: benign serving variation is a real confound, and the rule is tuned against it rather than against a single reference build.
+
+Two practical caveats are worth naming. The probe construction needs local copies of both the advertised model and the suspected substitute, so it audits models you can download - it does not help when the advertised model is closed. And detection quality depends on there being a substitutable variant in the family; a provider serving a genuinely fine-tuned derivative with different enough behavior would need a different candidate set.
+
+Still, this is a sharp, cheap instrument for a real and largely unmeasured practice. The interesting consequence for anyone running benchmarks or reproducibility work is that "we ran the same weights" was never a safe assumption - and now it can be checked with 30 tokens of traffic and a local copy of the model.
+
+Source: [arXiv:2612.48428](https://arxiv.org/abs/2612.48428)
