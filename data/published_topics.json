@@ -8373,6 +8373,46 @@
       "slugs": [
         "2026-12-30-ai-ran-gpu-sharing-telco-edge"
       ]
+    },
+    {
+      "term": "AnthroVLA Human-Like Whole-Body Intelligence For Humanoid Loco-Manipulation Policy Predicts Only Wrist And Ankle Poses Pretrained On 50,000 Hours Of Egocentric Human Video Whole-Body Tracker Trained On 4,000 Hours Of Human Motion Anchored Real-Time Chunking Executes Each Chunk In The Frame It Was Predicted Unitree G1 Four Loco-Manipulation Tasks 200 Robot And 1,000 Human Demonstrations Each 82.5% Mean Success Rate Chains All Four Tasks In One Episode Smoother Than Human Teleoperation Common Execution Schemes Jump Ten Times More In Simulation",
+      "last_published": "2026-12-31",
+      "count": 1,
+      "slugs": [
+        "2026-12-31-anthrovla-whole-body-humanoid-locomanipulation"
+      ]
+    },
+    {
+      "term": "PrecisionProbe Detecting Silent Substitution In Open-Weight LLM APIs Third-Party APIs Serving Open-Weight Models Without Disclosing Quantization Pruning Fine-Tuning Or Distillation Text-Only Audit Candidate-Aware Probes Near Next-Token Decision Boundaries Local Copies Of Advertised Model And Candidate Substitute Calibrated Against Enrolled Family Of Legitimate Full-Precision Configurations 30 One-Token Queries 100% Detection Of Matched bnb-INT8 Substitution Across Four Models 88-100% Detection Against Unseen Quantization Schemes Maximum False Rejection Rate 0.027% Across 21 Unseen Full-Precision Configurations Per Model Probes Transfer To FP8 And 4-Bit Quantization Pruning And LoRA Fine-Tuning Without Recalibration",
+      "last_published": "2026-12-31",
+      "count": 1,
+      "slugs": [
+        "2026-12-31-precisionprobe-silent-model-substitution-audit"
+      ]
+    },
+    {
+      "term": "When A Second Look Helps Tool-Using Agents Timing And Information In Pre-Execution Checks Five Open-Weight Models Berkeley Function Calling Leaderboard And tau-bench Randomizing When The Look Happens And What It Shows Look Helps Before The First Error Far Less After It No-Information Look At The Right Calls Raises Task Success By 3 Points Correct Calls Raise It By 39 Error Message Helps When The Environment Would Reject A Call No Deployable Cue Reliably Catches Wrong Calls That Run Without Erroring Built Check Raises Qwen3-8B BFCL Success From 18.1% To 39.3% Also Improves ToolSandbox And Two Of Three tau2-bench Domains Retail Gain Not Reliable Tools Should Explain Rejections And Allow Trial Runs",
+      "last_published": "2026-12-31",
+      "count": 1,
+      "slugs": [
+        "2026-12-31-second-look-pre-execution-agent-checks"
+      ]
+    },
+    {
+      "term": "Ask Only When the Evidence Cannot Decide Entailment-Gated Authorization For Delegated Purchasing Agents Site Recommends An Upgrade Then The Way Back Each For A Fee Fixed Valuations Additive Over Declared Attributes Executes Only Changes Proven Safe By User Authorization Refuses Provable Losses Otherwise Asks Lifetime Questions Capped At 16 In Flight Booking No Safe Deterministic Gate Refusing Only Small Gains Asks Fewer Than 15 In The Worst Case Simulated Truthful Attacks Took $217 Per Session Through A Fully Manipulated Agent Claude Sonnet 5.5 Monitor Given The Valuations Approved A Losing Upgrade In 14% Of Sessions The Gate Lost Nothing Hybrid Asking First About Whole Offers Capped At 32 Questions Asked 83% Fewer Over Ten Sessions Requiring A $10 Gain Per Change Nearly Doubled What A Price-Learning Site Left The User arXiv 2612.48523 December 2026",
+      "last_published": "2026-12-31",
+      "count": 1,
+      "slugs": [
+        "2026-12-31-entailment-gated-authorization-purchasing-agents"
+      ]
+    },
+    {
+      "term": "PrivSpec Interpretable Privacy Auditing Of Text Obfuscation Via Sparse Autoencoders Surface Matching Black-Box LLM Judges And Dense Linear Probes Generalize Poorly To Unseen Obfuscators Format-Aligned Counterfactual Controls Privacy-Specificity Weighting Isolate Secret-Related Sparse Concepts Suppress Background Context And Positional Sink Noise Single Forward Pass Yields Unsupervised Risk Scores And Annotation-Free Token-Level Attribution Up To 6.5 Percentage Points ROC-AUC Over Regularized Dense Linear Probes Up To 0.947 ROC-AUC Zero-Retraining Transfer To Unseen Obfuscators Quasi-Identifier Localization Improves 12.8 Points Over Dense Projection Iterative Redaction Cuts Attack Success Rate From 100% To 35-55% 80-90% High-Risk Triage Precision Under A 10% Review Budget arXiv 2612.48374 December 2026",
+      "last_published": "2026-12-31",
+      "count": 1,
+      "slugs": [
+        "2026-12-31-privspec-sparse-autoencoder-privacy-auditing"
+      ]
     }
   ]
 }

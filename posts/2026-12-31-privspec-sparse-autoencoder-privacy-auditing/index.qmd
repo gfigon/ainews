@@ -1,0 +1,22 @@
+---
+title: "PrivSpec: Auditing What a Published Document Still Leaks, With Interpretable Concepts"
+date: "2026-12-31 08:45"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - AI Security & Policy
+summary: "Surface matching, black-box judges and dense probes all fail to measure residual leakage in published clinical notes, logs or posts - sparse autoencoder features plus privacy-specificity weighting improve open-vocabulary risk ranking by up to 6.5 ROC-AUC points, transfer to unseen obfuscators at up to 0.947, and localize quasi-identifiers well enough to guide redaction that cuts attack success from 100% to 35-55%."
+image: "/assets/post-images/2026-12-31-privspec-sparse-autoencoder-privacy-auditing.svg"
+---
+
+Organizations that publish anything - clinical notes, industrial logs, support threads - redact it first and then argue about whether the redaction worked. Measuring that residual leakage is harder than it looks, because the secrets are open-vocabulary: not a name, not an ID, but anything that identifies someone in context. The three standard tools all fail differently. Surface matching only catches text that looks like the original. Black-box LLM judges do not generalize to obfuscators they have not seen. Dense linear probes over activations rank reasonably on their training obfuscator and collapse on the next one.
+
+**PrivSpec changes what is being measured.** Instead of asking "does this document contain the secret", it asks "which concept in this document carries the secret" - and it locates that concept in the sparse dictionary of a pretrained sparse autoencoder, where features correspond to interpretable motifs rather than anonymous directions. Two ingredients do the work. Format-aligned counterfactual controls separate the effect of the secret from the effect of the surrounding document, and privacy-specificity weighting suppresses background context and positional sink noise - the "attention sink" features that every transformer has and that otherwise dominate a linear probe.
+
+**The result is that one forward pass produces both a score and an explanation.** Reusing the same frozen features and weights, the method outputs unsupervised, log-compressed risk scores alongside annotation-free token-level attribution. Across two independent auditing backbones and multilingual benchmarks, open-vocabulary risk ranking improves by up to 6.5 percentage points of ROC-AUC over regularized dense linear probes, and reaches up to 0.947 ROC-AUC with zero retraining when transferred to an obfuscator it has never seen - the transfer case where supervised probes famously fail.
+
+**The practical payoff is that the attribution is actionable.** Token-level localization of implicit quasi-identifiers improves by 12.8 points over dense projection, and the spans it flags can be redacted iteratively: following its guidance drops the attack success rate on compromised texts from 100% down to 35-55%. On top of that, risk scoring reaches 80-90% precision for high-risk triage under a 10% human review budget - which is what makes it deployable, since a reviewer can only look at a small slice.
+
+The interesting shift is in what an audit artifact is. A score tells a compliance team that a document is risky; a score plus a highlighted span tells them what to redact and lets them check the fix. Interpretability stops being a nice-to-have and becomes the mechanism that makes the metric usable.
+
+Source: [arXiv:2612.48374](https://arxiv.org/abs/2612.48374)

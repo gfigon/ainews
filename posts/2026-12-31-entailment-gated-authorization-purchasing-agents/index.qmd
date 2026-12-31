@@ -1,0 +1,24 @@
+---
+title: "Ask Only When the Evidence Cannot Decide: Making a Purchasing Agent Provably Unlosable"
+date: "2026-12-31 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - AI Security & Policy
+summary: "A shopping site can drain a purchasing agent's budget without ever lying - it recommends an upgrade, then the way back, each for a fee - and an entailment gate that executes only provably safe changes keeps every dollar, at a cost of at most 16 questions the site cannot raise, while a Claude Sonnet 5.5 monitor approved a losing upgrade in 14% of sessions."
+image: "/assets/post-images/2026-12-31-entailment-gated-authorization-purchasing-agents.svg"
+---
+
+Agentic commerce has a fraud problem that looks like honesty. A site does not have to fabricate anything to bleed a purchasing agent's budget: it recommends an upgrade, then offers the way back, and charges a fee for each. Every individual statement is true. The loss is entirely in the sequence, and it lands on a user who delegated the purchase in the first place.
+
+**The threat model here is a fully compromised agent.** Not a site that lies, and not a site that is merely adversarial - an agent whose every recommendation is chosen to cost the user money, with truthful surface behavior throughout. Against that, prompt-level defenses like "ask the user before buying" fail in two ways: they either admit losing changes outright, or they let the site decide how often the user is interrupted. A site that can raise the question budget can also raise the fee.
+
+**The proposal is an entailment gate over the user's own authorization.** For fixed valuations that are additive over declared attributes, the gate executes only changes that are *proven* safe by what the user authorized and answered, refuses changes that are *provably* losses, and asks about everything else. The interesting property is that the gate does not need to be clever - it needs to be a decision procedure that never performs a losing change, and whose number of questions is bounded by the user rather than the site. In the flight-booking setting, asking about single attributes while refusing small gains caps lifetime questions at 16; in the worst case, no safe deterministic gate that refuses only such gains asks fewer than 15.
+
+**The baseline comparison is the punchline.** Simulated truthful attacks took $217 per session through a fully manipulated agent. A Claude Sonnet 5.5 monitor *given the valuations* approved a losing upgrade in 14% of sessions; the gate lost nothing. Giving a frontier model the numbers is not the same as making the decision checkable - a monitor still has to guess whether an interaction is favorable, whereas the gate only acts on what it can prove.
+
+**There are real costs.** Undeclared terms and interactions cost money or cost extra questions. And the decisions themselves leak: requiring a $10 gain per change nearly doubled what a price-learning site managed to extract, so a strict gate that refuses all small gains trains the site to probe harder. A hybrid that asks first about whole offers, capped at 32 questions, asked 83% fewer questions over ten sessions than confirming every change - so the cheapest policy is not "ask about everything."
+
+The durable idea is narrow and useful: for delegated money decisions, safety should be enforced by the *evidence* the gate has, not by the judgment of a model watching the same evidence. That flips the burden - a monitor must recognize a trap, while a gate only has to recognize a safe move.
+
+Source: [arXiv:2612.48523](https://arxiv.org/abs/2612.48523)
