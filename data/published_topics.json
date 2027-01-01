@@ -8413,6 +8413,30 @@
       "slugs": [
         "2026-12-31-privspec-sparse-autoencoder-privacy-auditing"
       ]
+    },
+    {
+      "term": "Context Overflow Silently Deletes System Prompt Safety Rules Ollama KoboldCpp Cut Without Warning Long Inputs Local LLM Programs Broken Rules 45% To 93% arXiv 2612.50961 January 2027",
+      "count": 1,
+      "last_published": "2027-01-01",
+      "slugs": [
+        "2027-01-01-context-overflow-erases-safety-rules"
+      ]
+    },
+    {
+      "term": "Splice Vision-Language Models Share Perception Not Reasoning Closed-Form Linear Hidden State Transfer Cross-Family VLMs Video Question Answering VSI-Bench RoboMME arXiv 2612.50862 January 2027",
+      "count": 1,
+      "last_published": "2027-01-01",
+      "slugs": [
+        "2027-01-01-splice-vlm-perception-transfer"
+      ]
+    },
+    {
+      "term": "PersonalOSWorld Benchmark Persistent Personal Agents Real Computer Environments 46 Worlds 102 Multi-Session Tasks Subtask Pass Rate 64.7% Overall Pass Rate 24.5% Safety-Capability Cliff Sycophancy arXiv 2612.51073 January 2027",
+      "count": 1,
+      "last_published": "2027-01-01",
+      "slugs": [
+        "2027-01-01-personalosworld-persistent-agent-benchmark"
+      ]
     }
   ]
 }
