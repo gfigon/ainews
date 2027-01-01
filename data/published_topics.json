@@ -8453,6 +8453,22 @@
       "slugs": [
         "2027-01-01-ragossip-rag-document-membership"
       ]
+    },
+    {
+      "term": "WoI-RUA The Weight of Intelligence How Many Experts Does a Robot Need Mixture-of-Experts Expert Pruning Robot-Use Agents DeepSeek V4.1 Flash 1214 763B Parameters 140GB To 51GB GPU Memory 128 Of 384 Experts 85.8% Of Selections Success 57.6% To 56.0% Over 500 Episodes 64 Experts 11.0% Six Models 10000 Simulated Episodes RoboTwin 2.0 LIBERO-Pro Transfer RTX 5090 32GB 60 Tokens Per Second Real Robot Arm 20 Of 30 Episodes Overthinking 69 To 33 Episodes arXiv 2612.51082 January 2027",
+      "last_published": "2027-01-01",
+      "count": 1,
+      "slugs": [
+        "2027-01-01-woi-rua-robot-agent-expert-pruning"
+      ]
+    },
+    {
+      "term": "Where Do World Action Models Read Language Instructions Reach The Action Through Video Tokens Mechanistic Analysis Cosmos 3 Nano FLUX 3 Action Praxis-1 RoboLab 120 Tasks 26747 Inference Calls Attention Layers 0 To 6 Misleading Middle Layers 7 To 13 Instruction Hiding Success 35.4% To 13% Video Queries 11% Action Queries 40% Interchange Video States After Layer 13 FLUX 3 40.0% To 25.8% Praxis-1 45.0% To 9.6% Vague Instructions Wrong Object Failures arXiv 2612.51037 January 2027",
+      "last_published": "2027-01-01",
+      "count": 1,
+      "slugs": [
+        "2027-01-01-world-action-models-language-grounding"
+      ]
     }
   ]
 }
