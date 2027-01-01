@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2027-01-01-world-action-models-language-grounding/index.html",
+      "/posts/2027-01-01-woi-rua-robot-agent-expert-pruning/index.html",
       "/posts/2027-01-01-silent-influence-inter-agent-context/index.html",
       "/posts/2027-01-01-ragossip-rag-document-membership/index.html",
       "/posts/2027-01-01-context-overflow-erases-safety-rules/index.html",

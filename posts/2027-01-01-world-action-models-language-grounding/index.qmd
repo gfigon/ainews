@@ -1,0 +1,24 @@
+---
+title: "Where World Action Models Actually Read the Instruction"
+date: "2027-01-01 10:15"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - Agents & Automation
+summary: "Mechanistic analysis of Cosmos 3, FLUX 3 Action and Praxis-1 shows robot world-action policies follow the language instruction in middle layers, through the video stream, while attention maps point somewhere else entirely."
+image: "/assets/post-images/2027-01-01-world-action-models-language-grounding.svg"
+---
+
+World action models generate a future video and an action chunk together, both conditioned on a language instruction. That architecture raises an obvious question with real safety implications: when a robot policy ignores what you asked for, where in the network did the instruction go? A new mechanistic study answers it - and shows that the standard method for asking gives the wrong answer.
+
+Attention maps are the usual first move, and here they are actively misleading. In Cosmos3-Nano-Policy-DROID, action and video queries appear to attend to the instruction almost exclusively in layers 0-6, with layers 7-13 receiving less than 5% of that mass. But intervening on what each layer can actually read tells the opposite story: hiding the instruction tokens in layers 0-6 leaves success essentially untouched (34.6% vs 35.4%), while hiding them in layers 7-13 cuts success to 13%. Masking all text after layer 13 has no detectable effect at all.
+
+So the instruction is used in the middle of the stack, not where the attention peaks. And within that window it is the **video queries** doing the reading: hiding instruction tokens from the video queries alone drops success to 11%, while hiding them from the action queries alone leaves it at 40%. FLUX 3 Action and Praxis-1 show the same split - FLUX 3 falls from 40.0% to 25.8%, Praxis-1 from 45.0% to 9.6%.
+
+The decisive test is an interchange: replace the video states after layer 13 with states computed under a *different* instruction, and the policy performs the other task. Nano and Praxis-1 swap tasks almost completely; FLUX 3 reaches most of the other instruction's score. The instruction reaches the action through the generated video representations, a pathway that simply does not exist in policies without a video stream.
+
+Two secondary findings sharpen the operational picture. Length is not content - padding a default instruction to the size of a specific one with task-neutral sentences leaves success unchanged, so the extra tokens of a well-specified prompt are not what helps. And missing goal information fails in a specific way: vague instructions raise the rate of episodes handling the *wrong object*, and most remaining failures happen after the correct object has already been lifted.
+
+The methodological point generalizes beyond robotics. Head-averaged attention maps are a poor proxy for causal use, even in a policy family where the answer is easy to verify experimentally. For a team shipping robot policies, the actionable version is concrete: if instruction-following looks weak, suspect the video branch and the middle layers, not the text encoder - and test by intervention rather than by reading saliency plots.
+
+Source: [arXiv:2612.51037](https://arxiv.org/abs/2612.51037)

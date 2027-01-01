@@ -1,0 +1,24 @@
+---
+title: "The Weight of Intelligence: A Robot Needs Only a Third of Its Experts"
+date: "2027-01-01 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - Research & Innovation
+summary: "NVIDIA researchers record which mixture-of-experts a DeepSeek model activates while operating a robot, delete the rarely used experts without retraining, and cut memory needs from 140 GB to 51 GB with almost no loss of task success."
+image: "/assets/post-images/2027-01-01-woi-rua-robot-agent-expert-pruning.svg"
+---
+
+The bottleneck for running frontier-scale models as robot controllers is not compute per token - it is memory residency. A Mixture-of-Experts model activates only a handful of experts per layer, so inference looks cheap, but every expert must sit in GPU memory because any token might select any of them. DeepSeek V4.1 Flash 1214 activates 6 of 384 experts per layer and still needs 140 GB in its 1-bit form: a workstation, not a robot.
+
+A new paper from NVIDIA argues that most of that bulk is a training artifact leaking into deployment. Their claim: a large model trained on everything may be needed to *learn* a robot task, but once trained, operating a robot exercises only a sliver of it, and the rest can be deleted.
+
+**The method is unusually cheap.** The authors let each model operate a robot through a harness where it writes code calling perception and motion functions - no task-specific scaffolding - and simply log which experts each layer selects while it works. Experts are then ranked by selection frequency per layer and the bottom of the ranking is deleted, with **no retraining at all**. Twenty-five or fifty RoboTwin 2.0 episodes are enough to pick the same set as 150, so the profiling pass is minutes, not days.
+
+The results are blunt. DeepSeek's most-used third of experts - 128 of 384 per layer - absorbs 85.8% of all selections, and keeping only those moves success from 57.6% to 56.0% over 500 simulated episodes. Cut to 64 experts and success collapses to 11.0%, so the threshold is sharp rather than gradual. Across six open models and more than 10,000 episodes, at least half the experts are removable everywhere; DeepSeek and Nemotron need only a third. The choice also transfers: experts picked on RoboTwin 2.0 still work on LIBERO-Pro, with five of six models within three points of baseline.
+
+The deployment numbers are the point of the whole exercise. Pruned DeepSeek drops from 140 GB to 51 GB, fits entirely on a 96 GB RTX PRO 6000 and writes 87 tokens/s instead of 60; on a 32 GB RTX 5090 it still hits 60 tokens/s, with cold experts streamed from RAM. On a real robot arm it succeeds in 20 of 30 episodes - matching the base model - and overthinking drops sharply: the base model burns over 100,000 tokens in 69 of 500 episodes, the pruned model in 33.
+
+The broader lesson is a separation between training scale and deployment scale that is easy to overlook. Quantization and caching optimize how a model is *stored*; this work argues that for narrow deployment targets, part of the model should simply not exist. For anyone building robot agents that must run on-site rather than in a data center, that is a 3x smaller footprint for a 1.6-point success difference.
+
+Source: [arXiv:2612.51082](https://arxiv.org/abs/2612.51082)
