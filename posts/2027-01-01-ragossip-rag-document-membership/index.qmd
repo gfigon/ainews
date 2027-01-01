@@ -1,0 +1,22 @@
+---
+title: "RAGossip: Two Queries Reveal Which Documents Your RAG Has Indexed"
+date: "2027-01-01 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - LLMs & Models
+summary: "A black-box membership inference attack asks a RAG service natural-language questions and measures how many self-specified target facts come back, reaching 0.98 macro-average ROC-AUC with just two queries per document."
+image: "/assets/post-images/2027-01-01-ragossip-rag-document-membership.svg"
+---
+
+Indexing a document into a retrieval-augmented generation service looks harmless from the outside - the files are usually public, and the service never announces what it holds. But the *selection* is not public. Which documents a lab has indexed reveals research directions, deal flow, product roadmaps, or the fact that a company is investigating something it has not announced. Membership inference attacks have long recovered training data from models; this paper asks whether the same trick works against the retrieval layer, where the attacker has no weights and no gradients, only an API.
+
+RAGossip's move is to stop attacking the answer and start attacking the **facts**. Before touching the service, the adversary specifies the facts that a complete answer should contain - for a candidate document, "the paper reports a 94.6% success rate on the benchmark" or "the deal closed in March". The attack then asks ordinary natural-language questions and measures what fraction of those target facts the response actually recovers, combining fact coverage with lexical overlap after stripping terms already supplied in the question.
+
+**The numbers are high enough to be uncomfortable.** On a fixed set of 2,304 documents, RAGossip reaches a macro-average ROC-AUC of **0.9801 with two queries per document**, beating other question-based methods at the same budget on all three corpora. Raising the budget to five queries pushes macro-average ROC-AUC to **0.9911**. The method is black-box: no access to embeddings, index structure or ranking internals - only the answers.
+
+The reason question-based attacks struggle is worth naming, because it defines the fix: when several documents support the same conclusion, one returned fact does not tell you which document produced it. RAGossip's answer is to make the attacker pick *distinct* target facts across queries, so that documents supporting the same conclusion cannot all be covered. To measure that idea properly the authors introduce **FaMIR**, a benchmark with 30,647 annotated facts across 4,200 candidate documents. Paired comparisons on FaMIR show that when attacker and defender share factual ground, the gap between RAGossip and existing attacks narrows considerably - which is exactly the lever a defender has.
+
+If you run a RAG service for internal documents, the takeaway is uncomfortable: **"we only index public papers" is not a defence**. Inference cost is roughly two or five queries per candidate document, and no white-box access is required. The practical mitigations are pointed rather than generic - avoid indexing documents whose *combination* is revealing, and watch for repeated probing that targets facts rather than topics.
+
+Source: [arXiv:2612.50902](https://arxiv.org/abs/2612.50902)

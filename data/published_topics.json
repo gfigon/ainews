@@ -8437,6 +8437,22 @@
       "slugs": [
         "2027-01-01-personalosworld-persistent-agent-benchmark"
       ]
+    },
+    {
+      "term": "Silent Influence How Minimal Inter-Agent Context Shapes LLM Behavior Evaluation As Controlled Behavioral Probe Fixed Responses From 7B Model Scored By Four Open-Weight Scorers 8B To 32B Single Sentence Claiming Prior Low Or High Rating Shifts Verdicts On 94% Of Matched Tasks 98.4% Of Rationales Never Mention The Earlier Rating Layer 24 Llama-3.1-8B Activation Patching Jacobian Lens arXiv 2612.51184 January 2027",
+      "last_published": "2027-01-01",
+      "count": 1,
+      "slugs": [
+        "2027-01-01-silent-influence-inter-agent-context"
+      ]
+    },
+    {
+      "term": "RAGossip Inferring Document Membership in RAG through Target Fact Recovery Black-Box Attack Natural-Language Questions Adversary Specifies Target Facts Measures Fraction Recovered Combines Fact Coverage With Lexical Overlap 2304 Documents Macro-Average ROC-AUC 0.9801 With Two Queries 0.9911 With Five Queries FaMIR Benchmark 30647 Annotated Facts 4200 Candidate Documents arXiv 2612.50902 January 2027",
+      "last_published": "2027-01-01",
+      "count": 1,
+      "slugs": [
+        "2027-01-01-ragossip-rag-document-membership"
+      ]
     }
   ]
 }
