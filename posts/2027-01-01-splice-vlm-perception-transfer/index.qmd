@@ -1,0 +1,24 @@
+---
+title: "Splice: Vision-Language Models Share What They See, Not How They Think"
+date: "2027-01-01 08:00"
+author: "AI News Editorial"
+categories:
+  - Research & Innovation
+  - LLMs & Models
+summary: "A closed-form linear map lets a frozen target VLM read another family's hidden state and keep 79-97% of the benefit of watching the video itself - but only for the first third of the network, where perception happens; the temporal reasoning that follows has to be recomputed by the target."
+image: "/assets/post-images/2027-01-01-splice-vlm-perception-transfer.svg"
+---
+
+Two independently trained vision-language models look at the same world and, by most measures, represent it alike. What that similarity does *not* tell you is whether one model can finish a computation the other started. A new paper, **Splice**, tests that directly - and the answer splits cleanly along a layer boundary.
+
+The setup is deliberately minimal: no training, no gradients, no adapters. A source VLM watches a video, and a **frozen target from a different model family** answers questions about it without ever seeing a pixel. What moves between them is a single hidden state, mapped through a closed-form linear transformation.
+
+**The target will accept that state anywhere in the first third of its depth - and nowhere else.** Past that point, in the layers that relate frames to one another, the target has to compute for itself. So Splice stops the source after a third of its layers, maps one hidden state into the target, and lets the target run the remainder.
+
+The numbers make the case. An 8B target keeps **79-97% of the gain** it gets from watching the video itself on VSI-Bench and RoboMME. Prior closed-form transfer of the key-value cache, layer by layer, kept only 34-72%. One 2B source can serve four targets from three families, up to 32B - and three of those targets answer about the video as well as they would having watched it themselves. The target sets *where* the two models meet; the source sets *how much* is kept. Neither similarity nor predictability marks the boundary - you cannot tell from the outside which third you are in.
+
+**The most striking result is that the target sometimes knows things the source does not.** Given the source's state, the target answers questions the source itself gets wrong. The transferred representation is not a lossy copy of the source's belief; it is a perception encoding that a different model can use to form its own conclusion.
+
+For anyone building multi-model pipelines, the practical reading is direct. Perception is portable across families, with a linear map and no fine-tuning. Computation is not - the moment the task becomes temporal reasoning over the sequence, the receiving model must own that work. This is a cleaner boundary than distillation usually offers, and it arrives with a mechanism rather than a slogan.
+
+Source: [arXiv:2612.50862](https://arxiv.org/abs/2612.50862)

@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2027-01-01-context-overflow-erases-safety-rules/index.html",
+      "/posts/2027-01-01-splice-vlm-perception-transfer/index.html",
+      "/posts/2027-01-01-personalosworld-persistent-agent-benchmark/index.html",
       "/posts/2026-12-31-entailment-gated-authorization-purchasing-agents/index.html",
       "/posts/2026-12-31-privspec-sparse-autoencoder-privacy-auditing/index.html",
       "/posts/2026-12-31-precisionprobe-silent-model-substitution-audit/index.html",

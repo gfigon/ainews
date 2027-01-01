@@ -1,0 +1,24 @@
+---
+title: "Cut Without Warning: Context Overflow Silently Deletes Your Safety Rules"
+date: "2027-01-01 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Tools & Frameworks
+  - AI Security & Policy
+summary: "Ollama and KoboldCpp drop every system-prompt rule when a single message exceeds the context window, and nothing in the output betrays it: broken rules jump from 45% to 93% while harmless requests still answer correctly 96% of the time."
+image: "/assets/post-images/2027-01-01-context-overflow-erases-safety-rules.svg"
+---
+
+Run a model locally and you tend to put your rules where the docs say to put them: in the system prompt, at the front of the input. Now send one message that is longer than the context window, and what happens depends entirely on the runtime you chose - and in the two most popular local servers, the answer is **nothing good**.
+
+A new measurement of six local LLM programs (Ollama 0.40.26, KoboldCpp 1.127.1, LM Studio, llama-cpp-python, vLLM) finds a clean split. **Ollama and KoboldCpp silently remove every system-prompt rule** when one message is too long - for models packaged the way its library downloads are, including models without a chat template. The other programs return an error, which is annoying but honest.
+
+**The silent path is the dangerous one.** Across eight chat models (3 to 14 billion parameters), twelve rules and real documents, Ollama's cut raises the rate of broken rules from 45% to 93% - a rise of 48 points, with a 95% interval of 33 to 63. The paper isolates the cause cleanly: with the *same surviving text* and the rules put back, models still break them only 35% of the time. It is not the long document that breaks the rules. It is the deletion.
+
+**And you cannot notice from the outside.** Harmless requests are still answered correctly 96% of the time after the cut. The model keeps talking in the right register, keeps answering the user's question, and simply stops applying the policy you wrote. A dashboard watching output quality sees nothing. A user sees nothing. This is the worst class of failure: a guardrail that fails closed on paper and fails open in practice.
+
+**The fixes are boring, which is good.** One existing setting already removes the loss, and so does a small wrapper that shortens the document instead of the rules - move the constraint out of the head of the prompt and into the part you control. Two neighbouring failures deserve their own care: Llama Guard 3 keeps flagging harmful requests after the cut but labels nearly all of them with the first category on its list, so a guard that fires for the wrong reason looks like a guard that works; and Gemma 2 9B loses its rules with *nothing cut*, once they fall outside its 4,096-token attention window.
+
+If you run models locally, the practical takeaway is short: do not assume your runtime preserves your system prompt when the context overflows. Assert it. A ten-line regression test that sends an over-long message and checks whether the rule survives is worth more than any amount of prompt engineering.
+
+Source: [arXiv:2612.50961](https://arxiv.org/abs/2612.50961)
