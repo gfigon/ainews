@@ -8469,6 +8469,30 @@
       "slugs": [
         "2027-01-01-world-action-models-language-grounding"
       ]
+    },
+    {
+      "term": "Verifier2 Verifying the Verifiers Calibrated Audit of 15 Agent Benchmarks Audit Agent Reads Task Statement Tests Reference Solution Agent Runs Second Model Upholds Or Rejects Reports Finds 70 Percent Of Known Flaws Versus 51 Percent One-Sentence Prompt 17 To 96 Percent Tasks With Upheld Serious Flaw Eight Leaderboards Flipping Misgraded Outcomes Moves Average Scores -5.0 To +9.7 Points Changed Verifier Regrading Changes 0.7 To 4.4 Percent Removing Flagged Tasks Reorders Models No More Than Random Removal arXiv 2612.50941 January 2027",
+      "last_published": "2027-01-02",
+      "count": 1,
+      "slugs": [
+        "2027-01-02-verifier-audit-agent-benchmarks"
+      ]
+    },
+    {
+      "term": "Fighting Goodhart's Law Generalization Surprise Metric Approximates How Surprised People Would Be By AI System Performance On New Problem Given Reported Evaluation Results Model Of Human Expectations Five Families Of AI Systems 81 Benchmarks GeneralBench Penalizes Inflated Performance Reward Hacking Overfitting SurpriseBench Frontier Systems Score At Most 22 Percent arXiv 2612.51058 January 2027",
+      "last_published": "2027-01-02",
+      "count": 1,
+      "slugs": [
+        "2027-01-02-generalization-surprise-goodhart"
+      ]
+    },
+    {
+      "term": "Tangra Adaptive Bidirectional Activation Compression For Attention-FFN Disaggregated MoE Serving Riptide Bidirectional Boundary Codec Step-Bucketed Rate Controller Hadamard Rotation Folded Into FFN Input Weights Median TPOT 2.2x Reduction Throughput 2.03x Versus BF16 Versus DeepEP Forward-Only FP8 1.42x At 8 Bits 1.76x At 6 Bits Production Trace DS-MoE-16B Within 4 Percent Latency Quality Cost 7.8x Reduction arXiv 2612.50965 January 2027",
+      "last_published": "2027-01-02",
+      "count": 1,
+      "slugs": [
+        "2027-01-02-tangra-moe-activation-compression"
+      ]
     }
   ]
 }
