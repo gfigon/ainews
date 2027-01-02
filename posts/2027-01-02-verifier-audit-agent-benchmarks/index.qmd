@@ -1,0 +1,22 @@
+---
+title: "Verifier²: An Audit of 15 Agent Benchmarks Finds Grading Flaws in Up to 96% of Tasks"
+date: "2027-01-02 08:00"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "An audit agent that reads task statements, tests, reference solutions and agent runs finds serious upheld flaws in 17% to 96% of tasks across 15 benchmarks cited in model releases, and flipping misgraded outcomes would move leaderboard averages by up to 9.7 points."
+image: "/assets/post-images/2027-01-02-verifier-audit-agent-benchmarks.svg"
+---
+
+Every agent benchmark number in a model release passes through a grader. Nobody reads the grader. The score is trusted because the tests look authoritative - a hidden assertion suite, a reference solution, a rubric - but a grader is just another program that can be wrong in both directions: failing correct work, or passing incorrect work. When a model vendor reports "47% on SWE-bench-verified", the honest question is not how hard the task was. It is how often the verifier agrees with itself.
+
+**Verifier²** is an attempt to measure that agreement at scale. It is an *audit agent*: it reads a task statement, the tests, the reference solution and the agent's run, then reports grading flaws. A second model acts as an appellate court, upholding or rejecting each report. The design matters more than the usual "LLM as judge" caveat, because the authors calibrate the auditor against flaws that maintainers and reviewers have *already documented*. On their test split, Verifier² recovers **70% of known flaws**, against 51% for the same model given a one-sentence prompt. That number is not a claim of competence; it is the yardstick that makes its findings on unseen benchmarks interpretable.
+
+The findings are wide. Auditing 15 benchmarks that AI labs cite in model releases, the share of tasks carrying an upheld *serious* flaw ranges from **17% to 96%**, depending on the benchmark. On eight leaderboards, flipping the outcomes the judge considers misgraded would move average scores by **-5.0 to +9.7 points**.
+
+**The uncomfortable part is what does not fix it.** On three leaderboards, re-grading the same submissions with a *changed* verifier changes between 0.7% and 4.4% of outcomes - and those shifts do not confirm each other. And the standard robustness check, deleting flagged tasks, reorders models no more than removing random tasks in the main analysis. In simulation, that check reaches 80% statistical power only once flaws are costing the affected models 9 to 16 points on average; on three of the eight leaderboards it never reaches that threshold. In other words: the usual remedy for a noisy benchmark is indistinguishable from the usual remedy for a random one.
+
+The practical reading for anyone citing agent benchmark numbers: treat the score as a property of the *benchmark-plus-grader pair*, not of the model. Ask which tasks are flaky, keep a re-grading pass in the loop, and treat "up to 96% flawed" as a live possibility rather than an edge case.
+
+Source: [arXiv:2612.50941](https://arxiv.org/abs/2612.50941)

@@ -1,0 +1,22 @@
+---
+title: "Tangra: Bidirectional Activation Compression Cuts MoE Serving Latency by up to 2.2x"
+date: "2027-01-02 08:00"
+author: "AI News Editorial"
+categories:
+  - AI Infrastructure
+  - AI Tools & Frameworks
+summary: "A disaggregated-MoE serving system compresses attention-to-FFN activations in both directions with per-step precision selection, reaching up to 2.2x lower time-per-output-token versus BF16 while keeping quality within budget."
+image: "/assets/post-images/2027-01-02-tangra-moe-activation-compression.svg"
+---
+
+Attention-FFN disaggregation - splitting attention onto one GPU pool and feed-forward layers onto another - is the standard way to serve large mixture-of-experts models, because it lets each pool be sized for the work it actually does. It also creates a bandwidth problem. In every MoE layer, activations must travel to the FFN pool and expert outputs must travel back, and that traffic sits directly on the critical path of every decode step.
+
+**Tangra** attacks that traffic with two observations that previous compression schemes miss. First, the forward and return directions have *asymmetric* tolerance for quantization error - a single static precision treats them identically even though one is far more sensitive than the other. Second, boundary payload sizes fluctuate by up to **32x** between decode-only steps and mixed prefill/decode steps, so any fixed rate is wrong most of the time.
+
+The system has two parts. **Riptide** is a bidirectional boundary codec that configures forward and return precision independently, fuses attention-side encoding and decoding into the existing residual-addition and RMSNorm kernels, and applies a Hadamard rotation whose inverse is folded into the FFN input weights once at load time - which is what makes per-step precision switching free. On top of it, an online step-bucketed rate controller profiles latency per bucket and picks the precision pair that minimises latency inside a user-specified quality budget.
+
+The numbers are concrete. Fixed-precision Riptide reduces median time per output token by up to **2.2x** and raises output-token throughput by up to **2.03x** relative to BF16, with no statistically significant end-to-end accuracy degradation in most settings. Against DeepEP's forward-only FP8 codec, Riptide cuts median TPOT by up to 1.42x at 8 bits and 1.76x at 6 bits. On a production conversation trace with DS-MoE-16B, the adaptive controller stays within **4%** of the latency of fixed 6-bit transfers while reducing calibrated quality cost by **7.8x**.
+
+The general lesson is that compression in disaggregated serving should not be a one-way, one-precision affair: the boundary is bidirectional, the traffic is bursty, and per-step adaptivity turns out to be nearly free once the rotation is folded into the weights at load time.
+
+Source: [arXiv:2612.50965](https://arxiv.org/abs/2612.50965)

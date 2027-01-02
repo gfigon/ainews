@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/2027-01-02-generalization-surprise-goodhart/index.html",
+      "/posts/2027-01-02-verifier-audit-agent-benchmarks/index.html",
+      "/posts/2027-01-02-tangra-moe-activation-compression/index.html",
       "/posts/2027-01-01-world-action-models-language-grounding/index.html",
       "/posts/2027-01-01-woi-rua-robot-agent-expert-pruning/index.html",
       "/posts/2027-01-01-silent-influence-inter-agent-context/index.html",
