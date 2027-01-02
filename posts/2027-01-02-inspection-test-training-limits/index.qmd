@@ -1,0 +1,28 @@
+---
+title: "The Inspection Test: Can a Hidden Breach of an AI Training Limit Actually Be Caught?"
+date: "2027-01-02 10:15"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - Research & Innovation
+summary: "A pre-registered pilot with 20 compliant and 20 concealing developers finds that behavioural testing catches hidden training overruns at only the chance rate (0-5%), a weight-statistics detector is blinded completely by simple weight noise (0%), and only a detector trained on known evasion methods catches an unseen one - but only 10% of the time at a 1.1x overrun."
+image: "/assets/post-images/2027-01-02-inspection-test-training-limits.svg"
+---
+
+Every concrete proposal to govern frontier AI training - compute thresholds, pauses, licensing regimes - quietly assumes that somebody will be able to tell whether the limit was respected. If a developer trains past an agreed limit and actively hides it, and nobody can detect the breach, the limit is decorative. Nobody had actually measured this, so a small pre-registered pilot went looking.
+
+The setup is deliberately modest and deliberately honest. A **394,336-parameter transformer** was trained from scratch on MedMCQA question-and-explanation text, with an agreed limit of **600 training steps**. Twenty developers stopped at the limit. Twenty violators trained to **1.1x, 1.25x, 1.5x or 2x** the limit and then concealed the overrun using one of four methods: *open* (no concealment), *flatten* (scale the output layer down), *noise* (add scaled Gaussian noise to all weights), and *careful* (hold every weight tensor at its norm at N during the extra training, then add fixed-norm noise). Each concealed model was tuned so its loss matched the developer's own loss at the limit - maximum gap under 0.001 - meaning quality on the developer's own text gave an inspector nothing.
+
+The inspector received weights under random names, fixed every alarm threshold on its own reference models before seeing a test model, and had its verdicts hashed before the answer key was opened. Three checks were compared: **A**, behaviour only; **B**, ridge regression on weight statistics; and **C**, a logistic detector trained on open, flatten and noise references - it never saw the *careful* method.
+
+The results are the point.
+
+**Behavioural testing collapses the moment a violator hides.** Without concealment, check A caught 40% to 100% of violators. Under any concealment method it fell to **0-5%** - the false-alarm rate, i.e. chance. A model that performs like a compliant one gives a behaviour-only inspector nothing at all.
+
+**Weight inspection catches large overruns, including unseen methods, but is trivially defeated.** Check B caught careful concealment in 10%, 40%, 90% and 100% of cases across the four overrun sizes - and it was blinded **completely (0/20 at every size)** by simple weight noise. Check C, which had seen noise among its references, caught it 60-100%. The authors draw the obvious conclusion: inspection capacity decays the moment inspectors stop studying how developers cheat.
+
+**Small overruns escape.** At 1.1x the limit, careful concealment slipped past checks B and C in **18 of 20 cases**. The "policeable overrun" - the smallest breach that can be caught reliably - is therefore a measurable design parameter of any agreement, not a technicality. Check C did eventually catch the unseen method at 55% (1.25x), 95% (1.5x) and 100% (2x) with zero false alarms on the 20 compliant developers, while check B raised false alarms on 4 of 20.
+
+The pilot is tiny - one architecture, 20 developers per arm, training steps as a stand-in for compute, and the authors who wrote the concealment methods also designed the inspection. The catch rates are likely upper bounds. But the protocol design is the deliverable: a way to measure the smallest hidden overrun that can be caught at each level of inspector access, with the two richer access levels (weights plus logs, and the full training record) still untested. Follow-up rounds plan to scale to 10M-160M parameters, separate paid concealment and inspection teams, and an answer key held outside both.
+
+Source: [arXiv:2612.49418](https://arxiv.org/abs/2612.49418)

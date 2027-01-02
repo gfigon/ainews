@@ -1,0 +1,28 @@
+---
+title: "Physical RSI Gym: Robot Self-Improvement Mostly Forgets, and Benchmarks Hide It"
+date: "2027-01-02 10:15"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "A unified evaluation framework for seven physical recursive self-improvement methods across LIBERO-PRO and RoboDojo finds that 66.7% of multi-update trajectories regress, forgetting is 2.6x more common than overfitting, and an agent's prior experience helps in only 8 of 138 transfer directions."
+image: "/assets/post-images/2027-01-02-physical-rsi-gym-forgetting.svg"
+---
+
+Robot self-improvement demos are usually shown as a single curve: the agent tries, fails, patches its own code or policy, and the success rate on one task goes up. What almost never gets shown is what happens on the *second* task - and whether the first task's gains survived. A new evaluation framework built specifically to answer that question produces a distinctly unflattering picture of the field's current state.
+
+**Physical RSI Gym** decouples physical recursive self-improvement (RSI) methods from the infrastructure they were built on, so that seven different methods can be run with their native execution and self-improvement logic intact, rather than each being reimplemented inside its own private harness. The authors evaluate them on **LIBERO-PRO** (single-arm) and **RoboDojo** (dual-arm), eight and six tasks respectively, organised into seven task pairs, with each method also re-run on **DeepSeek-V4.1-Flash** as a shared backbone so that method differences are not confused with model differences. Each training and evaluation episode is capped at 1,000 robot steps and 4,800 seconds.
+
+Three findings stand out, and all three cut against the usual narrative.
+
+First, **similar gains hide different dynamics**. 81.8% of experiments land within 0.05 of each other on the headline improvement metric, yet their improvement *sustainability* scores span 0.223 to 0.495. Across both benchmarks, **54 of 81 multi-update trajectories (66.7%) show at least one regression** - the agent gets worse after an update it was supposed to benefit from.
+
+Second, **forgetting is the dominant failure mode**, not overfitting. Of 95 transfer directions where the source task improved, **32.6% exhibit forgetting** (backward transfer below zero) against only **12.6% showing negative forward transfer**. In 67.7% of the forgetting cases, agents lose at least half of the gains they had previously achieved. One method, ASPIRE with DeepSeek-V4.1-Flash, forgets in 62.5% of transfer directions while overfitting in just 12.5%.
+
+Third, **prior experience is a much weaker advantage than expected**. In 44 of the 53 directions with positive forward transfer (83.0%), the agent that started with experience gained *fewer* percentage points during adaptation than the one starting from scratch. Normalised against the remaining gap to perfect performance, the experienced agent still trailed in 21 of 42 eligible directions. Across all 138 directions, prior experience improved both zero-shot performance and subsequent gains in only **eight**.
+
+There is also a practical engineering thread: code-as-policy methods execute generated programs without further LLM calls, while agent-as-policy methods keep querying the model during execution. Agent-as-policy leads by 42.9 points on LIBERO-PRO and 49.6 on RoboDojo *before* adaptation, but the gap collapses to 1.4 and 0.4 points after it - and agent-as-policy forgets more often (31.3% vs 18.8% and 50.0% vs 30.0%). The paper's recommendation follows directly: agent-as-policy when practice opportunities are scarce, code-as-policy for repeated deployment, with regression testing as the safeguard.
+
+The authors are explicit about the limits - task pairs rather than long capability sequences, and the open question of whether agents can accumulate capability at all over many tasks. But the measurement itself is the contribution: it turns "the agent improved" into a claim that can be checked against retention, and the retention numbers do not look good.
+
+Source: [arXiv:2612.50975](https://arxiv.org/abs/2612.50975)
