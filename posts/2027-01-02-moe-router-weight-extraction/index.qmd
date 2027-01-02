@@ -1,0 +1,22 @@
+---
+title: "Black-Box Attack Recovers MoE Routing Weights From Output Scores Alone"
+date: "2027-01-02 08:45"
+author: "AI News Editorial"
+categories:
+  - AI Security & Policy
+  - AI Infrastructure
+summary: "Researchers show that a purely black-box attacker, using only output scores or even top-5 log-probabilities, can recover the hidden routing weights of production mixture-of-experts models at 0.99+ cosine similarity, and that capping input norms is a nearly free fix."
+image: "/assets/post-images/2027-01-02-moe-router-weight-extraction.svg"
+---
+
+Mixture-of-experts models keep their routing weights as trade secrets: they encode which experts are used for which kinds of tokens, and recovering them would tell an attacker how the model is specialised. A new attack paper suggests those weights are less private than assumed - they can be reconstructed from the model's ordinary outputs, with no access to weights, gradients, or internals.
+
+**The attack.** Sparse MoE routing makes a discrete choice inside every layer, and those switches create sharp boundaries in the input space. The authors observe that very large continuous inputs weaken the nonlinearities in early layers, which exposes those deep boundaries directly in the final output scores. From there, a black-box method separates and recovers the hidden routers using only a small subset of output scores - or, in the worst case for the defender, only the top-5 log-probabilities.
+
+**The results are uncomfortable.** On unmodified Granite-1B (FP32) and OLMoE-1B-7B (native BF16), the method recovers all 24 and 4 deep routers respectively, at weight cosine similarity of 0.999981 and above 0.99. Reconstructed models then agree with the originals on the next token 99.03% and 81.94% of the time - close enough to be a working substitute for downstream use.
+
+**The defenses mostly do not work.** The paper proves that hiding routing boundaries by softening the discrete switch, or by adding randomness, faces an inherent accuracy-security trade-off and costs substantial GPU latency. The fix that does work is embarrassingly cheap: because the deep extraction depends on abnormally large inputs, simply capping input norms to the normal token range blocks the deep-layer attack at virtually zero cost and with no measurable quality loss.
+
+The practical takeaway for anyone shipping an MoE model: routing weights are recoverable from the API surface unless you normalise input magnitude, and the mainstream "make the routing fuzzy" defence buys latency you do not need to spend.
+
+Source: [arXiv:2612.50417](https://arxiv.org/abs/2612.50417)

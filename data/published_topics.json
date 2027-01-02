@@ -8493,6 +8493,22 @@
       "slugs": [
         "2027-01-02-tangra-moe-activation-compression"
       ]
+    },
+    {
+      "term": "Exact Router Extraction In Production Mixture-of-Experts LLMs Large Continuous Inputs Weaken Earlier-Layer Nonlinearities Expose Hidden Deep Routing Boundaries In Final Output Scores Black-Box Extraction Recovers Hidden Routers From Small Subset Of Output Scores Or Top-5 Log-Probabilities Granite-1B FP32 OLMoE-1B-7B BF16 24 Routers 4 Routers Weight Cosine 0.999981 Over 0.99 Next-Token Agreement 99.03% 81.94% Softening Discrete Switches Or Randomness Inherent Accuracy-Security Trade-Off GPU Latency Capping Input Norms Blocks Deep-Layer Attacks Zero Cost No Quality Loss arXiv 2612.50417 December 2026",
+      "last_published": "2027-01-02",
+      "count": 1,
+      "slugs": [
+        "2027-01-02-moe-router-weight-extraction"
+      ]
+    },
+    {
+      "term": "MM-MemAudit What Aggregate Accuracy Hides In Multimodal Agent Memory Intervention-Based Framework Matched Cutoffs And Budgets Controlled Image Loads Direct Ground-Truth History 11 Systems Three Open Vision-Language Models Four Benchmarks Storage Five 8B Summarization Agents 3-4x Write Tokens Fail To Beat LiteReopen 20 Comparisons Raw Pointers Competitive Under 8K Cap Retrieval WorldMemArena Raw Frames +0.6 Points Flip 20.8% Answers 76.5% Canceling Controlled Load Tests Frames Recover Visual Details Disrupt Text-Only Queries Retrieve Images Only On Abstention 21.2% Queries +2.8 And +1.7 Points 2987 Held-Out Queries Ground-Truth Histories 69%-83% Errors Persist arXiv 2612.50504 December 2026",
+      "last_published": "2027-01-02",
+      "count": 1,
+      "slugs": [
+        "2027-01-02-mm-memaudit-multimodal-agent-memory"
+      ]
     }
   ]
 }

@@ -1,0 +1,24 @@
+---
+title: "MM-MemAudit: A Single Accuracy Score Hides Where Multimodal Agent Memory Actually Fails"
+date: "2027-01-02 08:45"
+author: "AI News Editorial"
+categories:
+  - Agents & Automation
+  - Research & Innovation
+summary: "An intervention-based audit of 11 multimodal agent memory systems finds that the standard aggregate accuracy mean hides separate storage, retrieval and reasoning failures - and that retrieving images only when text answers abstain beats both text-only and always-image retrieval."
+image: "/assets/post-images/2027-01-02-mm-memaudit-multimodal-agent-memory.svg"
+---
+
+Multimodal agent memory systems are usually compared with one number: mean end-to-end accuracy. A new audit argues that this score is close to useless for diagnosis, because it conflates mismatched setups, cancels opposing answer changes, and hides where failures actually live across storage, retrieval and reasoning.
+
+**MM-MemAudit** replaces the single score with interventions. It tests how answers change under matched cutoffs and token budgets, under controlled image loads, and against directly supplied ground-truth histories, then locates the bottleneck stage by stage. Across 11 systems, three open vision-language models and four benchmarks, failures appear at every stage.
+
+**Storage is over-engineered.** Once aligned cutoffs and captioners remove ranking reversals, five 8B summarisation agents spend 3-4x more write tokens than a source-preserving baseline and still fail to beat it across 20 comparisons - while raw pointers stay competitive under an 8K online cap.
+
+**Retrieval is noisier than the numbers suggest.** On WorldMemArena with an 8B model, adding raw frames raises mean accuracy by only 0.6 percentage points, yet flips 20.8% of answers, with 76.5% of those flips cancelling out within subtasks. Controlled load tests show frames restore visual detail but actively disrupt questions that text alone answers.
+
+**The fix is selective image use.** Retrieving images only when a text-only answer abstains invokes images on just 21.2% of queries and beats text-only and always-image retrieval by 2.8 and 1.7 percentage points on 2,987 held-out queries.
+
+The most sobering number: even when systems are handed completed state-transition histories directly, 69%-83% of their errors persist. The memory layer is not where most multimodal agents break.
+
+Source: [arXiv:2612.50504](https://arxiv.org/abs/2612.50504)
